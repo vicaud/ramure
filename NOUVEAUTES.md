@@ -1,5 +1,8 @@
 # What's new / Nouveautés
 
+## 2.9.1 (27 December 2026)
+- Dragging a file shows a drop area, and you can drag a Google Docs link from your browser. (Glisser un fichier affiche une zone de dépôt, et tu peux glisser un lien Google Docs depuis ton navigateur.)
+
 ## 2.9.0 (27 December 2026)
 - Import your PDF, Word, PowerPoint and OpenDocument files: headings, lists, tables and checkboxes are kept. (Importe tes PDF, Word, PowerPoint et OpenDocument : titres, listes, tableaux et cases à cocher sont gardés.)
 - Google Docs, Slides and Drive: paste the link, Ramure does the rest. (Google Docs, Slides et Drive : colle le lien, Ramure s’occupe du reste.)

@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.9.1','27 décembre 2026',['Glisser un fichier affiche une zone de dépôt, et tu peux glisser un lien Google Docs depuis ton navigateur']],
 ['2.9.0','27 décembre 2026',['Importe tes PDF, Word, PowerPoint et OpenDocument : titres, listes, tableaux et cases à cocher sont gardés','Google Docs, Slides et Drive : colle le lien, Ramure s’occupe du reste','Tu peux aussi déposer un fichier directement dans la fenêtre','Rien ne quitte ton PC : les fichiers sont lus par l’app elle-même']],
 ['2.8.0','27 décembre 2026',['Coller un cours garde ses titres, ses listes, ses cases à cocher et ses tableaux','Marche depuis Word, Google Docs, Notion, Claude, une page web ou du texte simple','Un long cours collé arrive replié sur ses grandes parties dans la carte','Tableaux : la largeur des colonnes suit leur contenu']],
 ['2.7.0','27 décembre 2026',['Document : le surlignage prend aussi le numéro, sans blanc entre deux lignes','Document : texte sans empattements, titres avec empattements','Les couleurs s’affichent en liste, avec leur nom','Document : des traits à côté du texte montrent où tu en es, avec un aperçu au survol','Document : les numéros des parties sont en noir']],

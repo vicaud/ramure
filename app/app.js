@@ -437,8 +437,10 @@ function lienBox(near){openPop('<form class="lkg"><p>Colle le lien d’un Google
 async function impDe(id){try{const l=await store.choisir(id);for(const f of l.filter(f=>f.lien))await impLien(f.lien);const v=l.filter(f=>f.data);if(v.length)importer(v.map(f=>({name:f.name,buf:new Uint8Array(f.data).buffer})))}catch(e){toast(e.message)}}
 const impMenu=(near=$('bMore'))=>web?imp():menu([['Fichier de ce PC…','PDF, Word, PowerPoint',imp],['Google Docs ou Drive…','par lien',()=>lienBox(near)],...store.places().filter(p=>p.ready).map(p=>[p.name,'dossier',()=>impDe(p.id)])],near);
 $('bImp').innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.800 12 15.300l4.500-4.500M5 19.500h14"/></svg>';$('bImp').onclick=()=>pop.hidden?impMenu($('bImp')):closePop();
-// déposer un fichier dans la fenêtre
-for(const t of['dragover','drop'])addEventListener(t,async e=>{if(![...e.dataTransfer?.types||[]].includes('Files'))return;e.preventDefault();e.stopPropagation();if(t==='dragover'){e.dataTransfer.dropEffect='copy';return}const l=await lus(e.dataTransfer.files);if(l.length)importer(l)},true);
+// déposer un fichier dans la fenêtre, ou un lien Google glissé depuis le navigateur
+let finDepot;const voile_=o=>{clearTimeout(finDepot);$('depot').classList.toggle('show',o)};
+for(const t of['dragenter','dragover','drop'])addEventListener(t,async e=>{const y=[...e.dataTransfer?.types||[]],f=y.includes('Files');if(!f&&!y.includes('text/uri-list'))return;e.preventDefault();e.stopPropagation();if(t!=='drop'){e.dataTransfer.dropEffect='copy';voile_(true);finDepot=setTimeout(()=>voile_(false),350);return}
+  voile_(false);const u=(e.dataTransfer.getData('text/uri-list')||'').split('\n')[0].trim(),fs=[...e.dataTransfer.files];if(fs.length){let l;try{l=await lus(fs)}catch{return toast('Un dossier ne peut pas être importé, dépose ses fichiers')}if(l.length)importer(l)}else if(!web&&/^https:\/\/(docs|drive)\.google\.com\//.test(u))impLien(u);else toast('Ce lien n’est pas un lien Google Drive')},true);
 
 /* ---------- export ---------- */
 function down(data,type,ext){const a=document.createElement('a'),u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}));a.href=u;a.download=(nameOf(doc).replace(/[\\/:*?"<>|]/g,' ').trim().slice(0,80)||'Carte')+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4)}

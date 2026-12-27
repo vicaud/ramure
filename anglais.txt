@@ -486,3 +486,7 @@ Importe tes PDF, Word, PowerPoint et OpenDocument : titres, listes, tableaux et 
 Google Docs, Slides et Drive : colle le lien, Ramure s’occupe du reste|Google Docs, Slides and Drive: paste the link, Ramure does the rest
 Tu peux aussi déposer un fichier directement dans la fenêtre|You can also drop a file straight onto the window
 Rien ne quitte ton PC : les fichiers sont lus par l’app elle-même|Nothing leaves your PC: files are read by the app itself
+Dépose ton document ici|Drop your document here
+PDF, Word, PowerPoint, texte ou lien Google Docs|PDF, Word, PowerPoint, text or a Google Docs link
+Un dossier ne peut pas être importé, dépose ses fichiers|A folder can’t be imported, drop its files instead
+Glisser un fichier affiche une zone de dépôt, et tu peux glisser un lien Google Docs depuis ton navigateur|Dragging a file shows a drop area, and you can drag a Google Docs link from your browser

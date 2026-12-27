@@ -1,20 +1,14 @@
 {
- "version": "2.9.0",
+ "version": "2.9.1",
  "date": "27 décembre 2026",
  "notes": [
-  "Importe tes PDF, Word, PowerPoint et OpenDocument : titres, listes, tableaux et cases à cocher sont gardés",
-  "Google Docs, Slides et Drive : colle le lien, Ramure s’occupe du reste",
-  "Tu peux aussi déposer un fichier directement dans la fenêtre",
-  "Rien ne quitte ton PC : les fichiers sont lus par l’app elle-même"
+  "Glisser un fichier affiche une zone de dépôt, et tu peux glisser un lien Google Docs depuis ton navigateur"
  ],
  "notes_en": [
-  "Import your PDF, Word, PowerPoint and OpenDocument files: headings, lists, tables and checkboxes are kept",
-  "Google Docs, Slides and Drive: paste the link, Ramure does the rest",
-  "You can also drop a file straight onto the window",
-  "Nothing leaves your PC: files are read by the app itself"
+  "Dragging a file shows a drop area, and you can drag a Google Docs link from your browser"
  ],
  "electron": 45,
- "fichier": "ramure-2.9.0.json.gz",
- "taille": 1158208,
- "sha256": "215cebf4bb224fb94985f17ae6f0340bc7d60e7f7407e9ad7c2770b1f00933d8"
+ "fichier": "ramure-2.9.1.json.gz",
+ "taille": 1159327,
+ "sha256": "7b9c52d26468a30766def9c784e144675e5ce67a3f35e0a2b6335553581c83e0"
 }

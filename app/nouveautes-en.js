@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.9.1','27 December 2026',['Dragging a file shows a drop area, and you can drag a Google Docs link from your browser']],
 ['2.9.0','27 December 2026',['Import your PDF, Word, PowerPoint and OpenDocument files: headings, lists, tables and checkboxes are kept','Google Docs, Slides and Drive: paste the link, Ramure does the rest','You can also drop a file straight onto the window','Nothing leaves your PC: files are read by the app itself']],
 ['2.8.0','27 December 2026',['Pasting a course keeps its headings, lists, checkboxes and tables','Works from Word, Google Docs, Notion, Claude, a web page or plain text','A long pasted course opens folded to its main sections on the map','Tables: column widths follow their content']],
 ['2.7.0','27 December 2026',['Document: highlighting now includes the number, with no gap between lines','Document: sans-serif text, serif headings','Colours now show as a list, with their names','Document: marks beside the text show where you are, with a preview on hover','Document: section numbers are now black']],
