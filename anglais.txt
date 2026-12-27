@@ -457,3 +457,7 @@ Document : les numéros des parties sont en noir|Document: section numbers are n
 sous-parties,|subsections,
 sous-partie,|subsection,
 mots|words
+Coller un cours garde ses titres, ses listes, ses cases à cocher et ses tableaux|Pasting a course keeps its headings, lists, checkboxes and tables
+Marche depuis Word, Google Docs, Notion, Claude, une page web ou du texte simple|Works from Word, Google Docs, Notion, Claude, a web page or plain text
+Un long cours collé arrive replié sur ses grandes parties dans la carte|A long pasted course opens folded to its main sections on the map
+Tableaux : la largeur des colonnes suit leur contenu|Tables: column widths follow their content

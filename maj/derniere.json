@@ -1,22 +1,20 @@
 {
- "version": "2.7.0",
+ "version": "2.8.0",
  "date": "27 décembre 2026",
  "notes": [
-  "Document : le surlignage prend aussi le numéro, sans blanc entre deux lignes",
-  "Document : texte sans empattements, titres avec empattements",
-  "Les couleurs s’affichent en liste, avec leur nom",
-  "Document : des traits à côté du texte montrent où tu en es, avec un aperçu au survol",
-  "Document : les numéros des parties sont en noir"
+  "Coller un cours garde ses titres, ses listes, ses cases à cocher et ses tableaux",
+  "Marche depuis Word, Google Docs, Notion, Claude, une page web ou du texte simple",
+  "Un long cours collé arrive replié sur ses grandes parties dans la carte",
+  "Tableaux : la largeur des colonnes suit leur contenu"
  ],
  "notes_en": [
-  "Document: highlighting now includes the number, with no gap between lines",
-  "Document: sans-serif text, serif headings",
-  "Colours now show as a list, with their names",
-  "Document: marks beside the text show where you are, with a preview on hover",
-  "Document: section numbers are now black"
+  "Pasting a course keeps its headings, lists, checkboxes and tables",
+  "Works from Word, Google Docs, Notion, Claude, a web page or plain text",
+  "A long pasted course opens folded to its main sections on the map",
+  "Tables: column widths follow their content"
  ],
  "electron": 45,
- "fichier": "ramure-2.7.0.json.gz",
- "taille": 334068,
- "sha256": "324f1c92e6e4684f3bc6df9a98f308bf2a2c103bf4a586fa8a32065171d5d74a"
+ "fichier": "ramure-2.8.0.json.gz",
+ "taille": 347288,
+ "sha256": "39463643a253820ed44e5c5515b4f02b78e63902cba8f96d59321feaef642038"
 }

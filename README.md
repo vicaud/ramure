@@ -72,6 +72,7 @@ While you answer, the map hides the boxes that would give it away. Afterwards, a
 | **Layouts** | vertical, compact, horizontal or left to right |
 | **Levels** | fold a whole chapter to the depth you want |
 | **Smart colours** | one colour per main section, also used to highlight headings in the document |
+| **Smart paste** | paste a course from Word, Google Docs, Notion or a web page: headings, lists, checkboxes and tables are kept |
 | **Numbering** | automatic I. A. 1., typed by hand, or hidden |
 | **Formatting** | colours, fills, any text size, bold, highlights, links |
 | **Content** | notes, tasks, tables |

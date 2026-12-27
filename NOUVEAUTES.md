@@ -1,5 +1,11 @@
 # What's new / Nouveautés
 
+## 2.8.0 (27 December 2026)
+- Pasting a course keeps its headings, lists, checkboxes and tables. (Coller un cours garde ses titres, ses listes, ses cases à cocher et ses tableaux.)
+- Works from Word, Google Docs, Notion, Claude, a web page or plain text. (Marche depuis Word, Google Docs, Notion, Claude, une page web ou du texte simple.)
+- A long pasted course opens folded to its main sections on the map. (Un long cours collé arrive replié sur ses grandes parties dans la carte.)
+- Tables: column widths follow their content. (Tableaux : la largeur des colonnes suit leur contenu.)
+
 ## 2.7.0 (27 December 2026)
 - Document: highlighting now includes the section number, with no gap between lines. (Le surlignage prend aussi le numéro, sans blanc entre deux lignes.)
 - Document: sans-serif text, serif headings, and section numbers in black. (Texte sans empattements, titres avec, numéros en noir.)

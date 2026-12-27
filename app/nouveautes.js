@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.8.0','27 décembre 2026',['Coller un cours garde ses titres, ses listes, ses cases à cocher et ses tableaux','Marche depuis Word, Google Docs, Notion, Claude, une page web ou du texte simple','Un long cours collé arrive replié sur ses grandes parties dans la carte','Tableaux : la largeur des colonnes suit leur contenu']],
 ['2.7.0','27 décembre 2026',['Document : le surlignage prend aussi le numéro, sans blanc entre deux lignes','Document : texte sans empattements, titres avec empattements','Les couleurs s’affichent en liste, avec leur nom','Document : des traits à côté du texte montrent où tu en es, avec un aperçu au survol','Document : les numéros des parties sont en noir']],
 ['2.6.0','27 décembre 2026',['Coloration intelligente : un bouton donne une couleur à chaque grande partie','Document : les titres sont surlignés avec les couleurs de la carte, à activer ou non']],
 ['2.5.1','27 décembre 2026',['La touche s’affiche juste à côté du +']],
