@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.3.0','27 décembre 2026',['Document : chaque niveau garde le même signe partout, I. puis A. puis 1.','Le sommaire montre aussi les sous-sous-parties']],
 ['2.2.2','27 décembre 2026',['Correction : la molette fait de nouveau défiler le document']],
 ['2.2.1','27 décembre 2026',['Ctrl + Z sur une case créée par erreur l’efface et te ramène à la case précédente']],
 ['2.2.0','27 décembre 2026',['La touche à utiliser s’affiche quand tu passes la souris sur un +','Un rappel sous la case : Maj + Entrée pour aller à la ligne']],

@@ -412,3 +412,5 @@ La touche à utiliser s’affiche quand tu passes la souris sur un +|Hover over 
 Un rappel sous la case : Maj + Entrée pour aller à la ligne|A reminder under the box: Shift + Enter for a new line
 Ctrl + Z sur une case créée par erreur l’efface et te ramène à la case précédente|Ctrl + Z on a box created by mistake removes it and takes you back to the previous one
 Correction : la molette fait de nouveau défiler le document|Fixed: the mouse wheel scrolls the document again
+Document : chaque niveau garde le même signe partout, I. puis A. puis 1.|Document: each level keeps the same numbering everywhere, I. then A. then 1.
+Le sommaire montre aussi les sous-sous-parties|The table of contents also shows the third level

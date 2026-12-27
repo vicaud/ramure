@@ -15,12 +15,16 @@ function sym(ln,i,n){const k=Math.min(ln,4);if(k===2||k===0&&n>15||(k===1||k===3
 function chap(R=dTree(),mode=doc.num||'auto'){dl=[];dq=new Map();
   const nested=n=>n.children.some(c=>c.children.length>1||nested(c));
   const add=(n,p,d,label,pre,li)=>{n._p=p;n._d=d;const o={n,p,d,label,pre,li};dl.push(o);dq.set(n.id,o)};
-  // une branche unique ne prend pas de numéro : le niveau suivant reprend la numérotation
-  const go=(p,d,ln,path)=>{const l=p.children,m=l.length,ty=l.map(c=>typed(c.text)),cnt=ty.filter(Boolean).length,li=d>2&&l.every(c=>!c.children.length);
-    l.forEach((c,i)=>{const ls=p.ls;const t=ty[i]&&(cnt>1&&cnt>=m/2||ty[i].o.includes(i+1))?ty[i]:null;let lab='',pre=0,nx=m>1?ln+1:ln,pa=path;
-      if(ls){lab=ls==='puce'?'•':'';pre=t?t.len:0;nx=ln}else if(mode==='dec'){pa=path+(i+1)+'.';lab=pa;pre=t?t.len:0}else if(mode==='auto'){if(t){lab=t.s+'.';pre=t.len;nx=t.ln+1}else if(m>1)lab=sym(ln,i,m)+'.'}
-      add(c,p,d,lab,pre,li);go(c,d+1,nx,pa)})};
-  for(const r of R){add(r,null,0,'',0,false);go(r,1,nested(r)?0:2,'')}}
+  // un même niveau porte toujours le même signe, même si les numéros tapés à la main disent autre chose ;
+  // un niveau où il n'y a jamais qu'une seule branche ne compte pas
+  let rang=[];const niveaux=r=>{const max=[];const w=(n,d)=>{max[d]=Math.max(max[d]||0,n.children.length);n.children.forEach(c=>w(c,d+1))};w(r,1);let k=nested(r)?0:2;rang=max.map(m=>{const v=k;if(m>1)k++;return v})};
+  const go=(p,d,path)=>{const l=p.children,m=l.length,ty=l.map(c=>typed(c.text)),cnt=ty.filter(Boolean).length,li=d>2&&l.every(c=>!c.children.length);
+    l.forEach((c,i)=>{const ls=p.ls;const t=ty[i]&&(cnt>1&&cnt>=m/2||ty[i].o.includes(i+1))?ty[i]:null;let lab='',pre=0,pa=path;
+      if(ls){lab=ls==='puce'?'•':'';pre=t?t.len:0}else if(mode==='dec'){pa=path+(i+1)+'.';lab=pa;pre=t?t.len:0}else if(mode==='auto'){if(t)pre=t.len;if(t||m>1)lab=sym(rang[d],i,m)+'.'}
+      add(c,p,d,lab,pre,li);go(c,d+1,pa)})};
+  for(const r of R){add(r,null,0,'',0,false);niveaux(r);go(r,1,'')}}
+// au sommaire : jusqu'aux sous-sous-parties, sauf les cases rédigées
+const auSom=o=>o.d<=3&&(!o.li||o.n.text.length<=120);
 
 // après un ajout, un retrait ou un déplacement, les numéros tapés à la main sont remis dans l'ordre
 const SY=(ln,v)=>ln===0?ROM(v):ln===1&&v<27?String.fromCharCode(64+v):ln===3&&v<27?String.fromCharCode(96+v):''+v;
@@ -62,10 +66,10 @@ function docHTML(){return dl.map(o=>{const n=o.n,c=cget(o,'t'),br=t=>!t||t.endsW
   if(n.note||dnew===n.id){const p=cget(o,'n');h+=`<div class="blk note${p.t?'':' vide'}" style="--d:${Math.max(0,Math.min(o.d,7)-2)}${AL[n.nal]?';text-align:'+AL[n.nal]:''}" data-id="${n.id}" data-k="n">${rhtml(p.t,p.f)}${br(p.t)}</div>`}return h+tblHTML(n,o)}).join('')}
 const bls=()=>[...dh.querySelectorAll('.blk')],near_=(b,k)=>{const l=bls();return l[l.indexOf(b)+k]||null};
 function drawDoc(){if(!dh||vue==='carte'||dsrc||!doc)return;chap();dh.style.setProperty('--lh',doc.inter||1.6);const h=docHTML();if(dh._h!==h){dh.innerHTML=h;dh._h=h}drawToc()}
-function drawToc(){const t=$('toc'),h=dl.filter(o=>o.d<=3&&!o.li).map(o=>`<button data-id="${o.n.id}" style="--d:${o.d}" class="t${Math.min(o.d,3)}"><span>${o.label?`<b>${esc(o.label)}</b> `:''}${esc(o.n.text.slice(o.pre).replace(/\n/g,' ')||'Untitled')}</span></button>`).join('');if(t._h!==h){t.innerHTML=h;t._h=h}spy();
+function drawToc(){const t=$('toc'),h=dl.filter(auSom).map(o=>`<button data-id="${o.n.id}" style="--d:${o.d}" class="t${Math.min(o.d,3)}"><span>${o.label?`<b>${esc(o.label)}</b> `:''}${esc(o.n.text.slice(o.pre).replace(/\n/g,' ')||'Untitled')}</span></button>`).join('');if(t._h!==h){t.innerHTML=h;t._h=h}spy();
   const w=dl.reduce((a,o)=>a+((o.n.text.slice(o.pre)+' '+(o.n.note||'')).match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)||[]).length,0),p=dl.filter(o=>o.d===1).length;$('dcount').textContent=`${p} section${p>1?'s':''}, ${w} word${w>1?'s':''}`;
   const on=!doc.txt,s=$('dlink');s.setAttribute('aria-checked',on);s.querySelector('span').textContent=on?'Linked to the map':'Separate from the map';s.title=on?'Every change happens on both sides. Click to separate them.':'The document and the map are independent. Click to link them.'}
-function spy(){let c=null;const y=$('dpage').getBoundingClientRect().top+130;for(const b of bls()){if(b.getBoundingClientRect().top>y)break;const o=dq.get(b.dataset.id);if(o&&o.d<=3&&!o.li)c=o.n.id}const t=$('toc');for(const b of t.children){const o=b.dataset.id===c;b.classList.toggle('on',o);if(o&&t.k!==c){t.k=c;const y=b.offsetTop-t.offsetTop;if(y<t.scrollTop+20||y+b.offsetHeight>t.scrollTop+t.clientHeight-20)t.scrollTop=y-t.clientHeight/2}}}
+function spy(){let c=null;const y=$('dpage').getBoundingClientRect().top+130;for(const b of bls()){if(b.getBoundingClientRect().top>y)break;const o=dq.get(b.dataset.id);if(o&&auSom(o))c=o.n.id}const t=$('toc');for(const b of t.children){const o=b.dataset.id===c;b.classList.toggle('on',o);if(o&&t.k!==c){t.k=c;const y=b.offsetTop-t.offsetTop;if(y<t.scrollTop+20||y+b.offsetHeight>t.scrollTop+t.clientHeight-20)t.scrollTop=y-t.clientHeight/2}}}
 const blk=(id,k='t')=>dh.querySelector(`[data-id="${id}"][data-k="${k}"]`);
 function goDoc(id){const b=blk(id);if(!b)return;b.scrollIntoView({block:'start',behavior:still_.matches?'auto':'smooth'});caret(id,'t',0)}
 

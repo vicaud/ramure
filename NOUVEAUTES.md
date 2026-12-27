@@ -1,5 +1,9 @@
 # What's new / Nouveautés
 
+## 2.3.0 (27 December 2026)
+- Document: each level keeps the same numbering everywhere, I. then A. then 1. (Chaque niveau garde le même signe partout.)
+- The table of contents also shows the third level. (Le sommaire montre aussi les sous-sous-parties.)
+
 ## 2.2.2 (27 December 2026)
 - Fixed: the mouse wheel scrolls the document again. (La molette fait de nouveau défiler le document.)
 

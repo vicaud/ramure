@@ -1,14 +1,16 @@
 {
- "version": "2.2.2",
+ "version": "2.3.0",
  "date": "27 décembre 2026",
  "notes": [
-  "Correction : la molette fait de nouveau défiler le document"
+  "Document : chaque niveau garde le même signe partout, I. puis A. puis 1.",
+  "Le sommaire montre aussi les sous-sous-parties"
  ],
  "notes_en": [
-  "Fixed: the mouse wheel scrolls the document again"
+  "Document: each level keeps the same numbering everywhere, I. then A. then 1.",
+  "The table of contents also shows the third level"
  ],
  "electron": 45,
- "fichier": "ramure-2.2.2.json.gz",
- "taille": 315138,
- "sha256": "c8815637fc892975de5a67b257fe660edd29663791117bb47b42b9313f564cab"
+ "fichier": "ramure-2.3.0.json.gz",
+ "taille": 316027,
+ "sha256": "6ffc6efcaeca4a225a30a0d77d3987a192d314ef8ef77ccf320d57570c8cbdca"
 }
