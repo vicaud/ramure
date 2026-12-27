@@ -9,16 +9,13 @@ Couleur du fond|Fill colour
 M’interroger sur cette case|Quiz me on this box
 Noir|Black
 Gris|Grey
-Couleur|Colour
 Autre couleur|Another colour
 Auto|Auto
-Couleur de base des paramètres|Default colour from Settings
 Sans fond|No fill
 Titre|Title
 Grand|Large
 Moyen|Medium
 Petit|Small
-clair|light
 Réduire|Smaller
 De|From
 à|to
@@ -437,3 +434,26 @@ Les titres reprennent les couleurs de la carte. Cliquez pour les enlever.|Headin
 Surligner les titres avec les couleurs de la carte|Highlight headings with the map’s colours
 Coloration intelligente : un bouton donne une couleur à chaque grande partie|Smart colours: one button gives each main section its own colour
 Document : les titres sont surlignés avec les couleurs de la carte, à activer ou non|Document: headings are highlighted with the map’s colours, on or off
+Personnalisée|Custom
+Claires|Light
+Vives|Bold
+Aucune|None
+Automatique|Automatic
+Rouge|Red
+Orange|Orange
+Jaune|Yellow
+Ocre|Ochre
+Vert|Green
+Bleu sarcelle|Teal
+Bleu|Blue
+Violet|Purple
+Rose|Pink
+Ardoise|Slate
+Document : le surlignage prend aussi le numéro, sans blanc entre deux lignes|Document: highlighting now includes the number, with no gap between lines
+Document : texte sans empattements, titres avec empattements|Document: sans-serif text, serif headings
+Les couleurs s’affichent en liste, avec leur nom|Colours now show as a list, with their names
+Document : des traits à côté du texte montrent où tu en es, avec un aperçu au survol|Document: marks beside the text show where you are, with a preview on hover
+Document : les numéros des parties sont en noir|Document: section numbers are now black
+sous-parties,|subsections,
+sous-partie,|subsection,
+mots|words

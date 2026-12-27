@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.7.0','27 December 2026',['Document: highlighting now includes the number, with no gap between lines','Document: sans-serif text, serif headings','Colours now show as a list, with their names','Document: marks beside the text show where you are, with a preview on hover','Document: section numbers are now black']],
 ['2.6.0','27 December 2026',['Smart colours: one button gives each main section its own colour','Document: headings are highlighted with the map’s colours, on or off']],
 ['2.5.1','27 December 2026',['The key now appears right beside the +']],
 ['2.5.0','27 December 2026',['Settings: forget past study sessions, for one map or all of them']],

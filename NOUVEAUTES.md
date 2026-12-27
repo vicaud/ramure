@@ -1,5 +1,11 @@
 # What's new / Nouveautés
 
+## 2.7.0 (27 December 2026)
+- Document: highlighting now includes the section number, with no gap between lines. (Le surlignage prend aussi le numéro, sans blanc entre deux lignes.)
+- Document: sans-serif text, serif headings, and section numbers in black. (Texte sans empattements, titres avec, numéros en noir.)
+- Colours show as a list, with their names. (Les couleurs s'affichent en liste, avec leur nom.)
+- Document: marks beside the text show where you are, with a preview on hover. (Des traits à côté du texte, avec un aperçu au survol.)
+
 ## 2.6.0 (27 December 2026)
 - Smart colours: one button gives each main section its own colour. (Coloration intelligente : une couleur par grande partie.)
 - Document: headings are highlighted with the map's colours, on or off. (Les titres du document sont surlignés avec les couleurs de la carte.)

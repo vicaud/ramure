@@ -1,16 +1,22 @@
 {
- "version": "2.6.0",
+ "version": "2.7.0",
  "date": "27 décembre 2026",
  "notes": [
-  "Coloration intelligente : un bouton donne une couleur à chaque grande partie",
-  "Document : les titres sont surlignés avec les couleurs de la carte, à activer ou non"
+  "Document : le surlignage prend aussi le numéro, sans blanc entre deux lignes",
+  "Document : texte sans empattements, titres avec empattements",
+  "Les couleurs s’affichent en liste, avec leur nom",
+  "Document : des traits à côté du texte montrent où tu en es, avec un aperçu au survol",
+  "Document : les numéros des parties sont en noir"
  ],
  "notes_en": [
-  "Smart colours: one button gives each main section its own colour",
-  "Document: headings are highlighted with the map’s colours, on or off"
+  "Document: highlighting now includes the number, with no gap between lines",
+  "Document: sans-serif text, serif headings",
+  "Colours now show as a list, with their names",
+  "Document: marks beside the text show where you are, with a preview on hover",
+  "Document: section numbers are now black"
  ],
  "electron": 45,
- "fichier": "ramure-2.6.0.json.gz",
- "taille": 325846,
- "sha256": "a08aea07b164ef2aee636557cefba5c32c11723a849e5cb0161d67985b09dd9b"
+ "fichier": "ramure-2.7.0.json.gz",
+ "taille": 334068,
+ "sha256": "324f1c92e6e4684f3bc6df9a98f308bf2a2c103bf4a586fa8a32065171d5d74a"
 }
