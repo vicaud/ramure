@@ -1,0 +1,102 @@
+const {app,BrowserWindow,ipcMain,shell,nativeTheme,dialog,clipboard,ClipboardItem,net,safeStorage}=require('electron');
+const fs=require('fs'),path=require('path'),os=require('os');
+if(!app.requestSingleInstanceLock())app.quit();
+const sync=require('./sync.js'),{okId}=sync;
+const SRV=process.env.RAMURE_SERVEUR||'https://ramure.habitsvic.workers.dev';let serveur=false;
+const sonde=async()=>{try{const x=await net.fetch(SRV+'/',{signal:AbortSignal.timeout(4000)});serveur=x.ok&&await x.text()==='Ramure'}catch{serveur=false}};
+const compte=require('./compte.js')(SRV,(u,o)=>net.fetch(u,o));
+let win;
+const B=global.RAMURE,maj=B?require('./maj.js')(B,(u,o)=>net.fetch(u,o),()=>{if(win&&!win.isDestroyed())win.webContents.send('maj')}):null;
+const rep=f=>async(_e,...a)=>{try{return{ok:true,v:await f(...a)}}catch(e){return{ok:false,error:String(e.message||e)}}};
+ipcMain.handle('maj',rep(async o=>{if(!maj)return{version:require('./package.json').version,etat:'a-jour'};if(o==='chercher')await maj.chercher();else if(o==='installer')maj.installer();else if(o==='pret')B.confirme();return maj.info()}));
+ipcMain.handle('ia',rep((op,b)=>{const c=code();if(!c)throw Error('il faut un compte Ramure');return compte.ia(c,op,b)}));
+const dir=()=>{const d=path.join(app.getPath('documents'),'Ramure');fs.mkdirSync(d,{recursive:true});return d};
+const file=i=>path.join(dir(),i+'.ramure');
+const on=(ch,fn)=>ipcMain.on(ch,(e,...a)=>{try{e.returnValue={ok:true,v:fn(...a)}}catch(x){e.returnValue={ok:false,error:String(x.message||x)}}});
+on('list',()=>fs.readdirSync(dir()).filter(f=>f.endsWith('.ramure')&&okId(f.slice(0,-7))).map(f=>{try{return JSON.parse(fs.readFileSync(path.join(dir(),f),'utf8'))}catch{return null}}).filter(Boolean));
+// base = version dont part la modification : si le fichier a changé entre-temps, on garde les deux
+on('save',(id,json,base)=>{if(!okId(id))throw Error('id');const cur=sync.read(dir(),id);let copied=false;if(cur&&!cur.bad&&base&&cur.u!==base){sync.put(dir(),sync.fork(cur));copied=true}
+  garde(id,cur);sync.noTomb(dir(),id);sync.write(dir(),id+'.ramure',json);plan(1200);return copied});
+// historique : une version au plus toutes les cinq minutes, les 60 dernières, sur ce PC
+const vdir=id=>path.join(app.getPath('userData'),'versions',id),vlist=id=>{try{return fs.readdirSync(vdir(id)).map(f=>+f.replace('.json','')).filter(Boolean).sort((a,b)=>b-a)}catch{return[]}};
+function garde(id,cur){try{if(!cur||cur.bad)return;const l=vlist(id);if(l[0]&&Date.now()-l[0]<3e5)return;fs.mkdirSync(vdir(id),{recursive:true});sync.write(vdir(id),(cur.u||Date.now())+'.json',cur.t);for(const t of l.slice(59))fs.rmSync(path.join(vdir(id),t+'.json'),{force:true})}catch{}}
+const vread=(id,t)=>JSON.parse(fs.readFileSync(path.join(vdir(id),Math.trunc(t)+'.json'),'utf8'));
+on('versions',id=>{if(!okId(id))throw Error('id');const cnt=n=>1+(n.children||[]).reduce((a,c)=>a+cnt(c),0);return vlist(id).map(t=>{try{return{t,n:vread(id,t).roots.reduce((a,r)=>a+cnt(r),0)}}catch{return null}}).filter(Boolean)});
+on('version',(id,t)=>{if(!okId(id)||!Number.isFinite(t))throw Error('id');return vread(id,t)});
+on('lien',u=>{if(!/^(https?:\/\/|mailto:)/i.test(String(u)))throw Error('lien');shell.openExternal(String(u))});
+on('trash',id=>{if(!okId(id))throw Error('id');sync.setTomb(dir(),id,Date.now());trash(file(id));plan(300)});
+const trash=f=>{if(!fs.existsSync(f))return;const t=path.join(app.getPath('temp'),'Ramure '+path.basename(f));try{fs.renameSync(f,t);shell.trashItem(t).catch(()=>{})}catch{shell.trashItem(f).catch(()=>{})}};
+
+// ---------- synchronisation ----------
+const cfgFile=()=>path.join(app.getPath('userData'),'reglages.json');
+let cfg={sync:null,base:{},compte:null},timer=null,watcher=null,state='',at=0,why='',busy=null,again=false,last=0;
+function loadCfg(){try{cfg={sync:null,base:{},compte:null,...JSON.parse(fs.readFileSync(cfgFile(),'utf8'))}}catch{}}
+const saveCfg=()=>{try{sync.write(app.getPath('userData'),'reglages.json',JSON.stringify(cfg))}catch{}};
+const isDir=p=>{try{return fs.statSync(p).isDirectory()}catch{return false}};
+// le code est rangé chiffré par Windows quand c'est possible
+const lock=c=>{try{if(safeStorage.isEncryptionAvailable())return{e:safeStorage.encryptString(c).toString('base64')}}catch{}return{c}};
+const code=()=>{const k=cfg.compte;if(!k)return null;if(k.c)return k.c;try{return safeStorage.decryptString(Buffer.from(k.e,'base64'))}catch{return null}};
+const home=()=>path.join(app.getPath('userData'),'compte');
+const tell=()=>{if(win&&!win.isDestroyed())win.webContents.send('etat')};
+function runCompte(){if(busy){again=true;return busy}const c=code(),ref=cfg.base;last=Date.now();if(!c){state='code';return Promise.resolve()}
+  busy=compte.sync({code:c,local:dir(),home:home(),ref,trash,save:()=>{if(cfg.base===ref)saveCfg()}}).then(ch=>{if(cfg.base!==ref)return;state='ok';why='';at=Date.now();if(ch&&win&&!win.isDestroyed())win.webContents.send('changed')},e=>{if(cfg.base!==ref)return;state=e.status===401?'code':'off';why=e.message}).finally(()=>{busy=null;tell();if(again){again=false;plan(200)}});return busy}
+async function stopAll(){watcher?.close();watcher=null;clearTimeout(timer);cfg.sync=null;cfg.compte=null;cfg.base={};state='';why='';at=0;if(busy)await busy;fs.rmSync(home(),{recursive:true,force:true});saveCfg()}
+ipcMain.handle('compte',async(_e,op,arg)=>{try{let created=false;
+  if(op==='create'){const c=compte.newCode();await compte.create(c);await stopAll();cfg.compte=lock(c);saveCfg();created=true;await runCompte()}
+  else if(op==='login'){const c=compte.norm(arg);if(!c)throw Error('ce code n’est pas complet ou contient une erreur');await compte.check(c);await stopAll();cfg.compte=lock(c);saveCfg();await runCompte()}
+  else if(op==='now')await runCompte();
+  else if(op==='logout'){if(cfg.compte)await runCompte();await stopAll()}
+  else if(op==='delete'){const c=code();if(c)await compte.remove(c);await stopAll()}
+  return{ok:true,v:{...info(),created}}}catch(e){return{ok:false,error:String(e.message||e)}}});
+function plan(ms){if(!cfg.sync&&!cfg.compte)return;clearTimeout(timer);timer=setTimeout(()=>run(),ms)}
+function run(){clearTimeout(timer);if(cfg.compte){runCompte();return false}if(!cfg.sync){state='';return false}if(!isDir(cfg.sync.dir)){state='off';return false}
+  try{const c=sync.merge(dir(),cfg.sync.dir,cfg.base,trash);saveCfg();state='ok';watch();if(c&&win&&!win.isDestroyed())win.webContents.send('changed');return c}catch(e){state='off';return false}}
+function watch(){if(watcher)return;try{watcher=fs.watch(cfg.sync.dir,()=>plan(900));watcher.on('error',()=>{watcher?.close();watcher=null})}catch{watcher=null}}
+function info(){const c=code();return{serveur,compte:cfg.compte&&{code:c?compte.show(c):'',at,why},sync:cfg.sync&&{id:cfg.sync.id,name:cfg.sync.name,dir:cfg.sync.dir},state,local:dir(),places:clouds().map(({id,name,dir})=>({id,name,ready:!!dir}))}}
+ipcMain.handle('sync',async(_e,to)=>{try{
+  if(!to&&!cfg.compte&&!serveur)await sonde();
+  if(to==='now')run();
+  else if(to==='pc')await stopAll();
+  else if(to==='open')await shell.openPath(cfg.sync&&isDir(cfg.sync.dir)?cfg.sync.dir:dir());
+  else if(to){let c;if(to==='other'){const r=await dialog.showOpenDialog(win,{title:'Dossier partagé entre vos PC',properties:['openDirectory','createDirectory']});if(r.canceled||!r.filePaths[0])return{ok:true,v:info()};const d=r.filePaths[0];if(path.resolve(d)===path.resolve(dir()))throw Error('ce dossier est déjà celui de ce PC');c={id:'other',name:path.basename(d)||d,dir:d}}
+    else{const k=clouds().find(x=>x.id===to);if(!k)throw Error('service introuvable');if(!k.dir){await shell.openExternal('https://www.google.com/drive/download/');return{ok:true,v:info()}}c={id:k.id,name:k.name,dir:path.join(k.dir,'Ramure')};fs.mkdirSync(c.dir,{recursive:true})}
+    await stopAll();cfg.sync=c;saveCfg();run()}
+  return{ok:true,v:info()}}catch(e){return{ok:false,error:String(e.message||e)}}});
+on('theme',(dark,src)=>{nativeTheme.themeSource=src;if(win&&process.platform!=='darwin')try{win.setTitleBarOverlay({color:'#00000000',symbolColor:dark?'#a5a7ab':'#6d6f73',height:44})}catch{}});
+ipcMain.handle('copy',async(_e,b)=>{try{await clipboard.write([new ClipboardItem({'image/png':new Blob([b],{type:'image/png'})})]);return{ok:true}}catch(e){return{ok:false,error:String(e.message||e)}}});
+// dossiers synchronisés présents sur ce PC
+const first=l=>l.find(p=>{try{return p&&fs.statSync(p).isDirectory()}catch{return false}});
+function clouds(){const h=os.homedir(),o=[{id:'drive',name:'Google Drive',dir:first([...'GHI'].flatMap(l=>[l+':\\Mon Drive',l+':\\My Drive']).concat(['Mon Drive','My Drive','Google Drive'].map(n=>path.join(h,n))))}];
+  for(const[id,name,d]of[['onedrive','OneDrive',process.env.OneDrive||path.join(h,'OneDrive')],['dropbox','Dropbox',path.join(h,'Dropbox')],['icloud','iCloud Drive',path.join(h,'iCloudDrive')]])if(first([d]))o.push({id,name,dir:d});return o}
+on('places',()=>clouds().map(({id,name})=>({id,name})));
+const freeName=(d,n)=>{let p=path.join(d,n+'.pdf');for(let i=2;fs.existsSync(p);i++)p=path.join(d,`${n} (${i}).pdf`);return p};
+// une seule grande page : on agrandit la hauteur jusqu'à ce que tout tienne
+async function tenant(v,html,tmp){let h=1100;for(let i=0;i<12;i++){const m={top:.7,bottom:.7,left:.95,right:.95},b=await v.webContents.printToPDF({printBackground:true,pageSize:{width:8.27,height:h/96},margins:m}),n=(b.toString('latin1').match(/\/Type\s*\/Page[^s]/g)||[]).length;if(n<=1||h>=19000)return b;h=Math.min(19000,Math.max(h+300,Math.ceil(h*(n-.4))))}}
+async function docPdf(html,suite){const tmp=path.join(app.getPath('temp'),`ramure-${process.pid}-${Date.now()}.html`);fs.writeFileSync(tmp,html);const v=new BrowserWindow({show:false,webPreferences:{sandbox:true,javascript:false}});
+  try{await v.loadFile(tmp);await new Promise(r=>setTimeout(r,250));if(suite)return await tenant(v,html,tmp);return await v.webContents.printToPDF({printBackground:true,pageSize:'A4',margins:{top:.9,bottom:.9,left:.95,right:.95}})}finally{v.destroy();fs.rmSync(tmp,{force:true})}}
+async function makePdf(svg){const m=/^<svg [^>]*?width="(\d+)" height="(\d+)"/.exec(svg);if(!m)throw Error('svg');const k=Math.min(1,14000/Math.max(+m[1],+m[2])),w=Math.ceil(m[1]*k),h=Math.ceil(m[2]*k);
+  const tmp=path.join(app.getPath('temp'),`ramure-${process.pid}-${Date.now()}.html`);fs.writeFileSync(tmp,`<!DOCTYPE html><meta charset="utf-8"><style>@page{size:${w}px ${h}px;margin:0}html,body{margin:0;overflow:hidden}svg{display:block}</style>`+svg.replace(/width="\d+" height="\d+"/,`width="${w}" height="${h}"`));
+  const v=new BrowserWindow({show:false,webPreferences:{sandbox:true,javascript:false}});try{await v.loadFile(tmp);await new Promise(r=>setTimeout(r,250));return await v.webContents.printToPDF({printBackground:true,preferCSSPageSize:true,pageRanges:'1'})}finally{v.destroy();fs.rmSync(tmp,{force:true})}}
+ipcMain.handle('pdf',async(_e,{svg,html,suite,name,to})=>{try{
+  const n=String(name).replace(/[\\/:*?"<>|\x00-\x1f]/g,' ').trim().replace(/[. ]+$/,'').slice(0,80)||'Carte';
+  if(to==='ask'){const r=await dialog.showSaveDialog(win,{title:'Exporter en PDF',defaultPath:path.join(app.getPath('documents'),n+'.pdf'),filters:[{name:'PDF',extensions:['pdf']}]});if(r.canceled||!r.filePath)return{ok:true,v:{}};fs.writeFileSync(r.filePath,html?await docPdf(String(html),!!suite):await makePdf(svg));return{ok:true,v:{message:'PDF enregistré'}}}
+  const c=clouds().find(x=>x.id===to);if(!c)throw Error('emplacement introuvable');const data=await makePdf(svg);
+  if(c.dir){const d=path.join(c.dir,'Ramure');fs.mkdirSync(d,{recursive:true});fs.writeFileSync(freeName(d,n),data);return{ok:true,v:{message:`PDF ajouté dans ${c.name}, dossier Ramure`}}}
+  const d=path.join(dir(),'Exports');fs.mkdirSync(d,{recursive:true});const f=freeName(d,n);fs.writeFileSync(f,data);await shell.openExternal('https://drive.google.com/drive/my-drive');shell.showItemInFolder(f);return{ok:true,v:{message:'Glissez le PDF dans la page Google Drive'}}
+}catch(e){return{ok:false,error:String(e.message||e)}}});
+app.whenReady().then(()=>{
+  if(maj){setTimeout(maj.chercher,6000);setInterval(maj.chercher,216e5)}
+  loadCfg();run();sonde();setInterval(()=>{if(!cfg.compte||win?.isFocused()||Date.now()-last>120000)run()},25000);
+  win=new BrowserWindow({width:1280,height:820,minWidth:640,minHeight:440,show:false,title:'Ramure',
+    backgroundColor:nativeTheme.shouldUseDarkColors?'#18191b':'#fbfbfa',autoHideMenuBar:true,
+    titleBarStyle:'hidden',titleBarOverlay:{color:'#00000000',symbolColor:'#6d6f73',height:44},
+    webPreferences:{preload:path.join(__dirname,'preload.js'),contextIsolation:true,sandbox:true,spellcheck:false}});
+  win.removeMenu();
+  win.webContents.setWindowOpenHandler(()=>({action:'deny'}));
+  win.webContents.on('will-navigate',e=>e.preventDefault());
+  win.once('ready-to-show',()=>win.show());
+  win.on('focus',()=>plan(200));
+  win.loadFile(path.join(__dirname,'index.html'));
+});
+app.on('second-instance',()=>{if(win){if(win.isMinimized())win.restore();win.focus()}});
+app.on('window-all-closed',()=>{if(cfg.compte)Promise.race([runCompte().then(()=>again&&runCompte()),new Promise(r=>setTimeout(r,5000))]).finally(()=>app.quit());else{run();app.quit()}});

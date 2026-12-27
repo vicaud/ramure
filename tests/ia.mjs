@@ -1,0 +1,16 @@
+// vrai serveur, IA simulée : tri des questions, verdicts, limites
+import {Miniflare} from 'miniflare';import fs from 'fs';import A from 'assert';import {randomBytes} from 'crypto';
+const faux=`import w from './worker.js';let n=0;const Q=[{q:"Pourquoi espacer les révisions aide-t-il à retenir ?",type:"expliquer",points:["Retrouver demande un effort","Cet effort consolide la trace"],indices:["Que ressens-tu quand tu cherches ?","L'effort consolide quoi ?"],passage:"Retrouver demande un effort, et cet effort consolide la trace.",case:2},{q:"En quelle année Ebbinghaus mesure-t-il son oubli ?",type:"expliquer",points:["1885"],indices:["Quand ?"],passage:"Retrouver demande un effort, et cet effort consolide la trace.",case:1},{q:"Pourquoi la Lune influence-t-elle la mémoire des élèves ?",type:"expliquer",points:["Rien"],indices:["?"],passage:"La Lune agit fortement sur le cerveau humain.",case:1}];
+const AI={run:async(m,o)=>{const s=o.messages[0].content,u=o.messages[1].content;return{choices:[{message:{content:s.startsWith('Tu prépares')?'Voici : '+JSON.stringify(Q):s.startsWith('Explique')?'**Tu** cherches.':/effort/.test(u.split('COPIE')[1])?'{"points":["oui","partiel"],"erreur":false,"extrait":""}':'{"points":["non"],"erreur":true,"extrait":"inventé"}'}}]}}};
+export default{fetch:(r,e)=>w.fetch(r,{DB:e.DB,AI})}`;
+const mf=new Miniflare({modules:[{type:'ESModule',path:'faux.js',contents:faux},{type:'ESModule',path:'worker.js',contents:fs.readFileSync('serveur/worker.js','utf8')}],compatibilityDate:'2026-01-01',d1Databases:['DB'],port:+process.env.PORT||8798});const db=await mf.getD1Database('DB');for(const q of fs.readFileSync('serveur/schema.sql','utf8').split(';').map(s=>s.trim()).filter(Boolean))await db.prepare(q).run();
+const U=String(await mf.ready).replace(/\/$/,''),au='Bearer '+randomBytes(16).toString('hex')+'.'+randomBytes(32).toString('hex'),c=async(p,b,a=au)=>{const r=await fetch(U+p,{method:'POST',headers:{authorization:a},body:b&&JSON.stringify(b)});return[r.status,await r.json()]};
+const cours='Retrouver demande un effort, et cet effort consolide la trace. '.repeat(5);
+A.equal((await c('/v1/ia/juger',{}))[0],401);A.equal((await c('/v1/account'))[0],201);
+let[s,r]=await c('/v1/ia/questions',{cours,cases:['A','B'],partie:'X',n:5});A.equal(s,200);A.equal(r.questions.length,1);A.equal(r.questions[0].case,2);A.match(r.questions[0].indices[1],/Il manque une idée/);
+const q=r.questions[0];[s,r]=await c('/v1/ia/juger',{...q,reponse:'il faut un effort pour retrouver'});A.deepEqual(r.points,['oui','partiel']);
+[s,r]=await c('/v1/ia/juger',{...q,reponse:'je ne sais pas trop'});A.deepEqual(r,{points:['non','non'],erreur:true,extrait:''});
+[s,r]=await c('/v1/ia/juger',{...q,reponse:'espacer les révisions aide à retenir pourquoi'});A.deepEqual(r.points,['non','non']);
+[s,r]=await c('/v1/ia/expliquer',q);A.equal(r.texte,'Tu cherches.');A.equal((await c('/v1/ia/questions',{cours:'court',cases:['A'],n:5}))[0],400);
+await db.prepare("UPDATE limits SET n=399 WHERE k LIKE 'ia:%'").run();A.equal((await c('/v1/ia/expliquer',q))[0],200);A.equal((await c('/v1/ia/expliquer',q))[0],429);
+console.log('ia ok');if(process.argv[2]){await db.prepare('DELETE FROM limits').run();setTimeout(()=>process.exit(),120000)}else{await mf.dispose();process.exit()}

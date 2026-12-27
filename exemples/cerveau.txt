@@ -1,0 +1,130 @@
+Le cerveau et l’apprentissage
+	Les cellules
+		Le neurone
+			Dendrites : elles reçoivent
+			Corps cellulaire : il additionne
+			Axone : il transmet
+			Gaine de myéline : elle accélère
+		Les cellules gliales
+			Astrocytes : ils nourrissent
+			Oligodendrocytes : ils isolent
+			Microglie : elle défend
+		Le message nerveux
+			Potentiel de repos
+			Seuil de déclenchement
+			Tout ou rien
+			L’intensité est codée par la fréquence
+	La synapse
+		Transmission
+			Arrivée du message
+			Entrée de calcium
+			Libération du neurotransmetteur
+			Fixation sur les récepteurs
+			Recapture ou destruction
+		Neurotransmetteurs
+			Glutamate : il excite
+			GABA : il freine
+			Dopamine : motivation, mouvement
+			Sérotonine : humeur, sommeil
+			Acétylcholine : attention, muscles
+		Plasticité
+			Connexion renforcée par l’usage
+			Connexion affaiblie sans usage
+			Nouvelles épines dendritiques
+	Les grandes régions
+		Cortex frontal
+			Planifier
+			Décider
+			Freiner une impulsion
+		Cortex pariétal
+			Toucher
+			Se repérer dans l’espace
+		Cortex temporal
+			Entendre
+			Comprendre les mots
+			Reconnaître les visages
+		Cortex occipital
+			Voir
+		Régions profondes
+			Hippocampe : former les souvenirs
+			Amygdale : réagir à la menace
+			Thalamus : relayer les sens
+			Ganglions de la base : automatiser
+		Cervelet
+			Équilibre
+			Gestes précis
+	La mémoire
+		Mémoire de travail
+			Quelques éléments à la fois
+			Elle s’efface en quelques secondes
+			Regrouper pour retenir plus
+		Mémoire à long terme
+			Épisodique : ce que j’ai vécu
+			Sémantique : ce que je sais
+			Procédurale : ce que je sais faire
+		Trois étapes
+			Encoder
+				Relier au connu
+				Comprendre le sens
+			Consolider
+				Pendant le sommeil
+				Avec le temps
+			Récupérer
+				Avec un indice
+				Sans indice : plus dur, plus utile
+		L’oubli
+			Rapide au début
+			Puis il ralentit
+			Il libère de la place
+	L’attention
+		Sélectionner
+			Un projecteur, pas une lampe
+			Ce qui est ignoré n’est pas appris
+		Soutenir
+			Elle baisse avec la durée
+			Une pause la recharge
+		Le mythe du multitâche
+			On alterne, on ne cumule pas
+			Chaque bascule coûte du temps
+	Bien apprendre
+		Se tester
+			Chercher avant de relire
+			L’effort consolide la trace
+			Se corriger tout de suite
+		Espacer
+			Un jour
+			Trois jours
+			Une semaine
+			Trois semaines
+		Mélanger
+			Alterner les types d’exercices
+			Apprendre à choisir la méthode
+		Expliquer
+			Avec ses propres mots
+			Avec un exemple
+			Repérer ce qui bloque
+		Relier
+			Faire une carte
+			Poser la question : pourquoi ?
+	Le sommeil
+		Cycles
+			Sommeil lent léger
+			Sommeil lent profond
+			Sommeil paradoxal
+		Rôles
+			Rejouer la journée
+			Trier les souvenirs
+			Récupérer
+		Ennemis
+			Lumière le soir
+			Caféine tardive
+			Horaires irréguliers
+	Les émotions
+		Elles marquent les souvenirs
+		Le stress
+			Un peu : il mobilise
+			Trop : il bloque
+		La curiosité
+			Elle prépare à retenir
+		La récompense
+			Elle signale une surprise

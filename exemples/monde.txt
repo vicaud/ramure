@@ -1,0 +1,301 @@
+Comprendre le monde
+	L’Univers
+		Les galaxies
+			Spirales
+			Elliptiques
+			Irrégulières
+			La nôtre : la Voie lactée
+		Les étoiles
+			Naissance dans un nuage de gaz
+			Vie : l’hydrogène fusionne
+			Fin des plus petites : naine blanche
+			Fin des plus massives
+				Supernova
+				Étoile à neutrons
+				Trou noir
+		Le Système solaire
+			Planètes rocheuses
+				Mercure
+				Vénus
+				Terre
+				Mars
+			Planètes géantes
+				Jupiter
+				Saturne
+				Uranus
+				Neptune
+			Petits corps
+				Astéroïdes
+				Comètes
+		Observer
+			Télescopes
+			Radiotélescopes
+			Sondes
+			Voir loin, c’est voir le passé
+	La Terre
+		Sa structure
+			Croûte
+			Manteau
+			Noyau externe liquide
+			Noyau interne solide
+		Les plaques
+			Elles s’écartent
+				Dorsales océaniques
+			Elles se rapprochent
+				Subduction
+				Montagnes
+			Elles coulissent
+				Séismes
+		Les roches
+			Magmatiques
+			Sédimentaires
+			Métamorphiques
+		L’atmosphère
+			Troposphère : la météo
+			Stratosphère : l’ozone
+			Effet de serre
+				Naturel : il rend la Terre habitable
+				Renforcé : il la réchauffe
+		Le cycle de l’eau
+			Évaporation
+			Condensation
+			Précipitations
+			Ruissellement
+			Infiltration
+	Le vivant
+		La cellule
+			Membrane
+			Noyau
+			Mitochondries : l’énergie
+			Chloroplastes : la lumière
+		L’ADN
+			Double hélice
+			Quatre lettres : A, T, C, G
+			Un gène, une information
+			Mutation : une lettre change
+		L’évolution
+			Variations au hasard
+			Sélection naturelle
+			Dérive génétique
+			Ancêtres communs
+		Les grands groupes
+			Bactéries
+			Archées
+			Plantes
+			Champignons
+			Animaux
+		Les écosystèmes
+			Producteurs
+			Consommateurs
+			Décomposeurs
+			Tout est lié
+		La photosynthèse
+			Entrées
+				Lumière
+				Eau
+				Dioxyde de carbone
+			Sorties
+				Dioxygène
+				Sucres
+	L’océan
+		Les couches
+			Zone éclairée
+				0 à 200 m
+				Photosynthèse possible
+				Plancton végétal
+			Zone crépusculaire
+				200 à 1 000 m
+				Bioluminescence
+			Zone de minuit
+				1 000 à 4 000 m
+				Aucune lumière du jour
+			Abysses
+				4 000 à 6 000 m
+				Froid et forte pression
+			Fosses
+				Au-delà de 6 000 m
+				Fosse des Mariannes
+		Les mouvements
+			Vagues
+				Nées du vent
+				L’énergie avance, pas l’eau
+			Marées
+				Attraction de la Lune
+				Aide ou frein du Soleil
+			Courants de surface
+				Poussés par les vents
+				Déviés par la rotation de la Terre
+			Circulation profonde
+				Eau froide : plus dense
+				Eau salée : plus dense
+				Un tour en plusieurs siècles
+		La vie
+			Plancton
+				Végétal : il produit
+				Animal : il broute
+			Récifs coralliens
+				Animal et algue associés
+				Abri de nombreuses espèces
+			Grands fonds
+				Neige marine
+				Sources chaudes
+				Vie sans lumière
+			Mammifères marins
+				Baleines
+				Dauphins
+				Phoques
+		Le climat
+			Il absorbe la chaleur
+			Il absorbe du CO₂
+				L’eau devient plus acide
+				Les coquilles se forment moins bien
+			Il redistribue l’énergie
+				Vers les pôles
+				Vers les fonds
+			Le niveau monte
+				L’eau chaude se dilate
+				Les glaces terrestres fondent
+		Les menaces
+			Surpêche
+			Plastiques
+				Grands déchets
+				Microplastiques
+			Réchauffement
+				Blanchissement des coraux
+				Espèces déplacées
+			Pollutions venues des terres
+		Protéger
+			Aires marines protégées
+			Quotas de pêche
+			Moins de déchets à la source
+			Mieux connaître les fonds
+	Le cerveau et l’apprentissage
+		Les cellules
+			Le neurone
+				Dendrites : elles reçoivent
+				Corps cellulaire : il additionne
+				Axone : il transmet
+				Gaine de myéline : elle accélère
+			Les cellules gliales
+				Astrocytes : ils nourrissent
+				Oligodendrocytes : ils isolent
+				Microglie : elle défend
+			Le message nerveux
+				Potentiel de repos
+				Seuil de déclenchement
+				Tout ou rien
+				L’intensité est codée par la fréquence
+		La synapse
+			Transmission
+				Arrivée du message
+				Entrée de calcium
+				Libération du neurotransmetteur
+				Fixation sur les récepteurs
+				Recapture ou destruction
+			Neurotransmetteurs
+				Glutamate : il excite
+				GABA : il freine
+				Dopamine : motivation, mouvement
+				Sérotonine : humeur, sommeil
+				Acétylcholine : attention, muscles
+			Plasticité
+				Connexion renforcée par l’usage
+				Connexion affaiblie sans usage
+				Nouvelles épines dendritiques
+		Les grandes régions
+			Cortex frontal
+				Planifier
+				Décider
+				Freiner une impulsion
+			Cortex pariétal
+				Toucher
+				Se repérer dans l’espace
+			Cortex temporal
+				Entendre
+				Comprendre les mots
+				Reconnaître les visages
+			Cortex occipital
+				Voir
+			Régions profondes
+				Hippocampe : former les souvenirs
+				Amygdale : réagir à la menace
+				Thalamus : relayer les sens
+				Ganglions de la base : automatiser
+			Cervelet
+				Équilibre
+				Gestes précis
+		La mémoire
+			Mémoire de travail
+				Quelques éléments à la fois
+				Elle s’efface en quelques secondes
+				Regrouper pour retenir plus
+			Mémoire à long terme
+				Épisodique : ce que j’ai vécu
+				Sémantique : ce que je sais
+				Procédurale : ce que je sais faire
+			Trois étapes
+				Encoder
+					Relier au connu
+					Comprendre le sens
+				Consolider
+					Pendant le sommeil
+					Avec le temps
+				Récupérer
+					Avec un indice
+					Sans indice : plus dur, plus utile
+			L’oubli
+				Rapide au début
+				Puis il ralentit
+				Il libère de la place
+		L’attention
+			Sélectionner
+				Un projecteur, pas une lampe
+				Ce qui est ignoré n’est pas appris
+			Soutenir
+				Elle baisse avec la durée
+				Une pause la recharge
+			Le mythe du multitâche
+				On alterne, on ne cumule pas
+				Chaque bascule coûte du temps
+		Bien apprendre
+			Se tester
+				Chercher avant de relire
+				L’effort consolide la trace
+				Se corriger tout de suite
+			Espacer
+				Un jour
+				Trois jours
+				Une semaine
+				Trois semaines
+			Mélanger
+				Alterner les types d’exercices
+				Apprendre à choisir la méthode
+			Expliquer
+				Avec ses propres mots
+				Avec un exemple
+				Repérer ce qui bloque
+			Relier
+				Faire une carte
+				Poser la question : pourquoi ?
+		Le sommeil
+			Cycles
+				Sommeil lent léger
+				Sommeil lent profond
+				Sommeil paradoxal
+			Rôles
+				Rejouer la journée
+				Trier les souvenirs
+				Récupérer
+			Ennemis
+				Lumière le soir
+				Caféine tardive
+				Horaires irréguliers
+		Les émotions
+			Elles marquent les souvenirs
+			Le stress
+				Un peu : il mobilise
+				Trop : il bloque
+			La curiosité
+				Elle prépare à retenir
+			La récompense
+				Elle signale une surprise

@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Ramure</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;font-src 'self' data:">
+<link rel="stylesheet" href="style.css"></head><body>
+<svg id="cv" tabindex="-1" aria-label="Carte mentale"><g id="world"><g id="edges"></g><g id="nodes"></g><g id="plus"></g><g id="over"></g></g></svg>
+<textarea id="ed" spellcheck="false" hidden aria-label="Texte de l'idée"></textarea>
+<header>
+  <button id="bMaps" title="Mes cartes (Ctrl+M)"></button><span id="title"></span><div id="vues" role="group" aria-label="Affichage"><button data-v="carte">Carte</button><button data-v="doc">Document</button><button data-v="deux">Les deux</button></div><span class="grow"></span>
+  <input id="q" placeholder="Rechercher" hidden aria-label="Rechercher">
+  <button id="bMaj" hidden></button><button id="bRev" title="Réviser (Ctrl+R)"></button><button id="bFind" title="Rechercher (Ctrl+F)"></button><button id="bMode" title="Disposition (Ctrl+L)"></button><button id="bTheme"></button><button id="bMore" title="Exporter, importer, aide"></button>
+</header>
+<aside id="side" inert><div class="shead"><span>Mes cartes</span><button id="bNew" title="Nouvelle carte (Ctrl+N)"></button></div><div id="maps"></div></aside>
+<div id="bar" class="float"></div>
+<div id="zoom"><button id="bnum" title="Numéros dans la carte">Numéros</button><button id="blev" title="Niveaux affichés">Niveaux</button><button id="zo" title="Réduire">−</button><button id="zv" title="Ajuster à l'écran (Ctrl+0)">100 %</button><button id="zi" title="Agrandir">+</button></div>
+<svg id="mini" hidden role="img" aria-label="Aperçu de la carte"><g></g><rect rx="4"/></svg>
+<section id="dv" aria-label="Document"><nav id="toc" aria-label="Sommaire"></nav>
+<div id="dpage"><div id="dtext" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Texte du document"></div></div>
+<button id="dlink" role="switch" aria-checked="true"><em></em><span>Lié à la carte</span></button><div id="dcount"></div>
+<div id="dbub" class="float" hidden role="toolbar" aria-label="Mise en forme"><button class="dstyle" title="Style"><span>Partie</span><svg class="i f" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg></button><button id="bsize" title="Taille du texte"><span>16</span><svg class="i f" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg></button><i></i>
+<button data-m="b" title="Gras (Ctrl+B)"><b>G</b></button><button data-m="i" title="Italique (Ctrl+I)"><em>I</em></button><button data-m="u" title="Souligné (Ctrl+U)"><u>S</u></button><button data-m="s" title="Barré (Ctrl+Maj+X)"><s>B</s></button><i></i>
+<button id="bcol" title="Couleur du texte"><span class="ca">A<i></i></span></button><button id="bhl" data-i="feutre" title="Surlignage"></button><i></i>
+<button id="blist" data-i="liste" title="Liste" data-f=1></button><button id="binter" data-i="inter" title="Interligne" data-f=1></button><button id="balign" data-i="align" title="Alignement" data-f=1></button><button id="blink" data-i="lien" title="Lien (Ctrl+K)"></button></div>
+<div id="dbot" class="float" role="toolbar" aria-label="Outils du document"><button id="dundo" data-i="undo" title="Annuler (Ctrl+Z)"></button><button id="dredo" data-i="redo" title="Rétablir (Ctrl+Y)"></button><i></i><button class="dstyle" title="Style"><span>Partie</span><svg class="i f" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg></button><i></i><button id="dless" data-i="gauche" title="Remonter d’un niveau (Maj+Tab)"></button><button id="dmore" data-i="droite" title="Descendre d’un niveau (Tab)"></button><i></i><button id="btab" data-i="tab" title="Tableau"></button><button id="bliste" data-i="liste" title="Liste" data-f=1></button><button id="btask" data-i="task" title="Case à cocher"></button><button id="badd" data-i="plus" title="Ajouter" data-f=1></button><button id="bplus" data-i="more" title="Plus d’options"></button></div></section>
+<aside id="rv" inert aria-label="Révision"><div class="rvb"></div></aside>
+<div id="pop" class="float" hidden></div>
+<div id="help" hidden><div class="card"></div></div>
+<div id="set" hidden role="dialog" aria-label="Paramètres"><div class="card2"></div></div>
+<div id="toast" role="status"></div>
+<script src="nouveautes.js"></script><script src="font.js"></script><script src="doc.js"></script><script src="rev.js"></script><script src="app.js"></script></body></html>

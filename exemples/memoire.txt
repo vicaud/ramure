@@ -1,0 +1,66 @@
+La mémoire
+	I. Le souvenir
+		A. Encoder
+			L’attention est la porte d’entrée. Ce que l’on ne remarque pas n’est presque jamais retenu, même si on l’a eu sous les yeux pendant des heures.
+			Une information isolée s’efface vite. Reliée à ce que l’on sait déjà, elle dispose de plusieurs chemins pour être retrouvée. C’est pourquoi un expert apprend plus vite qu’un débutant dans son domaine.
+			Le sens compte plus que la répétition. Se demander « pourquoi ? » ou chercher un exemple oblige à traiter l’idée en profondeur, alors que recopier peut se faire sans réfléchir.
+		B. Consolider
+			Juste après l’apprentissage, la trace est fragile. Elle se stabilise en quelques heures, puis se réorganise pendant des semaines dans le cortex.
+			Pendant le sommeil, le cerveau rejoue une partie de l’activité de la journée. Dormir après avoir appris n’est donc pas une pause : c’est une étape du travail.
+			L’hippocampe joue un rôle central dans la formation des nouveaux souvenirs. Le patient H.M., opéré en 1953, ne pouvait presque plus en créer, mais il gardait ses souvenirs anciens.
+		C. Récupérer
+			Se souvenir n’est pas relire un enregistrement. Le cerveau reconstruit le souvenir à partir de morceaux, ce qui explique les oublis et les détails inventés de bonne foi.
+			Un indice aide beaucoup : un lieu, un mot, une odeur. Reconnaître une réponse est donc plus facile que la produire seul, et cela trompe souvent les élèves.
+			Chaque récupération réussie renforce le chemin utilisé. Interroger sa mémoire ne sert pas seulement à mesurer ce que l’on sait : cela l’améliore.
+	II. L’oubli
+		A. La courbe
+			En 1885, Hermann Ebbinghaus mesure son propre oubli avec des syllabes sans signification. La perte est très forte dans les premières heures, puis elle ralentit nettement.
+			La pente dépend de ce que l’on apprend. Un texte compris et relié à d’autres idées résiste bien mieux qu’une liste de mots sans lien.
+			Revoir au bon moment aplatit la courbe. Après chaque rappel réussi, l’oubli devient plus lent et l’on peut attendre plus longtemps avant la révision suivante.
+		B. Les confusions
+			Deux notions proches se confondent facilement. Apprendre un nouveau numéro peut faire oublier l’ancien, et l’ancien peut revenir à la place du nouveau.
+			Comparer directement deux notions voisines, dans un tableau ou côte à côte sur une carte, aide à repérer ce qui les distingue vraiment.
+			Le contexte agit comme un indice. Réviser dans des lieux et des formats différents rend le souvenir moins dépendant d’une seule situation.
+		C. Son utilité
+			Un cerveau qui garderait tout serait encombré de détails inutiles. L’oubli permet de garder l’essentiel et de généraliser à partir de plusieurs expériences.
+			Oublier un peu avant de réviser n’est pas un échec. La difficulté à retrouver l’information est justement ce qui la consolide.
+			Un souvenir devenu inaccessible n’est pas toujours perdu. Réapprendre une notion oubliée prend en général moins de temps que la première fois.
+	III. Les méthodes
+		A. Se tester
+			Fermer le cours et écrire tout ce dont on se souvient est plus efficace que relire. C’est l’effet de test, observé avec des élèves de tous âges.
+			Relire rend le texte familier. On confond alors « je reconnais » et « je sais », et l’on découvre la différence le jour du contrôle.
+			Se tromper n’est pas grave si l’on corrige vite. Une erreur suivie d’une explication claire aide souvent à mieux retenir la bonne réponse.
+		B. Espacer
+			Quatre séances d’une demi-heure réparties sur deux semaines valent mieux que deux heures la veille. Le temps de travail est le même, mais le souvenir dure plus longtemps.
+			On peut augmenter peu à peu l’écart : le lendemain, trois jours après, une semaine après, puis trois semaines. L’idée compte plus que les chiffres exacts.
+			Bachoter peut suffire pour le lendemain, mais presque tout disparaît ensuite. Le problème apparaît au moment de l’examen final.
+		C. Varier et expliquer
+			Mélanger les types d’exercices paraît plus dur, et les résultats semblent d’abord moins bons. Pourtant, on apprend à choisir la bonne méthode et non à l’appliquer mécaniquement.
+			Expliquer une notion avec ses propres mots, comme à quelqu’un qui ne la connaît pas, montre immédiatement les endroits où l’on ne comprend pas.
+			Associer un schéma et un texte aide, à condition qu’ils disent la même chose. Une image seulement décorative détourne l’attention.
+	IV. Le cerveau
+		A. Les neurones
+			Un neurone reçoit des messages par ses dendrites, les additionne dans son corps cellulaire et transmet un signal électrique le long de son axone.
+			Entre deux neurones, le message devient chimique. Un neurotransmetteur est libéré dans la synapse et se fixe sur les récepteurs du neurone suivant.
+			La gaine de myéline entoure certains axones et accélère fortement le signal. Sa détérioration ralentit ou bloque la transmission.
+		B. La plasticité
+			Une connexion souvent utilisée devient plus efficace ; une connexion délaissée s’affaiblit. Apprendre, c’est modifier physiquement ce réseau.
+			Cette plasticité est très forte dans l’enfance, mais elle existe toute la vie. Un adulte peut apprendre une langue ou un instrument.
+			Aucune notion n’est rangée dans une case unique. Un souvenir mobilise plusieurs régions : l’image, le son, le sens et l’émotion.
+		C. Les conditions
+			L’attention ne se partage pas entre deux tâches difficiles. On passe rapidement de l’une à l’autre, et chaque changement coûte du temps et des erreurs.
+			Une émotion modérée marque les souvenirs. Un stress trop fort gêne au contraire la réflexion et bloque l’accès à ce que l’on sait.
+			Une nuit trop courte réduit l’attention du lendemain et la consolidation de la veille. On perd donc des deux côtés.
+	V. L’organisation
+		A. Pendant le cours
+			Noter les idées et leurs liens, pas chaque phrase. Reformuler oblige à comprendre tout de suite, alors que tout recopier repousse ce travail à plus tard.
+			Garder une question par partie. À la fin de l’heure, on doit pouvoir y répondre en deux phrases sans regarder ses notes.
+			Signaler ce qui n’est pas clair au moment où cela arrive. Une incompréhension repérée tôt se règle en une question ; oubliée, elle bloque tout le chapitre.
+		B. Le soir même
+			Reprendre la carte pendant dix minutes et compléter ce qui manque. C’est le moment où l’on oublie le plus vite, donc celui où l’effort rapporte le plus.
+			Masquer les détails, garder seulement les titres et essayer de retrouver le reste. Ce qui ne revient pas indique précisément ce qu’il faut revoir.
+			Écrire un exemple personnel pour chaque notion importante. Un exemple que l’on a trouvé soi-même se retient mieux que celui du manuel.
+		C. Avant l’examen
+			Commencer par ce qui est fragile, pas par ce que l’on aime. Réviser une partie déjà sue est agréable mais apporte peu.
+			S’entraîner dans les conditions réelles : même durée, même type de sujet, sans le cours. La surprise le jour venu est alors beaucoup plus faible.
+			Dormir normalement la veille. À ce moment-là, une heure de sommeil vaut souvent mieux qu’une heure de révision supplémentaire.

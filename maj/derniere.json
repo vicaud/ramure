@@ -1,0 +1,14 @@
+{
+ "version": "2.0.0",
+ "date": "27 décembre 2026",
+ "notes": [
+  "Réviser : Ramure t’interroge sur ton cours et corrige tes réponses",
+  "Les questions viennent uniquement du cours que tu as ajouté",
+  "Des pastilles montrent sur la carte ce qui est compris et ce qui est à revoir",
+  "Mises à jour automatiques"
+ ],
+ "electron": 45,
+ "fichier": "ramure-2.0.0.json.gz",
+ "taille": 233240,
+ "sha256": "e1386a67b1ed05dd55620936388695119b99cafff265c7495fae595d35dae8e4"
+}

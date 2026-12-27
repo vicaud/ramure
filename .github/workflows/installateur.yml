@@ -1,0 +1,24 @@
+name: Installateur
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  installateur:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: sudo apt-get update && sudo apt-get install -y nsis
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run installateur
+      - name: Publier
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=v$(node -p "require('./app/package.json').version")
+          sha256sum Ramure-Installation.exe
+          gh release create "$V" Ramure-Installation.exe --target "$GITHUB_SHA" --title "Ramure ${V#v}" --notes-file NOUVEAUTES.md || gh release upload "$V" Ramure-Installation.exe --clobber

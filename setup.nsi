@@ -1,0 +1,47 @@
+Unicode true
+!include MUI2.nsh
+Name "Ramure"
+OutFile "Ramure-Installation.exe"
+InstallDir "$LOCALAPPDATA\Programs\Ramure"
+RequestExecutionLevel user
+SetCompressor /SOLID lzma
+BrandingText " "
+!define MUI_ICON icon.ico
+!define MUI_UNICON icon.ico
+!define MUI_FINISHPAGE_RUN "$INSTDIR\Ramure.exe"
+!insertmacro MUI_PAGE_INSTFILES
+!insertmacro MUI_PAGE_FINISH
+!insertmacro MUI_UNPAGE_CONFIRM
+!insertmacro MUI_UNPAGE_INSTFILES
+!insertmacro MUI_LANGUAGE French
+!define K "Software\Microsoft\Windows\CurrentVersion\Uninstall\Ramure"
+Function .onInit
+ retry:
+ IfFileExists "$INSTDIR\Ramure.exe" 0 ok
+ ClearErrors
+ FileOpen $0 "$INSTDIR\Ramure.exe" a
+ IfErrors 0 free
+ MessageBox MB_RETRYCANCEL "Fermez Ramure avant de continuer." IDRETRY retry
+ Abort
+ free:
+ FileClose $0
+ ok:
+FunctionEnd
+Section
+ SetOutPath $INSTDIR
+ File /r "out/Ramure-win32-x64/*"
+ WriteUninstaller "$INSTDIR\Desinstaller.exe"
+ CreateShortcut "$SMPROGRAMS\Ramure.lnk" "$INSTDIR\Ramure.exe"
+ CreateShortcut "$DESKTOP\Ramure.lnk" "$INSTDIR\Ramure.exe"
+ WriteRegStr HKCU "${K}" DisplayName Ramure
+ WriteRegStr HKCU "${K}" DisplayVersion 2.0.0
+ WriteRegStr HKCU "${K}" DisplayIcon "$INSTDIR\Ramure.exe"
+ WriteRegStr HKCU "${K}" UninstallString '"$INSTDIR\Desinstaller.exe"'
+SectionEnd
+Section Uninstall
+ IfFileExists "$INSTDIR\Ramure.exe" 0 +2
+ RMDir /r "$INSTDIR"
+ Delete "$SMPROGRAMS\Ramure.lnk"
+ Delete "$DESKTOP\Ramure.lnk"
+ DeleteRegKey HKCU "${K}"
+SectionEnd

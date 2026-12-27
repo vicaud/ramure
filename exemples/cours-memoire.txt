@@ -1,0 +1,8 @@
+La mémoire de travail garde très peu d'éléments à la fois, et seulement quelques secondes. Regrouper plusieurs informations en un seul ensemble permet d'en retenir davantage.
+La mémoire n'enregistre pas le réel comme une caméra : elle le reconstruit. L'encodage est la première étape. Une information est mieux retenue lorsqu'elle est reliée à ce que l'on sait déjà, car elle dispose alors de plus de chemins pour être retrouvée.
+L'oubli est rapide au début, puis ralentit. Oublier n'est pas seulement un échec : cela allège la mémoire de ce qui ne sert plus.
+Relire donne une impression de maîtrise, car le texte paraît familier. Mais reconnaître n'est pas se rappeler. Chercher une réponse de mémoire renforce la trace bien davantage que la relire : c'est l'effet de test. L'effort de récupération est donc utile, même quand il est pénible.
+Espacer les révisions est plus efficace que les masser. Quand on attend un peu, la trace a commencé à faiblir ; la retrouver demande un effort, et cet effort la consolide.
+Pendant le sommeil, le cerveau rejoue des activités de la journée, ce qui participe à la consolidation. Une nuit écourtée fragilise donc l'apprentissage de la veille.
+L'attention agit comme un projecteur : ce qui est ignoré n'est presque pas appris. Faire deux tâches à la fois revient à alterner entre elles, et chaque bascule coûte du temps.
+Un message passe d'un neurone à l'autre au niveau de la synapse. L'arrivée du message provoque la libération d'un neurotransmetteur, qui se fixe sur les récepteurs du neurone suivant. Une connexion souvent utilisée se renforce ; une connexion délaissée s'affaiblit.

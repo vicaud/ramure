@@ -1,0 +1,72 @@
+L’océan
+	Les couches
+		Zone éclairée
+			0 à 200 m
+			Photosynthèse possible
+			Plancton végétal
+		Zone crépusculaire
+			200 à 1 000 m
+			Bioluminescence
+		Zone de minuit
+			1 000 à 4 000 m
+			Aucune lumière du jour
+		Abysses
+			4 000 à 6 000 m
+			Froid et forte pression
+		Fosses
+			Au-delà de 6 000 m
+			Fosse des Mariannes
+	Les mouvements
+		Vagues
+			Nées du vent
+			L’énergie avance, pas l’eau
+		Marées
+			Attraction de la Lune
+			Aide ou frein du Soleil
+		Courants de surface
+			Poussés par les vents
+			Déviés par la rotation de la Terre
+		Circulation profonde
+			Eau froide : plus dense
+			Eau salée : plus dense
+			Un tour en plusieurs siècles
+	La vie
+		Plancton
+			Végétal : il produit
+			Animal : il broute
+		Récifs coralliens
+			Animal et algue associés
+			Abri de nombreuses espèces
+		Grands fonds
+			Neige marine
+			Sources chaudes
+			Vie sans lumière
+		Mammifères marins
+			Baleines
+			Dauphins
+			Phoques
+	Le climat
+		Il absorbe la chaleur
+		Il absorbe du CO₂
+			L’eau devient plus acide
+			Les coquilles se forment moins bien
+		Il redistribue l’énergie
+			Vers les pôles
+			Vers les fonds
+		Le niveau monte
+			L’eau chaude se dilate
+			Les glaces terrestres fondent
+	Les menaces
+		Surpêche
+		Plastiques
+			Grands déchets
+			Microplastiques
+		Réchauffement
+			Blanchissement des coraux
+			Espèces déplacées
+		Pollutions venues des terres
+	Protéger
+		Aires marines protégées
+		Quotas de pêche
+		Moins de déchets à la source
+		Mieux connaître les fonds
