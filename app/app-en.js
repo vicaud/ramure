@@ -302,8 +302,8 @@ const foldAt=n=>{if(!n.children.length||n.collapsed||!n._p&&!V())return null;ret
 const TIP={in:'Add a branch',up:'Add before',dn:'Add after',rl:'New central idea on the left',rr:'New central idea on the right'};
 const DE={in:'child',up:'sibBefore',dn:'sib',fold:'fold'};
 // au survol du bouton, la touche équivalente apparaît du côté libre
-function aideTouche(p,n){const a=ACT.find(a=>a.id===DE[p.k]),c=a&&keyOf(a);if(!c)return'';const q=touches(c),dx=p.x-(n._x+n._w/2),cote=Math.abs(dx)>n._w/2,rang=V()&&!n._p?._stk; // rang : cases côte à côte
-  let x,y;if(cote&&rang&&p.k!=='in'&&p.k!=='fold'){const bas=n._y+n._h+9;if(bas-p.y<34){x=p.x-q.w/2;y=bas}else{x=dx>0?p.x-11:p.x+11-q.w;y=p.y+14}}else if(cote){x=dx>0?p.x+17:p.x-17-q.w;y=p.y-12}else if(p.k==='in'){x=p.x-q.w/2;y=p.y+15}else{x=p.x+17;y=p.y-12}
+function aideTouche(p,n){const a=ACT.find(a=>a.id===DE[p.k]),c=a&&keyOf(a);if(!c)return'';const q=touches(c),dx=p.x-(n._x+n._w/2),cote=Math.abs(dx)>n._w/2;
+  let x,y;if(cote){x=dx>0?p.x+17:p.x-17-q.w;y=p.y-12}else if(p.k==='in'){x=p.x-q.w/2;y=p.y+15}else{x=p.x+17;y=p.y-12}
   return`<g class="tc" transform="translate(${x} ${y})"><rect x="-3" y="-3" width="${q.w+6}" height="${q.h+6}" rx="8" fill="${T().bg}"/>${q.svg}</g>`}
 function knob(p,c,attr,plus,tip,on,aide=''){return`<g ${attr} class="knob" aria-label="${tip}">${aide||(tip?`<title>${tip}</title>`:'')}<circle cx="${p.x}" cy="${p.y}" r="13" fill="transparent"/><circle cx="${p.x}" cy="${p.y}" r="8.500" fill="${on?c:T().bg}" stroke="${c}" stroke-width="1.300"/><path d="M${p.x-3.6} ${p.y}h7.200${plus?`M${p.x} ${p.y-3.6}v7.200`:''}" stroke="${on?T().bg:c}" stroke-width="1.500" stroke-linecap="round"/></g>`}
 function renderPlus(){const g=$('plus');if(editing||D?.go||verrou()){g.innerHTML='';return}const n=get(hov)||(!many()&&get(sel));if(!n||n._x===undefined||!els.has(n.id)){g.innerHTML='';return}

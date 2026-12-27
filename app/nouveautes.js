@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.5.1','27 décembre 2026',['La touche s’affiche juste à côté du +']],
 ['2.5.0','27 décembre 2026',['Paramètres : oublier les révisions passées, pour une carte ou pour toutes']],
 ['2.4.0','27 décembre 2026',['Paramètres : uniformiser les numéros tapés à la main, ou garder les tiens']],
 ['2.3.0','27 décembre 2026',['Document : chaque niveau garde le même signe partout, I. puis A. puis 1.','Le sommaire montre aussi les sous-sous-parties']],

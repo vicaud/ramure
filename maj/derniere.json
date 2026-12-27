@@ -1,14 +1,14 @@
 {
- "version": "2.5.0",
+ "version": "2.5.1",
  "date": "27 décembre 2026",
  "notes": [
-  "Paramètres : oublier les révisions passées, pour une carte ou pour toutes"
+  "La touche s’affiche juste à côté du +"
  ],
  "notes_en": [
-  "Settings: forget past study sessions, for one map or all of them"
+  "The key now appears right beside the +"
  ],
  "electron": 45,
- "fichier": "ramure-2.5.0.json.gz",
- "taille": 321035,
- "sha256": "85856a6d0dec71d07610d7b06976e286ad608a32eae28b22e696547d23ce4f11"
+ "fichier": "ramure-2.5.1.json.gz",
+ "taille": 320691,
+ "sha256": "8f6581abf1f5d8a981fbe5747bbb8564f6bba73af018122caafe01096b61ec8a"
 }

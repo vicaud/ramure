@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.5.1','27 December 2026',['The key now appears right beside the +']],
 ['2.5.0','27 December 2026',['Settings: forget past study sessions, for one map or all of them']],
 ['2.4.0','27 December 2026',['Settings: make hand-typed numbers consistent, or keep yours']],
 ['2.3.0','27 December 2026',['Document: each level keeps the same numbering everywhere, I. then A. then 1.','The table of contents also shows the third level']],

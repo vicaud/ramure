@@ -428,3 +428,4 @@ Efface les questions déjà vues, les résultats et les pastilles. Tes cartes et
 Aucune révision enregistrée.|No study sessions saved.
 Révisions oubliées|Study sessions forgotten
 Paramètres : oublier les révisions passées, pour une carte ou pour toutes|Settings: forget past study sessions, for one map or all of them
+La touche s’affiche juste à côté du +|The key now appears right beside the +

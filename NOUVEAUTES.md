@@ -1,5 +1,8 @@
 # What's new / Nouveautés
 
+## 2.5.1 (27 December 2026)
+- The key now appears right beside the +. (La touche s’affiche juste à côté du +.)
+
 ## 2.5.0 (27 December 2026)
 - Settings: forget past study sessions, for one map or all of them. (Oublier les révisions passées, pour une carte ou pour toutes.)
 
