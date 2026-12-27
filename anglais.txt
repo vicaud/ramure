@@ -490,3 +490,5 @@ Dépose ton document ici|Drop your document here
 PDF, Word, PowerPoint, texte ou lien Google Docs|PDF, Word, PowerPoint, text or a Google Docs link
 Un dossier ne peut pas être importé, dépose ses fichiers|A folder can’t be imported, drop its files instead
 Glisser un fichier affiche une zone de dépôt, et tu peux glisser un lien Google Docs depuis ton navigateur|Dragging a file shows a drop area, and you can drag a Google Docs link from your browser
+Couleurs : le texte prend la teinte de sa partie, sur un fond pastel assorti, dans la carte et le document|Colours: text takes its section’s hue, on a matching pastel background, on the map and in the document
+28 décembre 2026|28 December 2026

@@ -1,7 +1,7 @@
 {
  "name": "ramure",
  "productName": "Ramure",
- "version": "2.9.1",
+ "version": "2.9.2",
  "description": "Cartes mentales",
  "author": "Ramure",
  "main": "boot.js"

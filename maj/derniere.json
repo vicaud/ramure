@@ -1,14 +1,14 @@
 {
- "version": "2.9.1",
- "date": "27 décembre 2026",
+ "version": "2.9.2",
+ "date": "28 décembre 2026",
  "notes": [
-  "Glisser un fichier affiche une zone de dépôt, et tu peux glisser un lien Google Docs depuis ton navigateur"
+  "Couleurs : le texte prend la teinte de sa partie, sur un fond pastel assorti, dans la carte et le document"
  ],
  "notes_en": [
-  "Dragging a file shows a drop area, and you can drag a Google Docs link from your browser"
+  "Colours: text takes its section’s hue, on a matching pastel background, on the map and in the document"
  ],
  "electron": 45,
- "fichier": "ramure-2.9.1.json.gz",
- "taille": 1159327,
- "sha256": "7b9c52d26468a30766def9c784e144675e5ce67a3f35e0a2b6335553581c83e0"
+ "fichier": "ramure-2.9.2.json.gz",
+ "taille": 1160716,
+ "sha256": "101987c4f18e8ea0a853307e87b79642ecb1f2320204422af6b1dc5ee09ac318"
 }

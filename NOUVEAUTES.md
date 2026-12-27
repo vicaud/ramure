@@ -1,5 +1,8 @@
 # What's new / Nouveautés
 
+## 2.9.2 (28 December 2026)
+- Colours: text takes its section’s hue, on a matching pastel background, on the map and in the document. (Couleurs : le texte prend la teinte de sa partie, sur un fond pastel assorti, dans la carte et le document.)
+
 ## 2.9.1 (27 December 2026)
 - Dragging a file shows a drop area, and you can drag a Google Docs link from your browser. (Glisser un fichier affiche une zone de dépôt, et tu peux glisser un lien Google Docs depuis ton navigateur.)
 

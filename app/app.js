@@ -69,10 +69,15 @@ const okFill=f=>f==='none'||/^s?#[0-9a-f]{6}$/i.test(f||'');
 const lum=c=>{const[r,g,b]=[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16)/255;return v<=.04?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
 const blend=(c,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*k+parseInt(b.slice(i,i+2),16)*(1-k)).toString(16).padStart(2,'0')).join('');
 const fillHex=f=>f[0]==='s'?blend(tone(f.slice(1)),T().bg,dark?.3:.2):tone(f);
+// une seule teinte par partie : pastel pour le fond, soutenue pour le texte, toujours lisible l'une sur l'autre
+const teinte=c=>!!c&&c!==NOIR&&c!==GRIS,pastel=(c,d)=>blend(tone(c),T().bg,(dark?[.34,.32,.24,.19]:[.26,.24,.17,.13])[Math.min(d,3)]);
+const contraste=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return(x+.05)/(y+.05)};
+const encres=new Map();function encre(c,fond){const k=c+fond+dark;if(encres.has(k))return encres.get(k);let v=dark?tone(c,.45):c;for(let i=0;i<24&&contraste(v,fond)<5.2;i++)v=blend(v,dark?'#ffffff':'#000000',.93);encres.set(k,v);return v}
 function look(n){const t=T(),c=colOf(n),w=raw(n),tint=dark?tone(w||'#888888',.62):mix(w||'#555555'),f=okFill(n.fill)?n.fill:null;
-  if(f&&f!=='none'){const h=fillHex(f);return{fill:h,ink:lum(h)>.36?(n._d===1&&f[0]==='s'&&!dark?tint:'#232426'):(n._d===1&&f[0]==='s'?tint:'#fbfbfa')}}
-  if(bare||f==='none')return{fill:null,ink:w&&n._d<2?tint:t.ink};
+  if(f&&f!=='none'){const h=fillHex(f),q=n.color||f.slice(-7);if(f[0]==='s'&&teinte(q))return{fill:h,ink:encre(q,h)};return{fill:h,ink:lum(h)>.36?(n._d===1&&f[0]==='s'&&!dark?tint:'#232426'):(n._d===1&&f[0]==='s'?tint:'#fbfbfa')}}
+  if(bare||f==='none')return{fill:null,ink:teinte(w)?encre(w,t.bg):w&&n._d<2?tint:t.ink};
   if(n._d===0)return{fill:n.color?c:t.root,ink:t.on};
+  if(teinte(w)){const h=n._d===1||V()?pastel(w,n._d):null;return{fill:h,ink:encre(w,h||t.bg)}}
   if(n._d===1)return{fill:blend(c,t.bg,dark?.2:.13),ink:tint};
   return{fill:V()?blend(c,t.bg,dark?.09:.06):null,ink:t.ink}}
 const colOf=n=>{const c=raw(n);return c?tone(c):T().root};
