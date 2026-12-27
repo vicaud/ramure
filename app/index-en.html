@@ -7,7 +7,7 @@
 <header>
   <button id="bMaps" title="My maps (Ctrl+M)"></button><span id="title"></span><div id="vues" role="group" aria-label="View"><button data-v="carte">Map</button><button data-v="doc">Document</button><button data-v="deux">Both</button></div><span class="grow"></span>
   <input id="q" placeholder="Search" hidden aria-label="Search">
-  <button id="bMaj" hidden></button><button id="bRev" title="Study (Ctrl+R)"></button><button id="bFind" title="Search (Ctrl+F)"></button><button id="bMode" title="Layout (Ctrl+L)"></button><button id="bTheme"></button><button id="bMore" title="Share and export"></button><button id="bSet" title="Settings"></button>
+  <button id="bMaj" hidden></button><button id="bRev" title="Study (Ctrl+R)"></button><button id="bFind" title="Search (Ctrl+F)"></button><button id="bCol" title="Smart colours"></button><button id="bMode" title="Layout (Ctrl+L)"></button><button id="bTheme"></button><button id="bMore" title="Share and export"></button><button id="bSet" title="Settings"></button>
 </header>
 <aside id="side" inert><div class="shead"><span>My maps</span><button id="bNew" title="New map (Ctrl+N)"></button></div><div id="maps"></div></aside>
 <div id="bar" class="float"></div>
@@ -15,7 +15,7 @@
 <svg id="mini" hidden role="img" aria-label="Map overview"><g></g><rect rx="4"/></svg>
 <section id="dv" aria-label="Document"><nav id="toc" aria-label="Contents"></nav>
 <div id="dpage"><div id="dtext" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Document text"></div></div>
-<button id="dlink" role="switch" aria-checked="true"><em></em><span>Linked to the map</span></button><div id="dcount"></div>
+<div id="dtop"><button id="dcol" role="switch" aria-checked="true"><em></em><span>Colours</span></button><button id="dlink" role="switch" aria-checked="true"><em></em><span>Linked to the map</span></button></div><div id="dcount"></div>
 <div id="dbub" class="float" hidden role="toolbar" aria-label="Formatting"><button class="dstyle" title="Style"><span>Section</span><svg class="i f" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg></button><button id="bsize" title="Text size"><span>16</span><svg class="i f" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg></button><i></i>
 <button data-m="b" title="Bold (Ctrl+B)"><b>G</b></button><button data-m="i" title="Italic (Ctrl+I)"><em>I</em></button><button data-m="u" title="Underline (Ctrl+U)"><u>S</u></button><button data-m="s" title="Strikethrough (Ctrl+Shift+X)"><s>B</s></button><i></i>
 <button id="bcol" title="Text colour"><span class="ca">A<i></i></span></button><button id="bhl" data-i="feutre" title="Highlight"></button><i></i>

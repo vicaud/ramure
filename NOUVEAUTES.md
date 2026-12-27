@@ -1,5 +1,9 @@
 # What's new / Nouveautés
 
+## 2.6.0 (27 December 2026)
+- Smart colours: one button gives each main section its own colour. (Coloration intelligente : une couleur par grande partie.)
+- Document: headings are highlighted with the map's colours, on or off. (Les titres du document sont surlignés avec les couleurs de la carte.)
+
 ## 2.5.1 (27 December 2026)
 - The key now appears right beside the +. (La touche s’affiche juste à côté du +.)
 

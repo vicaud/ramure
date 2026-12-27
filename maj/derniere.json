@@ -1,14 +1,16 @@
 {
- "version": "2.5.1",
+ "version": "2.6.0",
  "date": "27 décembre 2026",
  "notes": [
-  "La touche s’affiche juste à côté du +"
+  "Coloration intelligente : un bouton donne une couleur à chaque grande partie",
+  "Document : les titres sont surlignés avec les couleurs de la carte, à activer ou non"
  ],
  "notes_en": [
-  "The key now appears right beside the +"
+  "Smart colours: one button gives each main section its own colour",
+  "Document: headings are highlighted with the map’s colours, on or off"
  ],
  "electron": 45,
- "fichier": "ramure-2.5.1.json.gz",
- "taille": 320691,
- "sha256": "8f6581abf1f5d8a981fbe5747bbb8564f6bba73af018122caafe01096b61ec8a"
+ "fichier": "ramure-2.6.0.json.gz",
+ "taille": 325846,
+ "sha256": "a08aea07b164ef2aee636557cefba5c32c11723a849e5cb0161d67985b09dd9b"
 }

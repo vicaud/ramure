@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.6.0','27 décembre 2026',['Coloration intelligente : un bouton donne une couleur à chaque grande partie','Document : les titres sont surlignés avec les couleurs de la carte, à activer ou non']],
 ['2.5.1','27 décembre 2026',['La touche s’affiche juste à côté du +']],
 ['2.5.0','27 décembre 2026',['Paramètres : oublier les révisions passées, pour une carte ou pour toutes']],
 ['2.4.0','27 décembre 2026',['Paramètres : uniformiser les numéros tapés à la main, ou garder les tiens']],

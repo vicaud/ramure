@@ -429,3 +429,11 @@ Aucune révision enregistrée.|No study sessions saved.
 Révisions oubliées|Study sessions forgotten
 Paramètres : oublier les révisions passées, pour une carte ou pour toutes|Settings: forget past study sessions, for one map or all of them
 La touche s’affiche juste à côté du +|The key now appears right beside the +
+Coloration intelligente|Smart colours
+Une couleur par grande partie|One colour per main section
+Couleurs retirées|Colours removed
+Couleurs|Colours
+Les titres reprennent les couleurs de la carte. Cliquez pour les enlever.|Headings use the map’s colours. Click to remove them.
+Surligner les titres avec les couleurs de la carte|Highlight headings with the map’s colours
+Coloration intelligente : un bouton donne une couleur à chaque grande partie|Smart colours: one button gives each main section its own colour
+Document : les titres sont surlignés avec les couleurs de la carte, à activer ou non|Document: headings are highlighted with the map’s colours, on or off
