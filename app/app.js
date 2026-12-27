@@ -351,7 +351,10 @@ cv.onpointerup=cv.onpointercancel=e=>{const d=D,stop=e.type==='pointercancel';if
   hov=null;done();reveal()};
 cv.onpointerleave=()=>{if(!D&&hov){hov=null;renderPlus()}};
 cv.ondblclick=e=>{if(verrou())return;const t=document.elementFromPoint(e.clientX,e.clientY);if(!t||t===ed)return;const id=t.closest('[data-id]')?.dataset.id;if(editing&&(!id||id===editing.id))return;if(t.closest('[data-task],[data-note],[data-fold],[data-slot]'))return;if(id)edit(id,{end:true});else{const w=world(e);addRoot(w.x,w.y)}};
-addEventListener('wheel',e=>{if(e.target.closest('aside,.float,#help,#set'))return;e.preventDefault();closePop();if(e.ctrlKey)zoomAt(view.z*Math.exp(-e.deltaY*(Math.abs(e.deltaY)<40?.01:.0018)),e.clientX,e.clientY);else{cam=null;view.x-=e.shiftKey?e.deltaY:e.deltaX;view.y-=e.shiftKey?0:e.deltaY;applyView()}},{passive:false});
+addEventListener('wheel',e=>{if(e.target.closest('aside,#help,#set,#pop'))return;
+  // le document défile tout seul ; au-dessus de ses barres ou de l'en-tête, c'est lui qui défile aussi
+  const dv=e.target.closest('#dv');if(dv||vue==='doc'){if(e.ctrlKey)return e.preventDefault();closePop();if(e.target.closest('#toc,#dpage'))return;e.preventDefault();$('dpage').scrollBy(0,e.deltaY);return}
+  if(e.target.closest('.float'))return;e.preventDefault();closePop();if(e.ctrlKey)zoomAt(view.z*Math.exp(-e.deltaY*(Math.abs(e.deltaY)<40?.01:.0018)),e.clientX,e.clientY);else{cam=null;view.x-=e.shiftKey?e.deltaY:e.deltaX;view.y-=e.shiftKey?0:e.deltaY;applyView()}},{passive:false});
 addEventListener('pointerdown',e=>{if(!pop.hidden&&!e.target.closest('#pop,#bMore,#bMode,#cv,#dbub,#dbot'))closePop();if(!e.target.closest('#side,#bMaps'))side(false)});
 addEventListener('click',e=>{if(e.detail&&$('set').hidden&&$('help').hidden&&document.activeElement?.tagName==='BUTTON'&&!document.activeElement.closest('#rv'))cv.focus()});
 addEventListener('contextmenu',e=>e.preventDefault());

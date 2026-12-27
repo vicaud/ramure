@@ -1,5 +1,8 @@
 # What's new / Nouveautés
 
+## 2.2.2 (27 December 2026)
+- Fixed: the mouse wheel scrolls the document again. (La molette fait de nouveau défiler le document.)
+
 ## 2.2.1 (27 December 2026)
 - Ctrl + Z on a box created by mistake removes it and takes you back to the previous one. (Ctrl + Z efface une case créée par erreur et ramène à la précédente.)
 

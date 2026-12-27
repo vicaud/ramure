@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.2.2','27 December 2026',['Fixed: the mouse wheel scrolls the document again']],
 ['2.2.1','27 December 2026',['Ctrl + Z on a box created by mistake removes it and takes you back to the previous one']],
 ['2.2.0','27 December 2026',['Hover over a + to see which key does the same thing','A reminder under the box: Shift + Enter for a new line']],
 ['2.1.1','27 December 2026',['The box creation click now plays in full']],

@@ -1,14 +1,14 @@
 {
- "version": "2.2.1",
+ "version": "2.2.2",
  "date": "27 décembre 2026",
  "notes": [
-  "Ctrl + Z sur une case créée par erreur l’efface et te ramène à la case précédente"
+  "Correction : la molette fait de nouveau défiler le document"
  ],
  "notes_en": [
-  "Ctrl + Z on a box created by mistake removes it and takes you back to the previous one"
+  "Fixed: the mouse wheel scrolls the document again"
  ],
  "electron": 45,
- "fichier": "ramure-2.2.1.json.gz",
- "taille": 314598,
- "sha256": "3328bfb7cfa6a93c6ddaabd81607d23c459122cd73a453f739b1887d1165a4e4"
+ "fichier": "ramure-2.2.2.json.gz",
+ "taille": 315138,
+ "sha256": "c8815637fc892975de5a67b257fe660edd29663791117bb47b42b9313f564cab"
 }
