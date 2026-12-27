@@ -12,17 +12,20 @@ const unrom=s=>{for(let i=1;i<90;i++)if(ROM(i)===s)return i;return 0};
 const PRE=/^\s*(?:([IVXL]{1,6})|([A-Z])|(\d{1,2})|([a-z]))(?:\s*[).](?!\d)\s*(?:[-–—]\s*)?|\s+[-–—]\s*|[-–—]\s+)(?=\S|$)/;
 function typed(t){const m=PRE.exec(t);if(!m)return null;const s=m[1]||m[2]||m[3]||m[4],o=[];let ln;if(m[1]){ln=0;o.push(unrom(s));if(s.length===1)o.push(s.charCodeAt(0)-64)}else if(m[2]){ln=1;o.push(s.charCodeAt(0)-64)}else if(m[3]){ln=2;o.push(+s)}else{ln=3;o.push(s.charCodeAt(0)-96)}return{s,o,ln,len:m[0].length}}
 function sym(ln,i,n){const k=Math.min(ln,4);if(k===2||k===0&&n>15||(k===1||k===3)&&n>26)return''+(i+1);return k===0?ROM(i+1):k===1?String.fromCharCode(65+i):k===3?String.fromCharCode(97+i):ROM(i+1).toLowerCase()}
+// uni : mêmes signes partout (choix par défaut), sinon les numéros tapés sont gardés tels quels
+let uni=(()=>{try{return localStorage.r_uni!=='0'}catch{return true}})();
 function chap(R=dTree(),mode=doc.num||'auto'){dl=[];dq=new Map();
   const nested=n=>n.children.some(c=>c.children.length>1||nested(c));
   const add=(n,p,d,label,pre,li)=>{n._p=p;n._d=d;const o={n,p,d,label,pre,li};dl.push(o);dq.set(n.id,o)};
-  // un même niveau porte toujours le même signe, même si les numéros tapés à la main disent autre chose ;
+  // un même niveau porte toujours le même signe, même si les numéros tapés à la main disent autre chose
+  // (sauf si l'utilisateur a choisi de garder les siens) ;
   // un niveau où il n'y a jamais qu'une seule branche ne compte pas
   let rang=[];const niveaux=r=>{const max=[];const w=(n,d)=>{max[d]=Math.max(max[d]||0,n.children.length);n.children.forEach(c=>w(c,d+1))};w(r,1);let k=nested(r)?0:2;rang=max.map(m=>{const v=k;if(m>1)k++;return v})};
-  const go=(p,d,path)=>{const l=p.children,m=l.length,ty=l.map(c=>typed(c.text)),cnt=ty.filter(Boolean).length,li=d>2&&l.every(c=>!c.children.length);
-    l.forEach((c,i)=>{const ls=p.ls;const t=ty[i]&&(cnt>1&&cnt>=m/2||ty[i].o.includes(i+1))?ty[i]:null;let lab='',pre=0,pa=path;
-      if(ls){lab=ls==='puce'?'•':'';pre=t?t.len:0}else if(mode==='dec'){pa=path+(i+1)+'.';lab=pa;pre=t?t.len:0}else if(mode==='auto'){if(t)pre=t.len;if(t||m>1)lab=sym(rang[d],i,m)+'.'}
-      add(c,p,d,lab,pre,li);go(c,d+1,pa)})};
-  for(const r of R){add(r,null,0,'',0,false);niveaux(r);go(r,1,'')}}
+  const go=(p,d,path,ln)=>{const l=p.children,m=l.length,ty=l.map(c=>typed(c.text)),cnt=ty.filter(Boolean).length,li=d>2&&l.every(c=>!c.children.length);
+    l.forEach((c,i)=>{const ls=p.ls;const t=ty[i]&&(cnt>1&&cnt>=m/2||ty[i].o.includes(i+1))?ty[i]:null;let lab='',pre=0,pa=path,nx=m>1?ln+1:ln;
+      if(ls){lab=ls==='puce'?'•':'';pre=t?t.len:0}else if(mode==='dec'){pa=path+(i+1)+'.';lab=pa;pre=t?t.len:0}else if(mode==='auto'){if(t)pre=t.len;if(t&&!uni){lab=t.s+'.';nx=t.ln+1}else if(t||m>1)lab=sym(uni?rang[d]:ln,i,m)+'.'}
+      add(c,p,d,lab,pre,li);go(c,d+1,pa,nx)})};
+  for(const r of R){add(r,null,0,'',0,false);niveaux(r);go(r,1,'',nested(r)?0:2)}}
 // au sommaire : jusqu'aux sous-sous-parties, sauf les cases rédigées
 const auSom=o=>o.d<=3&&(!o.li||o.n.text.length<=120);
 

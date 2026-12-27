@@ -414,3 +414,9 @@ Ctrl + Z sur une case créée par erreur l’efface et te ramène à la case pr�
 Correction : la molette fait de nouveau défiler le document|Fixed: the mouse wheel scrolls the document again
 Document : chaque niveau garde le même signe partout, I. puis A. puis 1.|Document: each level keeps the same numbering everywhere, I. then A. then 1.
 Le sommaire montre aussi les sous-sous-parties|The table of contents also shows the third level
+Numéros tapés à la main|Numbers typed by hand
+Uniformiser|Make consistent
+Garder les miens|Keep mine
+Chaque niveau garde le même signe partout : I. puis A. puis 1.|Each level uses the same numbering everywhere: I. then A. then 1.
+Les numéros restent comme tu les as tapés, même s’ils changent d’une partie à l’autre.|Numbers stay as you typed them, even if they differ from one section to another.
+Paramètres : uniformiser les numéros tapés à la main, ou garder les tiens|Settings: make hand-typed numbers consistent, or keep yours

@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.4.0','27 December 2026',['Settings: make hand-typed numbers consistent, or keep yours']],
 ['2.3.0','27 December 2026',['Document: each level keeps the same numbering everywhere, I. then A. then 1.','The table of contents also shows the third level']],
 ['2.2.2','27 December 2026',['Fixed: the mouse wheel scrolls the document again']],
 ['2.2.1','27 December 2026',['Ctrl + Z on a box created by mistake removes it and takes you back to the previous one']],

@@ -1,5 +1,8 @@
 # What's new / Nouveautés
 
+## 2.4.0 (27 December 2026)
+- Settings: make hand-typed numbers consistent, or keep yours. (Uniformiser les numéros tapés à la main, ou garder les siens.)
+
 ## 2.3.0 (27 December 2026)
 - Document: each level keeps the same numbering everywhere, I. then A. then 1. (Chaque niveau garde le même signe partout.)
 - The table of contents also shows the third level. (Le sommaire montre aussi les sous-sous-parties.)

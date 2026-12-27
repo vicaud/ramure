@@ -1,16 +1,14 @@
 {
- "version": "2.3.0",
+ "version": "2.4.0",
  "date": "27 décembre 2026",
  "notes": [
-  "Document : chaque niveau garde le même signe partout, I. puis A. puis 1.",
-  "Le sommaire montre aussi les sous-sous-parties"
+  "Paramètres : uniformiser les numéros tapés à la main, ou garder les tiens"
  ],
  "notes_en": [
-  "Document: each level keeps the same numbering everywhere, I. then A. then 1.",
-  "The table of contents also shows the third level"
+  "Settings: make hand-typed numbers consistent, or keep yours"
  ],
  "electron": 45,
- "fichier": "ramure-2.3.0.json.gz",
- "taille": 316027,
- "sha256": "6ffc6efcaeca4a225a30a0d77d3987a192d314ef8ef77ccf320d57570c8cbdca"
+ "fichier": "ramure-2.4.0.json.gz",
+ "taille": 317048,
+ "sha256": "612c21fa1af875b95e8eb16b9464657155004ef524e28e04ce9af4400877923f"
 }
