@@ -15,7 +15,7 @@ Et surtout, Ramure ne s’arrête pas à la prise de notes. Il lit ton cours, te
 
 C’est gratuit, sans publicité, et il n’y a rien d’autre à installer.
 
-## En 31 secondes
+## En 30 secondes
 
 <a href="images/ramure.mp4"><img src="images/ramure.webp" alt="Démonstration : créer des cases, voir tout le chapitre, passer en document, répondre à une question"></a>
 
