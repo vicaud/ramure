@@ -78,6 +78,8 @@ Pendant la question, la carte cache les cases qui donneraient la réponse. Aprè
 | **Historique** | revenir à une version précédente d’une carte |
 | **Plusieurs PC** | un code personnel, sans e-mail ni mot de passe |
 | **Raccourcis** | tous modifiables |
+| **Son** | un petit clic à la création d’une case, à couper si tu veux |
+| **Langues** | français et anglais, selon ton Windows |
 | **Mises à jour** | téléchargées en arrière-plan, installées quand tu le décides |
 
 <details>

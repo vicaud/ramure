@@ -17,7 +17,7 @@ It doesn't stop at taking notes, either. Ramure reads your course, asks you the 
 
 It's free, has no ads, and needs nothing else installed.
 
-> **The interface is in French for now.** An English version is planned. The screenshots below show the app as it is today.
+Ramure speaks English and French, and follows your Windows language.
 
 ## In 30 seconds
 
@@ -27,27 +27,27 @@ It's free, has no ads, and needs nothing else installed.
 
 ## A whole chapter, in full detail
 
-Short titles to find your way. Longer boxes once you get into the subject. Here are three written chapters on one screen: 124 boxes and nearly 1,900 words.
+Short titles to find your way. Longer boxes once you get into the subject. Here are three complete maps on one screen: 99 boxes and more than 1,200 words.
 
-<img src="images/mur.png" alt="Three complete mind maps side by side: memory, the ocean and climate, the Industrial Revolution">
+<img src="images/mur-en.png" alt="Three complete mind maps: how Ramure works, the ocean and climate, the Industrial Revolution">
 
 Up close, every box reads like a real note.
 
-<img src="images/pres.png" alt="Close-up of the study methods section: each box holds several sentences">
+<img src="images/pres-en.png" alt="Close-up of the first section: each box holds several sentences">
 
 ## Keep up with the lecture
 
 Enter adds a box below. Tab adds one beside it. Colours, sizes and alignment take care of themselves.
 
-<img src="images/creer.gif" alt="A map being built from the keyboard, then switching layout">
+<img src="images/creer-en.gif" alt="A map being built from the keyboard, then switching layout">
 
 ## The map is also a document
 
 The same material in two forms: the map to see how ideas connect, the document to read and write. Edit one and the other follows. Headings, numbering and the table of contents come from the branches.
 
-<img src="images/deux.png" alt="The map on the left and the linked document on the right">
+<img src="images/deux-en.png" alt="The map on the left and the linked document on the right">
 
-<img src="images/document.png" alt="The document view with its table of contents">
+<img src="images/document-en.png" alt="The document view with its table of contents">
 
 ## Study
 
@@ -57,7 +57,7 @@ Rereading makes you feel like you know it. Ramure checks.
 2. Pick a part. Ramure prepares 3, 5 or 8 comprehension questions, all drawn from your course.
 3. Answer in your own words. If something is missing, you get a hint, not the answer.
 
-<img src="images/contradicteur.gif" alt="Ramure asks a question, flags an incomplete answer, gives a hint, then accepts the new answer">
+<img src="images/contradicteur-en.gif" alt="Ramure asks a question, flags an incomplete answer, gives a hint, then accepts the new answer">
 
 <img src="images/reviser-en.png" alt="The four steps: a question, a hint, an accepted answer, the summary">
 
@@ -80,12 +80,14 @@ While you answer, the map hides the boxes that would give it away. Afterwards, a
 | **History** | go back to an earlier version of a map |
 | **Several PCs** | one personal code, no email or password |
 | **Shortcuts** | all customisable |
+| **Sound** | a soft click when you create a box, on or off |
+| **Languages** | English and French |
 | **Updates** | downloaded in the background, installed when you say so |
 
 <details>
 <summary><b>What does it look like at night?</b></summary>
 <br>
-<img src="images/sombre.png" alt="The same app in dark mode">
+<img src="images/sombre-en.png" alt="The same app in dark mode">
 </details>
 
 ## Install
@@ -101,8 +103,8 @@ Requires 64-bit Windows 10 or 11.
 **Is it really free?**
 Yes. The questions run on Cloudflare's free tier, which all users share. If the daily limit is reached, they come back at midnight UTC. Everything else works without limits.
 
-**Can I study a course in English?**
-Not reliably yet. The questions are written and marked in French.
+**Which languages does it speak?**
+The app is in English and French. Questions are written in the language of your course, as long as it's one of those two.
 
 **Where are my maps?**
 On your PC, in `Documents\Ramure`. If you create an account, they are also encrypted on your computer before being uploaded, so the server can't read them.

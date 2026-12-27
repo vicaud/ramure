@@ -1,0 +1,117 @@
+'use strict';
+/* ---------- le contradicteur ----------
+   doc.cours : texte du cours collé une fois pour tout le chapitre
+   doc.qs    : questions déjà écrites {id,part,case,q,type,points,indices,passage,et,at,du,n,off}
+               et = 'ok' | 'part' | 'non' ; du = date à partir de laquelle la question revient
+   Les deux restent hors de doc.roots : annuler une modification de la carte ne les touche pas. */
+let rvo=false,ss=null,cache=null,rvPart=null,rvAide='';
+const RVL=384,ACC='#C7603A',VERT='#5B7A1E',AMBRE='#C98A1B',COUL={ok:VERT,part:AMBRE,non:AMBRE};
+const lu=k=>{try{return localStorage['r_'+k]}catch{}};
+let rvN=[3,5,8].includes(+lu('rvn'))?+lu('rvn'):5,pastilles=lu('dots')!=='0';
+const verrou=()=>rvo&&!!ss?.q;
+const lab=n=>disp(n).replace(/\s+/g,' ').trim()||'Untitled';
+const sous=n=>{const o=[],w=x=>{o.push(x);x.children.forEach(w)};w(n);return o};
+// les parties à réviser : les grandes branches, ou les idées centrales quand elles n'ont qu'un niveau
+const parties=()=>doc.roots.flatMap(r=>r.children.some(c=>c.children.length)?r.children:r.children.length?[r]:[]);
+const partDe=n=>{const p=new Set(parties());for(;n;n=n._p)if(p.has(n))return n;return null};
+const chaqueQ=()=>(doc.qs||[]).filter(q=>!q.off);
+const questions=p=>chaqueQ().filter(q=>{const c=get(q.case);return c?inside(c,p):q.part===p.id});
+let etat_=new Map();
+function etatsRev(){etat_=new Map();if(!doc?.qs)return;for(const q of chaqueQ())if(q.et&&get(q.case)){const v=etat_.get(q.case);etat_.set(q.case,q.et==='ok'&&v!=='part'?'ok':'part')}}
+const pastille=n=>pastilles&&etat_.get(n.id);
+
+/* ---------- le passage du cours qui va avec la partie ---------- */
+const racines=t=>new Set(norm(t).split(/[^a-z0-9]+/).filter(w=>w.length>4).map(w=>w.slice(0,6)));
+const texteDe=n=>sous(n).map(x=>x.text+(x.note?'\n'+x.note:'')+(x.tb||[]).map(t=>'\n'+t.map(l=>l.join(' : ')).join('\n')).join('')).join('\n');
+function extrait(n){const p=partDe(n)||n,P=parties(),base=doc.cours||'';if(!base){const t=texteDe(n);return t.length>=500?t.slice(0,12000):''}
+  const par=base.split(/\n+/).map(s=>s.trim()).filter(Boolean),mots_=P.map(x=>racines(texteDe(x))),df=new Map();mots_.forEach(s=>s.forEach(w=>df.set(w,(df.get(w)||0)+1)));
+  const note=(t,s)=>{let v=0;for(const w of racines(t))if(s.has(w))v+=1/(df.get(w)||1);return v};
+  const ip=P.indexOf(p);let choix=par;
+  if(ip>=0&&P.length>1){let der=-1;const a=par.map(t=>{const v=mots_.map(s=>note(t,s)),m=Math.max(...v);if(m>=1)der=v.indexOf(m);return der});choix=par.filter((_,i)=>a[i]===ip)}
+  const taille=l=>l.reduce((s,t)=>s+t.length+1,0);
+  if(taille(choix)<700){const s=mots_[ip]||racines(texteDe(p)),r=[...par.keys()].sort((x,y)=>note(par[y],s)-note(par[x],s)),g=new Set;let c=0;for(const i of r){g.add(i);c+=par[i].length;if(c>1800)break}choix=par.filter((_,i)=>g.has(i))}
+  if(n!==p){const s=racines(texteDe(n)),g=choix.filter(t=>note(t,s)>=1);if(taille(g)>=250)choix=g}
+  let c=0;return choix.filter(t=>(c+=t.length+1)<12000).join('\n')}
+
+/* ---------- préparer les questions ---------- */
+const enCours={};
+function preparer(p,k){const key=doc.id+p.id;return enCours[key]||=(async()=>{const did=doc.id,l=sous(p).slice(0,40),cours=extrait(p);if(cours.length<200)throw Error('Your course doesn’t say enough about this section to ask good questions.');
+    const r=await store.ia('questions',{cours,partie:lab(p),cases:l.map(lab),deja:(doc.qs||[]).filter(q=>l.some(n=>n.id===q.case)).map(q=>q.q),n:k});
+    const d=did===doc.id?doc:docs.find(x=>x.id===did);if(!d)return;(d.qs||=[]).push(...r.questions.map(q=>({...q,id:uid(),part:p.id,case:l[q.case-1]?.id||p.id})));
+    if(d===doc)touch();else{d.updated=Date.now();try{store.save(d.id,JSON.stringify(d),d._b);d._b=d.updated}catch{}}
+  })().finally(()=>delete enCours[key])}
+// d'abord ce qui est fragile, puis le neuf, puis ce qui est à revoir, et seulement après ce qui est su
+function file(p,k){const t=Date.now(),rang=q=>!q.et?1:q.et!=='ok'?0:q.du<=t?2:3;return questions(p).sort((a,b)=>rang(a)-rang(b)||(a.at||0)-(b.at||0)).slice(0,k)}
+const manque=(p,k)=>{const l=questions(p);return l.length<24&&l.filter(q=>q.et!=='ok'||q.du<=Date.now()).length<k};
+
+/* ---------- ouvrir, fermer ---------- */
+function largeur(o){if(rvo===o)return;const dx=(o?-1:1)*RVL/2;rvo=o;document.body.classList.toggle('rev',o);$('rv').inert=!o;$('bRev').classList.toggle('on',o);cam=null;view.x+=dx;applyView()}
+function fermerRev(){if(!rvo)return;ss=null;cache=null;largeur(false);render();cv.focus()}
+async function reviser(cible){if(rvo&&!cible){return fermerRev()}commit();closePop();side(false);if(vue!=='carte')setVue('carte');const n=cible&&get(cible);sel=null;multi.clear();ss=null;cache=null;largeur(true);
+  rvPart=(n||get(rvPart)&&partDe(get(rvPart))||parties()[0])?.id||null;render();ecran('attente','One moment…');
+  if(!web)try{S=await store.sync()}catch{}if(!rvo)return;
+  if(!web&&!S?.compte)return ecran('compte');if(!parties().length&&!n)return ecran('vide');
+  if(!extrait(n||parties()[0])&&!doc.cours)return ecran('cours');if(n)return lancer(n,3);choisir()}
+// l'écran de choix prépare déjà les questions de la partie choisie
+let avance=0;
+function choisir(){ss=null;cache=null;render();ecran('choix');clearTimeout(avance);const p=get(rvPart);avance=setTimeout(()=>{if(rvo&&!ss&&p&&get(p.id)===p&&extrait(p)&&manque(p,rvN))preparer(p,rvN).catch(()=>{})},1500)}
+async function lancer(p,k=rvN,l){rvPart=p.id;clearTimeout(avance);const moi=ss={p:p.id,k,i:0,l:l||[],res:new Map(),q:null};
+  try{if(!l){if(manque(p,k)){ecran('attente','Reading your course and preparing the questions. About twenty seconds.');try{await preparer(p,k)}catch(e){if(!questions(p).length)throw e}}if(ss!==moi)return;const q=get(p.id);if(!q)return choisir();ss.l=file(q,k).map(q=>q.id)}
+    if(!ss.l.length)throw Error('Your course doesn’t give a good question on this section. Add a fuller passage.');question()}
+  catch(e){if(ss!==moi)return;ss=null;rvAide=phrase(e.message);ecran('choix');rvAide=''}}
+const phrase=m=>m[0].toUpperCase()+m.slice(1)+(/[.!?]$/.test(m)?'':'.');
+const qDe=id=>(doc.qs||[]).find(q=>q.id===id);
+function question(){while(ss.i<ss.l.length&&(!qDe(ss.l[ss.i])||qDe(ss.l[ss.i]).off))ss.i++;if(ss.i>=ss.l.length)return bilan();const q=qDe(ss.l[ss.i]);
+  ss.q=q.id;ss.essai=0;ss.acquis=q.points.map(()=>'non');ss.rep='';ss.v=null;ss.avis=false;ss.exp=null;
+  // la case interrogée cache ses sous-cases ; une case du bout cache aussi ses voisines
+  let c=get(q.case);if(c&&!c.children.length&&c._p?._p)c=c._p;for(let p=c?._p;p;p=p._p)p.collapsed=false;cache=c?.id||null;render();centrer(c);ecran('question')}
+function centrer(n){if(!n||n._x===undefined)return;const z=Math.min(1.25,Math.max(.8,view.z)),k=z/view.z,x=W()/2,y=innerHeight/2;view.x=x-(x-view.x)*k;view.y=y-(y-view.y)*k;view.z=z;applyView();glide(W()/2-(n._x+n._w/2)*z,innerHeight*.4-(n._y+n._h/2)*z)}
+function noter(q,et,direct){const j=864e5;q.et=et;q.at=Date.now();if(et==='ok'){q.n=direct?(q.n||0)+1:0;q.du=q.at+[1,3,7,21][Math.min(3,q.n)]*j}else{q.n=0;q.du=q.at}touch();render()}
+async function valider(contre){const q=qDe(ss.q),moi=ss,rep=contre?ss.rep:$('rvrep').value.trim();if(!rep)return $('rvrep').focus();if(ss.wait)return;ss.wait=true;ss.rep=rep;$('rv').classList.add('lit');$('rv').querySelectorAll('button,textarea').forEach(b=>b.disabled=true);
+  try{const r=await store.ia(contre?'contester':'juger',{q:q.q,points:q.points,passage:q.passage,reponse:rep});if(ss!==moi||ss.q!==q.id)return;
+    if(!contre)ss.essai++;const o={oui:2,partiel:1,non:0},pts=r.points.map((v,i)=>o[v]>=o[ss.acquis[i]]?v:ss.acquis[i]);const v=!r.erreur&&pts.every(x=>x==='oui')?'ok':pts.some(x=>x!=='non')?'part':'non';
+    if(contre){ss.avis=true;ss.confirme=v!=='ok'}if(!r.erreur||contre)ss.acquis=pts;const i=pts.findIndex(x=>x!=='oui');
+    ss.v={et:v,erreur:r.erreur,extrait:r.extrait,aide:i<0?'':q.indices[i]||'Read the question again carefully.',flou:pts[i]==='partiel'};
+    if(v==='ok'){ss.res.set(q.id,{et:'ok',n:ss.essai,exp:!!ss.res.get(q.id)?.exp});noter(q,'ok',ss.essai===1&&!ss.res.get(q.id).exp)}else{ss.res.set(q.id,{...ss.res.get(q.id),et:v,n:ss.essai});noter(q,v)}
+  }catch(e){if(ss!==moi)return;ss.wait=false;ecran('question');$('rvrep').value=rep;return toast(phrase(e.message))}
+  finally{moi.wait=false;$('rv').classList.remove('lit')}
+  ecran('question')}
+async function expliquer(){const q=qDe(ss.q),moi=ss;ecran('attente','Rereading your course…');try{const r=await store.ia('expliquer',{q:q.q,points:q.points,passage:q.passage});if(ss!==moi)return;ss.exp=r.texte}catch{if(ss!==moi)return;ss.exp=q.points.join('. ')+'.'}
+  const d=ss.res.get(q.id);ss.res.set(q.id,{et:d?.et||'non',n:ss.essai,exp:true});noter(q,d?.et||'non');if(!d?.exp)ss.l.push(q.id);cache=null;render();ecran('explication')}
+function suivante(){ss.i++;question()}
+function bilan(){if(!ss.res.size)return choisir();ss.q=null;cache=null;render();ecran('bilan');const p=get(ss.p);if(p)centrer(p)}
+
+/* ---------- le panneau ---------- */
+const pt=c=>`<i class="pt" style="${c?`background:${c}`:'box-shadow:inset 0 0 0 1.4px var(--mute)'}"></i>`;
+const TYPE={exemple:'Find an example',relier:'Connect two ideas',corriger:'Correct the mistake',expliquer:'Explain'};
+function ecran(e,x=''){const b=$('rv').firstElementChild,tete=(t,f='×')=>`<div class="rh"><span>${t}</span><button data-r="${f==='×'?'fermer':'arreter'}" ${f==='×'?'aria-label="Close" title="Close"':''}>${f}</button></div>`;let h='';b.dataset.e=e;
+  if(e==='attente')h=tete(ss?.q?'Study':'Study')+`<div class="rw" role="status"><span class="pls"></span><p>${x}</p></div>`;
+  else if(e==='compte')h=tete('Study')+`<h2>You need a Ramure account</h2><p>It’s free, with no email or password. It lets us share the AI fairly between everyone.</p><button class="go" data-r="param">Open Settings</button>`;
+  else if(e==='vide')h=tete('Study')+`<h2>This map is still empty</h2><p>Add the main sections of your course, then come back here.</p>`;
+  else if(e==='cours')h=tete('Study')+`<h2>${doc.cours?'Your course':'Add your course'}</h2><p>Paste the whole chapter, just once. Every question will come from this text.</p><textarea id="rvcours" placeholder="Paste your course here" aria-label="Course text">${esc(doc.cours||'')}</textarea><div class="rl"><button data-r="fichier">Import a file</button><span>Word, text or Markdown</span></div><button class="go" data-r="garder">Save</button><p class="pied">Your course is kept with your map. While you study, only the passage you’re working on and your answers are sent to Cloudflare’s AI.</p>`;
+  else if(e==='choix'){const P=parties();if(!P.some(p=>p.id===rvPart))rvPart=P.includes(partDe(get(rvPart)))?partDe(get(rvPart)).id:P[0]?.id;
+    h=tete('Study')+`<h2>Which section?</h2><div class="rp">${P.map(p=>{const l=questions(p).filter(q=>q.et),k=l.filter(q=>q.et==='ok').length;return`<button data-p="${p.id}" class="${p.id===rvPart?'on':''}">${pt(!l.length?'':k===l.length?VERT:AMBRE)}<span>${esc(lab(p))}</span><small>${l.length?`${k} of ${l.length}`:'not started'}</small></button>`}).join('')}</div>
+    <div class="seg rn" role="group" aria-label="Number of questions">${[3,5,8].map(n=>`<button data-n="${n}" class="${n===rvN?'on':''}">${n} questions</button>`).join('')}</div><p>About ${rvN} minutes. Weak spots come first.</p>${rvAide?`<p class="al">${esc(rvAide)}</p>`:''}<button class="go" data-r="debut">Start</button><p class="pied">${doc.cours?`Course added: ${Math.max(1,Math.round(doc.cours.length/2500))} page${doc.cours.length>=3750?'s':''}`:'With no course, questions come from the text in the map.'} <button class="lnk" data-r="cours">${doc.cours?'Change':'Add the course'}</button></p>`}
+  else if(e==='question'){const q=qDe(ss.q),v=ss.v,ok=v?.et==='ok';h=tete(`Question ${ss.i+1} of ${ss.l.length}`,'Stop')+`<small class="ty">${TYPE[q.type]||TYPE.expliquer}</small><h2>${esc(q.q)}</h2>`;
+    if(v)h+=`<blockquote>${esc(ss.rep)}</blockquote><div class="vd" role="status"><b>${pt(COUL[v.et])}${ok?'Understood':v.et==='part'?'Incomplete':'Not yet'}</b>${ok?`<p>The key points:</p><ul>${q.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:`<p>${v.erreur?(v.extrait?`“${esc(v.extrait)}” contradicts your course. `:'Part of your answer contradicts your course. '):''}${v.aide?(v.flou?'One idea is still vague. ':v.et==='part'?'One idea is missing. ':'')+esc(v.aide):v.erreur?'Think about that idea again.':''}</p>${ss.confirme?`<p>The second opinion agrees. The passage from your course: “${esc(q.passage)}”</p>`:''}`}</div>`;
+    h+=ok?`<button class="go" data-r="suite">${ss.i+1<ss.l.length?'Next question':'See the summary'}</button>`:`<textarea id="rvrep" maxlength="1200" placeholder="${v?'Try again in 1 to 3 sentences':'Answer in 1 to 3 sentences, in your own words'}" aria-label="Your answer"></textarea><button class="go" data-r="valider">Check</button><div class="pied rk">${v?'<button data-r="expliquer">Explain it to me</button>':''}<button data-r="tard">Later</button><button data-r="inutile">Pointless question</button>${v&&!ss.avis?'<button data-r="contester">I disagree</button>':''}</div>`}
+  else if(e==='explication'){const q=qDe(ss.q);h=tete(`Question ${ss.i+1} of ${ss.l.length}`,'Stop')+`<h2>${esc(q.q)}</h2><p class="ex">${esc(ss.exp)}</p><small class="ty">In your course</small><blockquote>${esc(q.passage)}</blockquote><p>The question will come back at the end, to check that it has sunk in.</p><button class="go" data-r="suite">Continue</button>`}
+  else if(e==='bilan'){const l=[...ss.res].map(([id,r])=>({q:qDe(id),r})).filter(o=>o.q),k=l.filter(o=>o.r.et==='ok').length,m=l.length-k;
+    h=tete('Summary')+`<h2>${k} ${k>1?'questions understood out of':'question understood out of'} ${l.length}</h2><div class="rp">${l.map(({q,r})=>`<button data-c="${q.case}" title="${esc(q.q)}">${pt(COUL[r.et])}<span>${esc(get(q.case)?lab(get(q.case)):q.q)}</span><small>${r.et!=='ok'?'to review':r.exp?'after explanation':r.n===1?'1st try':r.n+' tries'}</small></button>`).join('')}</div><p>${m?'Click a line to go to its box. What needs review will come first next time.':'Click a line to go to its box. These questions will come back in a few days.'}</p>${m?`<button class="go" data-r="refaire">${m>1?`Redo the ${m} to review`:'Redo the question to review'}</button>`:''}<button class="${m?'go2':'go'}" data-r="retour">Choose another section</button>`}
+  b.innerHTML=h;b.scrollTop=0;b.querySelectorAll('button').forEach(k=>k.onclick=()=>geste(k.dataset));
+  const t=b.querySelector('textarea');if(t){if(t.id==='rvrep')t.onkeydown=k=>{if(k.key==='Enter'&&!k.shiftKey&&!k.isComposing){k.preventDefault();k.stopPropagation();valider()}};t.focus({preventScroll:true})}else b.querySelector('.go')?.focus({preventScroll:true,focusVisible:false})}
+function geste({r,p,n,c}){if(p){rvPart=p;choisir();return centrer(get(p))}if(n){rvN=+n;pref('rvn',n);return choisir()}if(c)return centrer(get(c));
+  if(r==='fermer')fermerRev();else if(r==='arreter')bilan();else if(r==='param'){fermerRev();settings()}else if(r==='cours')ecran('cours');else if(r==='fichier')coursFichier();
+  else if(r==='garder'){const t=$('rvcours').value.trim();if(t&&t.length<300)return toast('This text is too short to ask good questions');if(t.length>4e5)return toast('This text is too long: keep a single chapter');t?doc.cours=t:delete doc.cours;touch();if(!parties().length)return ecran('vide');choisir()}
+  else if(r==='debut'){const q=get(rvPart);if(!q)return;if(!extrait(q))return ecran('cours');lancer(q)}else if(r==='valider')valider();else if(r==='contester')valider(true);else if(r==='expliquer')expliquer();
+  else if(r==='tard'){const id=ss.l.splice(ss.i,1)[0];if(ss.i<ss.l.length)ss.l.push(id);question()}else if(r==='inutile'){const q=qDe(ss.q);q.off=1;ss.res.delete(q.id);touch();const x=get(ss.p)&&questions(get(ss.p)).find(q=>!q.et&&!ss.l.includes(q.id));if(x)ss.l.push(x.id);question()}
+  else if(r==='suite')suivante();else if(r==='refaire'){const q=get(ss.p);if(q)lancer(q,rvN,[...ss.res].filter(([,r])=>r.et!=='ok').map(([i])=>i))}else if(r==='retour')choisir()}
+function coursFichier(){const i=document.createElement('input');i.type='file';i.accept='.docx,.txt,.md';i.onchange=async()=>{const f=i.files[0];if(!f)return;try{const t=/\.docx$/i.test(f.name)?await lireDocx(await f.arrayBuffer()):await f.text();if(t.trim().length<20)throw 0;$('rvcours').value=t.trim()}catch{toast('This file can’t be read')}};i.click()}
+// un .docx est une archive zip : on y prend seulement le texte
+async function lireDocx(b){const v=new DataView(b),u=new Uint8Array(b);let e=b.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw 0;let o=v.getUint32(e+16,true);
+  for(let k=v.getUint16(e+10,true);k--;){const nl=v.getUint16(o+28,true),nom=new TextDecoder().decode(u.subarray(o+46,o+46+nl));if(nom==='word/document.xml'){const m=v.getUint16(o+10,true),c=v.getUint32(o+20,true),l=v.getUint32(o+42,true),d=l+30+v.getUint16(l+26,true)+v.getUint16(l+28,true);let r=new Response(u.slice(d,d+c)).body;if(m===8)r=r.pipeThrough(new DecompressionStream('deflate-raw'));
+      const x=new DOMParser().parseFromString(await new Response(r).text(),'text/xml'),w='http://schemas.openxmlformats.org/wordprocessingml/2006/main';return[...x.getElementsByTagNameNS(w,'p')].map(p=>[...p.getElementsByTagNameNS(w,'*')].map(t=>t.localName==='t'?t.textContent:t.localName==='tab'||t.localName==='br'?' ':'').join('')).join('\n')}
+    o+=46+nl+v.getUint16(o+30,true)+v.getUint16(o+32,true)}throw 0}
+// 1 : sous-case de la case interrogée, dessinée en « ? » ; 2 : plus bas, cachée. La carte garde sa forme.
+function voile(n){if(!cache)return 0;let d=1;for(let p=n._p;p;p=p._p,d=2)if(p.id===cache)return d;return 0}
+const interro=n=>{const m=T().mute;return`<rect x=".7" y=".7" width="${n._w-1.4}" height="${n._h-1.4}" rx="9" fill="${T().bg}" stroke="${m}" stroke-width="1.4" stroke-dasharray="5 4"/><text x="${n._w/2}" y="${n._h/2+5}" text-anchor="middle" font-size="15" fill="${m}">?</text>`};

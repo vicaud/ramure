@@ -1,0 +1,23 @@
+// messages du programme principal, en anglais ; « $ » est remplacé par un nom
+module.exports={
+'il faut un compte Ramure':'you need a Ramure account',
+'ce code n’est pas complet ou contient une erreur':'this code is incomplete or contains a mistake',
+'ce dossier est déjà celui de ce PC':'this is already this PC’s own folder',
+'service introuvable':'service not found',
+'emplacement introuvable':'location not found',
+'code inconnu':'unknown code',
+'une carte est trop lourde':'one map is too large',
+'trop de comptes créés aujourd’hui':'too many accounts were created today',
+'le compte est plein':'the account is full',
+'pas de connexion':'no connection',
+'le serveur ne répond pas':'the server isn’t responding',
+'les questions gratuites d’aujourd’hui sont épuisées. Elles reviennent dans la nuit':'today’s free questions have run out. They come back overnight',
+'l’IA n’a pas répondu correctement. Réessaie dans un instant':'the AI didn’t answer properly. Try again in a moment',
+'ce passage est trop long':'this passage is too long',
+'ce compte n’existe plus':'this account no longer exists',
+'ce passage est trop court':'this passage is too short',
+'Dossier partagé entre vos PC':'Shared folder between your PCs',
+'Exporter en PDF':'Export as PDF',
+'PDF enregistré':'PDF saved',
+'PDF ajouté dans $, dossier Ramure':'PDF added to $, in the Ramure folder',
+'Glissez le PDF dans la page Google Drive':'Drag the PDF into the Google Drive page'};

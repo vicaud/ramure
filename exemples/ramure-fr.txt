@@ -1,0 +1,41 @@
+Ramure
+	I. Écrire
+		A. Commencer
+			Tape un titre, appuie sur Entrée, et tu es déjà dans la case suivante. Aucun menu à ouvrir, aucun modèle à choisir. Tes mains restent sur le clavier.
+			Tab place une case à côté. Entrée en place une dessous. Ces deux touches suffisent pour suivre un cours entier.
+		B. Développer
+			Garde des titres courts pour te repérer. Quand tu arrives au cœur du sujet, écris de vraies phrases, comme celle-ci. La case grandit avec ton texte.
+			Ajoute une note, une tâche ou un tableau quand une phrase ne suffit pas. Ils restent attachés à leur idée.
+		C. Réorganiser
+			Glisse une case vers un autre + et elle se déplace avec tout ce qu’elle contient. Tu peux noter vite, puis ranger plus tard.
+			Annuler revient en arrière pas à pas, et les anciennes versions d’une carte restent dans son historique.
+	II. Voir
+		A. Tout le chapitre
+			Dézoome, et le cours entier tient sur un écran. Tu vois comment les parties se relient, ce qu’une pile de pages ne montre pas.
+			Replie tout jusqu’aux grands titres, puis ouvre une branche à la fois. C’est une bonne façon de reprendre un chapitre avant le cours.
+		B. La disposition
+			Verticale, compacte ou horizontale : un clic change la forme, et Ramure réaligne tout. Tu ne déplaces jamais une case juste pour que ce soit propre.
+			Chaque branche garde sa couleur jusqu’au dernier détail. Tu sais toujours dans quelle partie tu es.
+		C. Le document
+			La même carte se lit aussi comme une page, avec des titres, des numéros et un sommaire. Tu modifies l’un, l’autre suit.
+			Quand il faut rendre un travail, exporte-le en Word ou en PDF.
+	III. Réviser
+		A. La question
+			Colle ton cours une fois, et Ramure demande l’essentiel : pourquoi une chose arrive, comment deux idées se relient, ce qui les distingue.
+			Chaque question s’appuie sur une phrase de ton propre cours. Si Ramure ne la retrouve pas, il jette la question.
+		B. La réponse
+			Tu réponds avec tes mots, fautes comprises. Ramure cherche l’idée, pas la phrase exacte du manuel.
+			Une réponse floue n’est pas acceptée. Tu reçois un indice et tu réessaies, car c’est en trouvant l’idée toi-même que tu la retiens.
+		C. La suite
+			Un point vert veut dire que c’est compris. Un point orange, que l’idée reviendra en premier la prochaine fois.
+			Ce que tu sais revient quelques jours plus tard, juste avant de s’effacer. Tu passes ton temps sur ce qui est encore fragile.
+	IV. Garder
+		A. Tes cartes
+			Elles sont sur ton PC, dans tes Documents. Tu peux les ouvrir, les copier ou les sauvegarder sans rien demander à personne.
+			Tout marche sans Internet, sauf les révisions et la synchronisation.
+		B. Ton autre PC
+			Un code personnel ouvre les mêmes cartes sur un autre ordinateur. Il n’y a ni e-mail ni mot de passe à retenir.
+			Les cartes sont chiffrées avant de quitter ton PC : le serveur les garde sans pouvoir les lire.
+		C. Le prix
+			Ramure est gratuit et sans publicité. Le code est public, et tout le monde peut le lire.
+			Les questions utilisent une réserve gratuite partagée chaque jour entre tous. Une fois vide, elle revient dans la nuit.

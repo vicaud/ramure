@@ -1,0 +1,408 @@
+Carte modifiée sur un autre PC : les deux versions sont gardées|This map was changed on another PC: both versions are kept
+Enregistrement impossible :|Couldn’t save:
+Sans titre|Untitled
+Idée|Idea
+La dernière idée centrale ne peut pas être supprimée|The last central idea can’t be deleted
+Taille du texte|Text size
+Couleur du trait et du texte|Line and text colour
+Couleur du fond|Fill colour
+M’interroger sur cette case|Quiz me on this box
+Noir|Black
+Gris|Grey
+Couleur|Colour
+Autre couleur|Another colour
+Auto|Auto
+Couleur de base des paramètres|Default colour from Settings
+Sans fond|No fill
+Titre|Title
+Grand|Large
+Moyen|Medium
+Petit|Small
+clair|light
+Réduire|Smaller
+De|From
+à|to
+Taille du texte, de|Text size, from
+Agrandir|Larger
+Un peu plus petit que la case du dessus|A little smaller than the box above
+Écrire une note…|Write a note…
+Importer…|Import…
+Exporter…|Export…
+Envoyer vers…|Send to…
+Historique…|History…
+Raccourcis|Shortcuts
+Image PNG|PNG image
+Copier l’image|Copy image
+Image SVG|SVG image
+Texte simple|Plain text
+Fichier Ramure|Ramure file
+Création du PDF…|Creating the PDF…
+Export impossible :|Couldn’t export:
+Export impossible|Couldn’t export
+Vertical compact|Compact vertical
+Vers la droite|Left to right
+Mettre à jour Ramure|Update Ramure
+Recherche…|Checking…
+La version|Version
+est prête.|is ready.
+demande un nouvel installateur.|needs a new installer.
+Impossible de vérifier pour l’instant.|Couldn’t check right now.
+Ramure est à jour.|Ramure is up to date.
+Redémarrer et mettre à jour|Restart and update
+Télécharger l’installateur|Download the installer
+Plus tard|Later
+Nouveautés|What’s new
+Ajouter une branche|Add a branch
+Ajouter à côté|Add beside
+Ajouter à côté, avant|Add beside, before
+Modifier le texte|Edit text
+Supprimer|Delete
+Replier ou déplier|Fold or unfold
+Tâche|Task
+Concentration|Focus
+Tout sélectionner|Select all
+Annuler|Undo
+Rétablir|Redo
+Vertical ou horizontal|Vertical or horizontal
+Numéros dans la carte|Numbers in the map
+Avec ou sans cadres|With or without frames
+Tout voir|Fit to screen
+Zoom avant|Zoom in
+Zoom arrière|Zoom out
+Réviser|Study
+Nouvelle carte|New map
+Carte, document ou les deux|Map, document or both
+Mes cartes|My maps
+Rechercher|Search
+Exporter en PDF|Export as PDF
+Enregistrer une copie|Save a copy
+Importer|Import
+Paramètres|Settings
+Entrée|Enter
+Espace|Space
+Maj|Shift
+Suppr|Delete
+Retour arrière|Backspace
+Inser|Insert
+Page préc.|Page Up
+Page suiv.|Page Down
+Début|Home
+Fin|End
+Aucun|None
+Disposition|Layout
+Niveaux, à côté du zoom|Levels, next to the zoom
+plier la carte à une profondeur donnée|fold the map to a chosen depth
+Numéros, à côté du zoom|Numbers, next to the zoom
+afficher, garder ou masquer I. A. 1.|show, keep or hide I. A. 1.
+Aperçu en bas à gauche|Overview, bottom left
+cliquer pour se déplacer|click to move around
+Survol d’une case|Hover over a box
+les + ajoutent autour|the + buttons add around it
+Glisser un + vers un autre +|Drag a + onto another +
+déplacer la case à cet endroit|move the box there
+Clic sur la case choisie|Click the selected box
+modifier le texte|edit its text
+Taper directement|Just start typing
+remplacer le texte|replace the text
+Maj + Entrée|Shift + Enter
+nouvelle ligne pendant la saisie|new line while typing
+Glisser dans le vide|Drag on empty space
+sélectionner plusieurs cases|select several boxes
+Ctrl + clic|Ctrl + click
+ajouter à la sélection|add to the selection
+Clic droit ou molette maintenus|Hold right or middle button
+se déplacer dans la carte|move around the map
+Glisser une case|Drag a box
+la déplacer, dans le vide : la détacher|move it, or detach it on empty space
+Double-clic dans le vide|Double-click empty space
+nouvelle idée centrale|new central idea
+Flèches, Alt + flèches|Arrows, Alt + arrows
+naviguer, changer l’ordre|navigate, change the order
+copier, couper, coller|copy, cut, paste
+Ctrl + molette|Ctrl + wheel
+Cliquez sur une touche pour la changer.|Click a key to change it.
+Appuyez…|Press…
+Rétablir les raccourcis d’origine|Restore the default shortcuts
+Dans le document|In the document
+nouvelle partie du même niveau|new section at the same level
+Tab, Maj + Tab|Tab, Shift + Tab
+descendre ou remonter d’un niveau|go down or up a level
+Ctrl + Entrée|Ctrl + Enter
+ajouter un paragraphe sous le titre|add a paragraph under the heading
+déplacer une partie|move a section
+gras, italique, souligné|bold, italic, underline
+Ctrl + Maj + X, H|Ctrl + Shift + X, H
+barré, surligné|strikethrough, highlight
+lien|link
+Ctrl + Alt + 1 à 4, 0|Ctrl + Alt + 1 to 4, 0
+partie, sous-partie, point, détail, paragraphe|section, subsection, point, detail, paragraph
+Souris et gestes|Mouse and gestures
+Raccourcis d’origine rétablis.|Default shortcuts restored.
+est réservé à l’appli. Essayez une autre touche.|is reserved for the app. Try another key.
+Cette touche sert à écrire. Ajoutez Ctrl ou Alt.|This key is for typing. Add Ctrl or Alt.
+«|“
+»|”
+» :|”:
+» passe sur|” is now
+Synchronisé à|Synced at
+fr-FR|en-GB
+Ce compte n’existe plus. Vos cartes restent sur ce PC.|This account no longer exists. Your maps stay on this PC.
+En attente :|Waiting:
+. Vos cartes sont sur ce PC.|. Your maps are on this PC.
+Synchronisation…|Syncing…
+Compte créé, vos cartes sont synchronisées.|Account created, your maps are synced.
+Impossible :|That didn’t work:
+Multicolore|Multicolour
+Une couleur par branche|One colour per branch
+Couleur de base des branches|Default branch colour
+Apparence|Appearance
+Comme Windows|Same as Windows
+Clair|Light
+Sombre|Dark
+Cadres autour des textes|Frames around text
+Avec|On
+Sans|Off
+Langue|Language
+Pastilles de révision sur les cases|Study dots on boxes
+Raccourcis clavier|Keyboard shortcuts
+Voir et modifier|View and change
+Mettre à jour|Update
+Chercher une mise à jour|Check for updates
+Compte|Account
+Code illisible|Unreadable code
+Copier|Copy
+Sur l’autre PC : Paramètres, « J’ai déjà un code ». Gardez ce code : lui seul ouvre vos cartes.|On your other PC: Settings, “I already have a code”. Keep this code safe: it’s the only thing that opens your maps.
+Synchroniser|Sync
+Se déconnecter|Sign out
+Confirmer la suppression du compte|Confirm account deletion
+Supprimer le compte|Delete account
+Vos cartes sur tous vos PC, sans e-mail ni mot de passe.|Your maps on all your PCs, with no email or password.
+Connexion|Sign in
+Code du compte|Account code
+Créer mon compte|Create my account
+J’ai déjà un code|I already have a code
+Dossier partagé|Shared folder
+(à installer)|(not installed)
+Autre dossier…|Another folder…
+Synchronisé :|Synced:
+Dossier indisponible, reprise automatique :|Folder unavailable, will resume automatically:
+Ouvrir le dossier|Open the folder
+Utiliser plutôt OneDrive ou un dossier|Use OneDrive or a folder instead
+Code copié.|Code copied.
+Les cartes seront effacées du serveur, mais resteront sur vos PC.|Your maps will be erased from the server but will stay on your PCs.
+Ajouter avant|Add before
+Ajouter après|Add after
+Nouvelle idée centrale à gauche|New central idea on the left
+Nouvelle idée centrale à droite|New central idea on the right
+Replier|Fold
+Aucun résultat|No results
+Mettre à la corbeille|Move to trash
+Jeter ?|Delete?
+Carte importée|Map imported
+Ce fichier ne peut pas être lu|This file can’t be read
+Carte|Map
+Image copiée|Image copied
+Copie impossible|Couldn’t copy
+Carte trop grande pour une image PNG|This map is too large for a PNG image
+Mode clair|Light mode
+Mode sombre|Dark mode
+Lecture des cartes impossible :|Couldn’t read your maps:
+Bienvenue dans Ramure|Welcome to Ramure
+Créer|Create
+Entrée : dessous|Enter: below
+Tab : à côté|Tab: beside
+Organiser|Organise
+Glisser un + vers un autre|Drag a + onto another
+Enrichir|Enrich
+Tâches|Tasks
+Une note se lit et se modifie ici.|Read and edit a note here.
+Partager|Share
+PDF, images|PDF, images
+est installé. Les nouveautés sont dans les Paramètres.|is installed. See what’s new in Settings.
+Numéros automatiques|Automatic numbers
+Numéros masqués|Numbers hidden
+Numéros comme vous les avez tapés|Numbers as you typed them
+Automatiques : I. A. 1.|Automatic: I. A. 1.
+Comme je les ai tapés|As I typed them
+Masqués|Hidden
+Ctrl + clic pour ouvrir|Ctrl + click to open
++ Ligne|+ Row
++ Colonne|+ Column
+− Ligne|− Row
+− Colonne|− Column
+Partie|Section
+Sous-partie|Subsection
+Détail|Detail
+partie|section
+mot|word
+Lié à la carte|Linked to the map
+Séparé de la carte|Separate from the map
+Chaque changement se fait des deux côtés. Cliquez pour séparer.|Every change happens on both sides. Click to separate them.
+Le document et la carte vivent chacun de leur côté. Cliquez pour les lier.|The document and the map are independent. Click to link them.
+Le titre ne peut pas devenir un paragraphe|The title can’t become a paragraph
+Cette partie contient des sous-parties|This section contains subsections
+Il faut d’abord une partie au-dessus pour descendre à ce niveau|You need a section above before going down to this level
+Placez d’abord le curseur dans une partie|Place the cursor in a section first
+Sélectionnez d’abord les mots du lien|Select the words to link first
+Adresse du lien|Link address
+Retirer|Remove
+Cette adresse n’est pas valable|This address isn’t valid
+Le document est séparé : la carte ne bougera plus avec lui|The document is now separate: the map won’t follow it
+Carte et document sont liés|Map and document are linked
+La carte et le document sont différents.|The map and the document are different.
+Quelle version garder ?|Which version do you want to keep?
+Celle de la carte|The map’s
+Celle du document|The document’s
+PDF en pages|PDF with pages
+PDF d’un seul tenant|Single-page PDF
+Copier tout le texte|Copy all text
+Texte copié|Text copied
+Paragraphe|Paragraph
+Numérotée|Numbered
+À puces|Bulleted
+Sans numéros|No numbers
+Serré|Tight
+Aéré|Relaxed
+À gauche|Left
+Centré|Centre
+À droite|Right
+Justifié|Justified
+Surlignage|Highlight
+Partie du même niveau|Section at the same level
+Ctrl+Entrée|Ctrl+Enter
+Tableau|Table
+Case à cocher|Checkbox
+Numéros I. A. 1.|I. A. 1. numbers
+Numéros 1. 1.1.|1. 1.1. numbers
+Sommaire|Contents
+Historique|History
+Cliquez sur une version pour la reprendre. Vous pourrez annuler.|Click a version to restore it. You can undo this.
+Les versions apparaîtront ici au fil de vos modifications.|Versions will appear here as you make changes.
+Cette version ne peut pas être lue|This version can’t be read
+Version du|Version from
+reprise|restored
+Placez d’abord le curseur dans le texte|Place the cursor in the text first
+Niveaux affichés|Visible levels
+Tout|All
+Le cours ne parle pas assez de cette partie pour poser de bonnes questions.|Your course doesn’t say enough about this section to ask good questions.
+Un instant…|One moment…
+Je lis ton cours et je prépare les questions. Une vingtaine de secondes.|Reading your course and preparing the questions. About twenty seconds.
+Le cours ne donne pas de bonne question sur cette partie. Ajoute un passage plus complet.|Your course doesn’t give a good question on this section. Add a fuller passage.
+Je relis ton cours…|Rereading your course…
+Trouve un exemple|Find an example
+Relie deux idées|Connect two ideas
+Corrige l’erreur|Correct the mistake
+Explique|Explain
+Fermer|Close
+Révision|Study
+Il faut un compte Ramure|You need a Ramure account
+Il est gratuit, sans e-mail ni mot de passe. Il sert à partager équitablement l’IA entre tout le monde.|It’s free, with no email or password. It lets us share the AI fairly between everyone.
+Ouvrir les paramètres|Open Settings
+Cette carte est encore vide|This map is still empty
+Ajoute les grandes parties de ton cours, puis reviens ici.|Add the main sections of your course, then come back here.
+Ton cours|Your course
+Ajoute ton cours|Add your course
+Colle le chapitre entier, une seule fois. Les questions viendront uniquement de ce texte.|Paste the whole chapter, just once. Every question will come from this text.
+Coller le cours ici|Paste your course here
+Texte du cours|Course text
+Importer un fichier|Import a file
+Word, texte ou Markdown|Word, text or Markdown
+Enregistrer|Save
+Le cours reste rangé avec ta carte. Pendant une révision, seul le passage étudié est envoyé à l’IA de Cloudflare.|Your course is kept with your map. While you study, only the passage you’re working on and your answers are sent to Cloudflare’s AI.
+Quelle partie ?|Which section?
+jamais vu|not started
+Nombre de questions|Number of questions
+Environ|About
+minutes. Ce qui est fragile passe en premier.|minutes. Weak spots come first.
+Commencer|Start
+Cours ajouté :|Course added:
+Sans cours, les questions viennent du texte de la carte.|With no course, questions come from the text in the map.
+Changer|Change
+Ajouter le cours|Add the course
+sur|of
+Arrêter|Stop
+Compris|Understood
+Incomplet|Incomplete
+Pas encore|Not yet
+L’essentiel à garder :|The key points:
+» contredit ton cours.|” contradicts your course.
+Une partie de ta réponse contredit ton cours.|Part of your answer contradicts your course.
+Une idée reste floue.|One idea is still vague.
+Il manque une idée.|One idea is missing.
+Reprends cette idée.|Think about that idea again.
+Le deuxième avis est le même. Le passage du cours : «|The second opinion agrees. The passage from your course: “
+Question suivante|Next question
+Voir le bilan|See the summary
+Réessaie en 1 à 3 phrases|Try again in 1 to 3 sentences
+Réponds en 1 à 3 phrases, avec tes mots|Answer in 1 to 3 sentences, in your own words
+Valider|Check
+Ta réponse|Your answer
+Explique-moi|Explain it to me
+Question inutile|Pointless question
+Je ne suis pas d’accord|I disagree
+Dans ton cours|In your course
+La question reviendra à la fin, pour vérifier que c’est acquis.|The question will come back at the end, to check that it has sunk in.
+Continuer|Continue
+Bilan|Summary
+question comprise sur|question understood out of
+questions comprises sur|questions understood out of
+à revoir|to review
+après explication|after explanation
+1er essai|1st try
+essais|tries
+Clique sur une ligne pour aller à la case. Ce qui est à revoir passera en premier la prochaine fois.|Click a line to go to its box. What needs review will come first next time.
+Clique sur une ligne pour aller à la case. Ces questions reviendront dans quelques jours.|Click a line to go to its box. These questions will come back in a few days.
+Refaire les|Redo the
+Refaire la question à revoir|Redo the question to review
+Choisir une autre partie|Choose another section
+Ce texte est trop court pour poser de bonnes questions|This text is too short to ask good questions
+Ce texte est trop long : garde un seul chapitre|This text is too long: keep a single chapter
+Relis bien la question.|Read the question again carefully.
+27 décembre 2026|27 December 2026
+Réviser : Ramure t’interroge sur ton cours et corrige tes réponses|Study: Ramure quizzes you on your course and marks your answers
+Les questions viennent uniquement du cours que tu as ajouté|Every question comes from the course you added
+Des pastilles montrent sur la carte ce qui est compris et ce qui est à revoir|Dots on the map show what you’ve understood and what needs review
+Mises à jour automatiques|Automatic updates
+Cartes mentales verticales, compactes ou horizontales|Vertical, compact or horizontal mind maps
+Vue Document reliée à la carte, avec tableaux, liens et historique|Document view linked to the map, with tables, links and history
+Compte Ramure : les mêmes cartes sur tous tes PC|Ramure account: the same maps on all your PCs
+Exports PDF, image, Word et Markdown|PDF, image, Word and Markdown export
+Ramure existe en anglais et prend la langue de Windows|Ramure is available in English and follows your Windows language
+Les questions s’écrivent dans la langue de ton cours|Questions are written in the language of your course
+Les deux|Both
+Niveaux|Levels
+Numéros|Numbers
+Affichage|View
+Aperçu de la carte|Map overview
+Carte mentale|Mind map
+Mise en forme|Formatting
+Outils du document|Document tools
+Texte de l'idée|Idea text
+Texte du document|Document text
+Ajouter|Add
+Ajuster à l'écran (Ctrl+0)|Fit to screen (Ctrl+0)
+Alignement|Alignment
+Annuler (Ctrl+Z)|Undo (Ctrl+Z)
+Barré (Ctrl+Maj+X)|Strikethrough (Ctrl+Shift+X)
+Couleur du texte|Text colour
+Descendre d’un niveau (Tab)|Go down a level (Tab)
+Disposition (Ctrl+L)|Layout (Ctrl+L)
+Gras (Ctrl+B)|Bold (Ctrl+B)
+Interligne|Line spacing
+Italique (Ctrl+I)|Italic (Ctrl+I)
+Lien (Ctrl+K)|Link (Ctrl+K)
+Liste|List
+Mes cartes (Ctrl+M)|My maps (Ctrl+M)
+Nouvelle carte (Ctrl+N)|New map (Ctrl+N)
+Plus d’options|More options
+Rechercher (Ctrl+F)|Search (Ctrl+F)
+Remonter d’un niveau (Maj+Tab)|Go up a level (Shift+Tab)
+Rétablir (Ctrl+Y)|Redo (Ctrl+Y)
+Réviser (Ctrl+R)|Study (Ctrl+R)
+Souligné (Ctrl+U)|Underline (Ctrl+U)
+Style|Style
+Partager et exporter|Share and export
+Effets sonores|Sound effects
+Historique de la carte|Map history
+Un clic sonore quand tu crées une case, à couper dans les Paramètres|A click sound when you create a box, which you can turn off in Settings
+Les Paramètres ont leur roue dentée, les exports leur bouton de partage|Settings now has its own gear button, and exports have a share button

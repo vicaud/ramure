@@ -13,7 +13,10 @@ BrandingText " "
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
+!insertmacro MUI_LANGUAGE English
 !insertmacro MUI_LANGUAGE French
+LangString FERMER ${LANG_ENGLISH} "Close Ramure before continuing."
+LangString FERMER ${LANG_FRENCH} "Fermez Ramure avant de continuer."
 !define K "Software\Microsoft\Windows\CurrentVersion\Uninstall\Ramure"
 Function .onInit
  retry:
@@ -21,7 +24,7 @@ Function .onInit
  ClearErrors
  FileOpen $0 "$INSTDIR\Ramure.exe" a
  IfErrors 0 free
- MessageBox MB_RETRYCANCEL "Fermez Ramure avant de continuer." IDRETRY retry
+ MessageBox MB_RETRYCANCEL $(FERMER) IDRETRY retry
  Abort
  free:
  FileClose $0
@@ -34,7 +37,7 @@ Section
  CreateShortcut "$SMPROGRAMS\Ramure.lnk" "$INSTDIR\Ramure.exe"
  CreateShortcut "$DESKTOP\Ramure.lnk" "$INSTDIR\Ramure.exe"
  WriteRegStr HKCU "${K}" DisplayName Ramure
- WriteRegStr HKCU "${K}" DisplayVersion 2.0.0
+ WriteRegStr HKCU "${K}" DisplayVersion 2.1.0
  WriteRegStr HKCU "${K}" DisplayIcon "$INSTDIR\Ramure.exe"
  WriteRegStr HKCU "${K}" UninstallString '"$INSTDIR\Desinstaller.exe"'
 SectionEnd

@@ -1,14 +1,20 @@
 {
- "version": "2.0.0",
+ "version": "2.1.0",
  "date": "27 décembre 2026",
  "notes": [
-  "Réviser : Ramure t’interroge sur ton cours et corrige tes réponses",
-  "Les questions viennent uniquement du cours que tu as ajouté",
-  "Des pastilles montrent sur la carte ce qui est compris et ce qui est à revoir",
-  "Mises à jour automatiques"
+  "Ramure existe en anglais et prend la langue de Windows",
+  "Les questions s’écrivent dans la langue de ton cours",
+  "Un clic sonore quand tu crées une case, à couper dans les Paramètres",
+  "Les Paramètres ont leur roue dentée, les exports leur bouton de partage"
+ ],
+ "notes_en": [
+  "Ramure is available in English and follows your Windows language",
+  "Questions are written in the language of your course",
+  "A click sound when you create a box, which you can turn off in Settings",
+  "Settings now has its own gear button, and exports have a share button"
  ],
  "electron": 45,
- "fichier": "ramure-2.0.0.json.gz",
- "taille": 233240,
- "sha256": "e1386a67b1ed05dd55620936388695119b99cafff265c7495fae595d35dae8e4"
+ "fichier": "ramure-2.1.0.json.gz",
+ "taille": 310695,
+ "sha256": "a06749a7e283597bf7cecbaafe066dfa03ca1132ede2687fc23e7e5f4dcf586a"
 }

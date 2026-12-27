@@ -3,11 +3,11 @@
 const {app}=require('electron'),fs=require('fs'),path=require('path'),C=require('crypto'),zlib=require('zlib');
 const URL_=process.env.RAMURE_MAJ||'https://raw.githubusercontent.com/vicaud/ramure/main/maj/derniere.json',SITE='https://github.com/vicaud/ramure/releases/latest';
 const sha=b=>C.createHash('sha256').update(b).digest('hex'),okV=v=>/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(v);
-module.exports=(B,fetch,dire)=>{let s={version:B.version,etat:'a-jour'},enCours=null;const mettre=o=>{s={version:B.version,...o};dire();return s};
+module.exports=(B,fetch,dire,langue=()=>'fr')=>{let s={version:B.version,etat:'a-jour'},enCours=null;const mettre=o=>{s={version:B.version,...o};dire();return s};
   async function va(){try{
       const r=await fetch(URL_+'?t='+Math.floor(Date.now()/3e5),{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('site');const m=await r.json(),e=B.lire();
       if(!okV(m.version)||!B.plus(m.version,B.version))return mettre({etat:'a-jour'});
-      const notes=(Array.isArray(m.notes)?m.notes:[]).map(n=>String(n).slice(0,200)).slice(0,12),o={nouvelle:m.version,notes};
+      const notes=[].concat(m['notes_'+langue()]||m.notes||[]).map(n=>String(n).slice(0,200)).slice(0,12),o={nouvelle:m.version,notes};
       if(e.refus.includes(m.version))return mettre({etat:'a-jour'});
       if(+m.electron>+process.versions.electron.split('.')[0])return mettre({etat:'installateur',lien:SITE,...o});
       if(e.active===m.version)return mettre({etat:'prete',...o});

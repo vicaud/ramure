@@ -3,14 +3,16 @@
  "private": true,
  "scripts": {
   "start": "electron app",
-  "test": "node tests/sync.js && node tests/compte.mjs && node tests/ia.mjs",
-  "maj": "node publier.mjs",
+  "test": "node tests/sync.js && node tests/compte.mjs && node tests/ia.mjs && node traduire.mjs --verifier",
+  "maj": "node traduire.mjs && node publier.mjs",
   "paquet": "node pack.mjs",
-  "installateur": "node pack.mjs && makensis -V2 setup.nsi"
+  "installateur": "node pack.mjs && makensis -V2 setup.nsi",
+  "anglais": "node traduire.mjs"
  },
  "devDependencies": {
   "@electron/packager": "^20.3.1",
   "electron": "^45.8.2",
-  "miniflare": "^4.20260730.0"
+  "miniflare": "^4.20260730.0",
+  "acorn": "^8.14.0"
  }
 }

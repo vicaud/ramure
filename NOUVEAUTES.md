@@ -1,4 +1,12 @@
-# Nouveautés
+# What's new / Nouveautés
+
+## 2.1.0 (27 December 2026)
+- Ramure is now available in English and follows your Windows language. You can change it in Settings.
+- Questions are written in the language of your course.
+- A click sound plays when you create a box. You can turn it off in Settings.
+- Settings has its own gear button, and exports have a share button.
+
+*En français : l’app existe en anglais et suit la langue de Windows, les questions s’écrivent dans la langue du cours, un clic sonore accompagne chaque nouvelle case, et les Paramètres ont leur roue dentée.*
 
 ## 2.0.0 (27 décembre 2026)
 - **Réviser** : Ramure t’interroge sur ton cours et corrige tes réponses.

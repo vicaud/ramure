@@ -7,7 +7,7 @@ const mf=new Miniflare({modules:[{type:'ESModule',path:'faux.js',contents:faux},
 const U=String(await mf.ready).replace(/\/$/,''),au='Bearer '+randomBytes(16).toString('hex')+'.'+randomBytes(32).toString('hex'),c=async(p,b,a=au)=>{const r=await fetch(U+p,{method:'POST',headers:{authorization:a},body:b&&JSON.stringify(b)});return[r.status,await r.json()]};
 const cours='Retrouver demande un effort, et cet effort consolide la trace. '.repeat(5);
 A.equal((await c('/v1/ia/juger',{}))[0],401);A.equal((await c('/v1/account'))[0],201);
-let[s,r]=await c('/v1/ia/questions',{cours,cases:['A','B'],partie:'X',n:5});A.equal(s,200);A.equal(r.questions.length,1);A.equal(r.questions[0].case,2);A.match(r.questions[0].indices[1],/Il manque une idée/);
+let[s,r]=await c('/v1/ia/questions',{cours,cases:['A','B'],partie:'X',n:5});A.equal(s,200);A.equal(r.questions.length,1);A.equal(r.questions[0].case,2);A.match(r.questions[0].indices[1],/Relis bien la question/);
 const q=r.questions[0];[s,r]=await c('/v1/ia/juger',{...q,reponse:'il faut un effort pour retrouver'});A.deepEqual(r.points,['oui','partiel']);
 [s,r]=await c('/v1/ia/juger',{...q,reponse:'je ne sais pas trop'});A.deepEqual(r,{points:['non','non'],erreur:true,extrait:''});
 [s,r]=await c('/v1/ia/juger',{...q,reponse:'espacer les révisions aide à retenir pourquoi'});A.deepEqual(r.points,['non','non']);

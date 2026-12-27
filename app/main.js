@@ -6,13 +6,15 @@ const SRV=process.env.RAMURE_SERVEUR||'https://ramure.habitsvic.workers.dev';let
 const sonde=async()=>{try{const x=await net.fetch(SRV+'/',{signal:AbortSignal.timeout(4000)});serveur=x.ok&&await x.text()==='Ramure'}catch{serveur=false}};
 const compte=require('./compte.js')(SRV,(u,o)=>net.fetch(u,o));
 let win;
-const B=global.RAMURE,maj=B?require('./maj.js')(B,(u,o)=>net.fetch(u,o),()=>{if(win&&!win.isDestroyed())win.webContents.send('maj')}):null;
-const rep=f=>async(_e,...a)=>{try{return{ok:true,v:await f(...a)}}catch(e){return{ok:false,error:String(e.message||e)}}};
+// la langue de Windows, sauf choix contraire dans les paramètres
+const langue=()=>cfg.langue||(/^fr/i.test(app.getPreferredSystemLanguages()[0]||app.getLocale())?'fr':'en'),MSG=require('./messages.js'),T=(m,...x)=>{m=String(m);if(langue()==='en')m=MSG[m]||m;return m.replace(/\$/g,()=>x.shift())},page=()=>win.loadFile(path.join(__dirname,langue()==='en'?'index-en.html':'index.html'));
+const B=global.RAMURE,maj=B?require('./maj.js')(B,(u,o)=>net.fetch(u,o),()=>{if(win&&!win.isDestroyed())win.webContents.send('maj')},()=>langue()):null;
+const rep=f=>async(_e,...a)=>{try{return{ok:true,v:await f(...a)}}catch(e){return{ok:false,error:T(e.message||e)}}};
 ipcMain.handle('maj',rep(async o=>{if(!maj)return{version:require('./package.json').version,etat:'a-jour'};if(o==='chercher')await maj.chercher();else if(o==='installer')maj.installer();else if(o==='pret')B.confirme();return maj.info()}));
 ipcMain.handle('ia',rep((op,b)=>{const c=code();if(!c)throw Error('il faut un compte Ramure');return compte.ia(c,op,b)}));
 const dir=()=>{const d=path.join(app.getPath('documents'),'Ramure');fs.mkdirSync(d,{recursive:true});return d};
 const file=i=>path.join(dir(),i+'.ramure');
-const on=(ch,fn)=>ipcMain.on(ch,(e,...a)=>{try{e.returnValue={ok:true,v:fn(...a)}}catch(x){e.returnValue={ok:false,error:String(x.message||x)}}});
+const on=(ch,fn)=>ipcMain.on(ch,(e,...a)=>{try{e.returnValue={ok:true,v:fn(...a)}}catch(x){e.returnValue={ok:false,error:T(x.message||x)}}});
 on('list',()=>fs.readdirSync(dir()).filter(f=>f.endsWith('.ramure')&&okId(f.slice(0,-7))).map(f=>{try{return JSON.parse(fs.readFileSync(path.join(dir(),f),'utf8'))}catch{return null}}).filter(Boolean));
 // base = version dont part la modification : si le fichier a changé entre-temps, on garde les deux
 on('save',(id,json,base)=>{if(!okId(id))throw Error('id');const cur=sync.read(dir(),id);let copied=false;if(cur&&!cur.bad&&base&&cur.u!==base){sync.put(dir(),sync.fork(cur));copied=true}
@@ -29,7 +31,7 @@ const trash=f=>{if(!fs.existsSync(f))return;const t=path.join(app.getPath('temp'
 
 // ---------- synchronisation ----------
 const cfgFile=()=>path.join(app.getPath('userData'),'reglages.json');
-let cfg={sync:null,base:{},compte:null},timer=null,watcher=null,state='',at=0,why='',busy=null,again=false,last=0;
+let cfg={sync:null,base:{},compte:null,langue:null},timer=null,watcher=null,state='',at=0,why='',busy=null,again=false,last=0;
 function loadCfg(){try{cfg={sync:null,base:{},compte:null,...JSON.parse(fs.readFileSync(cfgFile(),'utf8'))}}catch{}}
 const saveCfg=()=>{try{sync.write(app.getPath('userData'),'reglages.json',JSON.stringify(cfg))}catch{}};
 const isDir=p=>{try{return fs.statSync(p).isDirectory()}catch{return false}};
@@ -39,7 +41,7 @@ const code=()=>{const k=cfg.compte;if(!k)return null;if(k.c)return k.c;try{retur
 const home=()=>path.join(app.getPath('userData'),'compte');
 const tell=()=>{if(win&&!win.isDestroyed())win.webContents.send('etat')};
 function runCompte(){if(busy){again=true;return busy}const c=code(),ref=cfg.base;last=Date.now();if(!c){state='code';return Promise.resolve()}
-  busy=compte.sync({code:c,local:dir(),home:home(),ref,trash,save:()=>{if(cfg.base===ref)saveCfg()}}).then(ch=>{if(cfg.base!==ref)return;state='ok';why='';at=Date.now();if(ch&&win&&!win.isDestroyed())win.webContents.send('changed')},e=>{if(cfg.base!==ref)return;state=e.status===401?'code':'off';why=e.message}).finally(()=>{busy=null;tell();if(again){again=false;plan(200)}});return busy}
+  busy=compte.sync({code:c,local:dir(),home:home(),ref,trash,save:()=>{if(cfg.base===ref)saveCfg()}}).then(ch=>{if(cfg.base!==ref)return;state='ok';why='';at=Date.now();if(ch&&win&&!win.isDestroyed())win.webContents.send('changed')},e=>{if(cfg.base!==ref)return;state=e.status===401?'code':'off';why=T(e.message)}).finally(()=>{busy=null;tell();if(again){again=false;plan(200)}});return busy}
 async function stopAll(){watcher?.close();watcher=null;clearTimeout(timer);cfg.sync=null;cfg.compte=null;cfg.base={};state='';why='';at=0;if(busy)await busy;fs.rmSync(home(),{recursive:true,force:true});saveCfg()}
 ipcMain.handle('compte',async(_e,op,arg)=>{try{let created=false;
   if(op==='create'){const c=compte.newCode();await compte.create(c);await stopAll();cfg.compte=lock(c);saveCfg();created=true;await runCompte()}
@@ -47,7 +49,7 @@ ipcMain.handle('compte',async(_e,op,arg)=>{try{let created=false;
   else if(op==='now')await runCompte();
   else if(op==='logout'){if(cfg.compte)await runCompte();await stopAll()}
   else if(op==='delete'){const c=code();if(c)await compte.remove(c);await stopAll()}
-  return{ok:true,v:{...info(),created}}}catch(e){return{ok:false,error:String(e.message||e)}}});
+  return{ok:true,v:{...info(),created}}}catch(e){return{ok:false,error:T(e.message||e)}}});
 function plan(ms){if(!cfg.sync&&!cfg.compte)return;clearTimeout(timer);timer=setTimeout(()=>run(),ms)}
 function run(){clearTimeout(timer);if(cfg.compte){runCompte();return false}if(!cfg.sync){state='';return false}if(!isDir(cfg.sync.dir)){state='off';return false}
   try{const c=sync.merge(dir(),cfg.sync.dir,cfg.base,trash);saveCfg();state='ok';watch();if(c&&win&&!win.isDestroyed())win.webContents.send('changed');return c}catch(e){state='off';return false}}
@@ -58,12 +60,13 @@ ipcMain.handle('sync',async(_e,to)=>{try{
   if(to==='now')run();
   else if(to==='pc')await stopAll();
   else if(to==='open')await shell.openPath(cfg.sync&&isDir(cfg.sync.dir)?cfg.sync.dir:dir());
-  else if(to){let c;if(to==='other'){const r=await dialog.showOpenDialog(win,{title:'Dossier partagé entre vos PC',properties:['openDirectory','createDirectory']});if(r.canceled||!r.filePaths[0])return{ok:true,v:info()};const d=r.filePaths[0];if(path.resolve(d)===path.resolve(dir()))throw Error('ce dossier est déjà celui de ce PC');c={id:'other',name:path.basename(d)||d,dir:d}}
+  else if(to){let c;if(to==='other'){const r=await dialog.showOpenDialog(win,{title:T('Dossier partagé entre vos PC'),properties:['openDirectory','createDirectory']});if(r.canceled||!r.filePaths[0])return{ok:true,v:info()};const d=r.filePaths[0];if(path.resolve(d)===path.resolve(dir()))throw Error('ce dossier est déjà celui de ce PC');c={id:'other',name:path.basename(d)||d,dir:d}}
     else{const k=clouds().find(x=>x.id===to);if(!k)throw Error('service introuvable');if(!k.dir){await shell.openExternal('https://www.google.com/drive/download/');return{ok:true,v:info()}}c={id:k.id,name:k.name,dir:path.join(k.dir,'Ramure')};fs.mkdirSync(c.dir,{recursive:true})}
     await stopAll();cfg.sync=c;saveCfg();run()}
-  return{ok:true,v:info()}}catch(e){return{ok:false,error:String(e.message||e)}}});
+  return{ok:true,v:info()}}catch(e){return{ok:false,error:T(e.message||e)}}});
+on('langue',v=>{if(v!==undefined){cfg.langue=['fr','en'].includes(v)?v:null;saveCfg();setImmediate(page)}return cfg.langue||''});
 on('theme',(dark,src)=>{nativeTheme.themeSource=src;if(win&&process.platform!=='darwin')try{win.setTitleBarOverlay({color:'#00000000',symbolColor:dark?'#a5a7ab':'#6d6f73',height:44})}catch{}});
-ipcMain.handle('copy',async(_e,b)=>{try{await clipboard.write([new ClipboardItem({'image/png':new Blob([b],{type:'image/png'})})]);return{ok:true}}catch(e){return{ok:false,error:String(e.message||e)}}});
+ipcMain.handle('copy',async(_e,b)=>{try{await clipboard.write([new ClipboardItem({'image/png':new Blob([b],{type:'image/png'})})]);return{ok:true}}catch(e){return{ok:false,error:T(e.message||e)}}});
 // dossiers synchronisés présents sur ce PC
 const first=l=>l.find(p=>{try{return p&&fs.statSync(p).isDirectory()}catch{return false}});
 function clouds(){const h=os.homedir(),o=[{id:'drive',name:'Google Drive',dir:first([...'GHI'].flatMap(l=>[l+':\\Mon Drive',l+':\\My Drive']).concat(['Mon Drive','My Drive','Google Drive'].map(n=>path.join(h,n))))}];
@@ -79,11 +82,11 @@ async function makePdf(svg){const m=/^<svg [^>]*?width="(\d+)" height="(\d+)"/.e
   const v=new BrowserWindow({show:false,webPreferences:{sandbox:true,javascript:false}});try{await v.loadFile(tmp);await new Promise(r=>setTimeout(r,250));return await v.webContents.printToPDF({printBackground:true,preferCSSPageSize:true,pageRanges:'1'})}finally{v.destroy();fs.rmSync(tmp,{force:true})}}
 ipcMain.handle('pdf',async(_e,{svg,html,suite,name,to})=>{try{
   const n=String(name).replace(/[\\/:*?"<>|\x00-\x1f]/g,' ').trim().replace(/[. ]+$/,'').slice(0,80)||'Carte';
-  if(to==='ask'){const r=await dialog.showSaveDialog(win,{title:'Exporter en PDF',defaultPath:path.join(app.getPath('documents'),n+'.pdf'),filters:[{name:'PDF',extensions:['pdf']}]});if(r.canceled||!r.filePath)return{ok:true,v:{}};fs.writeFileSync(r.filePath,html?await docPdf(String(html),!!suite):await makePdf(svg));return{ok:true,v:{message:'PDF enregistré'}}}
+  if(to==='ask'){const r=await dialog.showSaveDialog(win,{title:T('Exporter en PDF'),defaultPath:path.join(app.getPath('documents'),n+'.pdf'),filters:[{name:'PDF',extensions:['pdf']}]});if(r.canceled||!r.filePath)return{ok:true,v:{}};fs.writeFileSync(r.filePath,html?await docPdf(String(html),!!suite):await makePdf(svg));return{ok:true,v:{message:T('PDF enregistré')}}}
   const c=clouds().find(x=>x.id===to);if(!c)throw Error('emplacement introuvable');const data=await makePdf(svg);
-  if(c.dir){const d=path.join(c.dir,'Ramure');fs.mkdirSync(d,{recursive:true});fs.writeFileSync(freeName(d,n),data);return{ok:true,v:{message:`PDF ajouté dans ${c.name}, dossier Ramure`}}}
-  const d=path.join(dir(),'Exports');fs.mkdirSync(d,{recursive:true});const f=freeName(d,n);fs.writeFileSync(f,data);await shell.openExternal('https://drive.google.com/drive/my-drive');shell.showItemInFolder(f);return{ok:true,v:{message:'Glissez le PDF dans la page Google Drive'}}
-}catch(e){return{ok:false,error:String(e.message||e)}}});
+  if(c.dir){const d=path.join(c.dir,'Ramure');fs.mkdirSync(d,{recursive:true});fs.writeFileSync(freeName(d,n),data);return{ok:true,v:{message:T('PDF ajouté dans $, dossier Ramure',c.name)}}}
+  const d=path.join(dir(),'Exports');fs.mkdirSync(d,{recursive:true});const f=freeName(d,n);fs.writeFileSync(f,data);await shell.openExternal('https://drive.google.com/drive/my-drive');shell.showItemInFolder(f);return{ok:true,v:{message:T('Glissez le PDF dans la page Google Drive')}}
+}catch(e){return{ok:false,error:T(e.message||e)}}});
 app.whenReady().then(()=>{
   if(maj){setTimeout(maj.chercher,6000);setInterval(maj.chercher,216e5)}
   loadCfg();run();sonde();setInterval(()=>{if(!cfg.compte||win?.isFocused()||Date.now()-last>120000)run()},25000);
@@ -96,7 +99,7 @@ app.whenReady().then(()=>{
   win.webContents.on('will-navigate',e=>e.preventDefault());
   win.once('ready-to-show',()=>win.show());
   win.on('focus',()=>plan(200));
-  win.loadFile(path.join(__dirname,'index.html'));
+  page();
 });
 app.on('second-instance',()=>{if(win){if(win.isMinimized())win.restore();win.focus()}});
 app.on('window-all-closed',()=>{if(cfg.compte)Promise.race([runCompte().then(()=>again&&runCompte()),new Promise(r=>setTimeout(r,5000))]).finally(()=>app.quit());else{run();app.quit()}});

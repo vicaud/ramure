@@ -88,3 +88,4 @@ body[data-vue=deux] #bar{bottom:76px}body[data-vue=deux] #mini{bottom:16px}
 @media(prefers-reduced-motion:reduce){.pls{animation:none}}@media(max-width:1080px){#title{max-width:14vw}#bRev span{display:none}#bRev{padding:0 6px}}
 .cache{visibility:hidden}
 #bMaj{background:var(--ink);color:var(--bg);padding:0 12px;margin-right:6px;font-size:13px;height:28px}#bMaj:hover{opacity:.85}.nv{margin:0 0 18px;padding-left:20px;line-height:1.6}.card h3 small{color:var(--mute);font-weight:400;margin-left:6px}.card .seg .oui{background:var(--ink);color:var(--bg)}
+.map .hi{color:var(--mute)}
