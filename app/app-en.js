@@ -166,7 +166,11 @@ function select(i,rev=true){sel=i;multi.clear();render();if(rev)reveal()}
 
 /* ---------- édition ---------- */
 function edit(id,o={}){commit();const n=get(id);if(!n)return;sel=id;multi.clear();editing={t:performance.now(),id,old:snap(),isNew:o.isNew,was:n.text};ed.hidden=false;ed.value=n.text;render();reveal();ed.focus({preventScroll:true});o.end?ed.setSelectionRange(1e6,1e6):ed.select()}
-function placeEd(){if(!editing)return;const n=get(editing.id);if(!n)return;const s=st(n),t=T();capOf(s);
+// rappel sous la case pendant la saisie, jusqu'à ce que « Maj + Entrée » ait servi trois fois
+let ligneVue=+pref('ligne')||0;
+function aideLigne(){const b=$('lig'),n=editing&&ligneVue<3&&get(editing.id);b.classList.toggle('on',!!n);if(!n)return;const k=dark+'';if(b._k!==k){b._k=k;const q=touches('Shift+Enter');b.innerHTML=`<svg width="${q.w}" height="${q.h}" viewBox="0 0 ${q.w} ${q.h}">${q.svg}</svg><span>new line</span>`}
+  b.style.left=(n._x+n._w/2)*view.z+view.x+'px';b.style.top=(n._y+n._h)*view.z+view.y+12+'px'}
+function placeEd(){aideLigne();if(!editing)return;const n=get(editing.id);if(!n)return;const s=st(n),t=T();capOf(s);
   Object.assign(ed.style,{left:n._x*view.z+view.x+(n._ox-1.5)*view.z+'px',top:n._y*view.z+view.y+(s.py-s.up)*view.z+'px',width:Math.min(n._tw+3,s.m+3)+'px',height:n._l.length*s.l+4+'px',font:`${s.w} ${s.f}px/${s.l}px ${FONT}`,transform:`scale(${view.z})`,color:look(n).ink,textAlign:'center'})}
 function commit(){if(!editing)return;const e=editing,n=get(e.id);editing=null;ed.hidden=true;if(!n)return render();n.text=n.text.trim();if(n.f){n.f=rebase(e.was,n.text,n.f);if(plain(n.f))delete n.f}
   if(!n.text&&e.isNew){sel=n._p?n._p.id:doc.roots.find(r=>r!==n)?.id||null;if(n._p||doc.roots.length>1)detach(n);undo.pop();return done()}
@@ -176,6 +180,7 @@ ed.onblur=()=>commit();
 ed.onmousedown=e=>{if(editing&&performance.now()-editing.t<600)e.preventDefault()};
 ed.onkeydown=e=>{e.stopPropagation();if(e.isComposing)return;
   if(e.key==='Enter'&&!e.shiftKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();commit();cv.focus();return}
+  if(e.key==='Enter'&&e.shiftKey&&ligneVue<3){pref('ligne',++ligneVue);aideLigne()}
   const a=e.key==='Enter'&&e.shiftKey?null:actOf(e);
   if(a&&['child','sib','sibBefore'].includes(a.id)){e.preventDefault();commit();a.f()}
   else if(e.key==='Escape'){e.preventDefault();const n=get(editing.id);n.text=editing.was;commit();cv.focus()}};
@@ -251,6 +256,12 @@ const actOf=e=>{const c=combo(e);return c&&ACT.find(a=>keyOf(a)===c)};
 function tips(){for(const b of bar.children){const a=ACT.find(a=>a.id===b.dataset.t);if(a){b.title=`${a.label} (${nice(keyOf(a))})`;b.setAttribute('aria-label',b.title)}}
   for(const[i,t,k]of[['bMaps','My maps','maps'],['bFind','Search','find'],['bNew','New map','new'],['bRev','Study','rev'],['bMode','Layout','mode'],['bSet','Settings','settings'],['zv','Fit to screen','fit']]){$(i).title=`${t} (${kb(k)})`;$(i).setAttribute('aria-label',$(i).title)}}
 const GEST=[['Levels, next to the zoom','fold the map to a chosen depth'],['Numbers, next to the zoom','show, keep or hide I. A. 1.'],['Overview, bottom left','click to move around'],['Hover over a box','the + buttons add around it'],['Drag a + onto another +','move the box there'],['Click the selected box','edit its text'],['Just start typing','replace the text'],['Shift + Enter','new line while typing'],['Drag on empty space','select several boxes'],['Ctrl + click','add to the selection'],['Hold right or middle button','move around the map'],['Drag a box','move it, or detach it on empty space'],['Double-click empty space','new central idea'],['Arrows, Alt + arrows','navigate, change the order'],['Ctrl + C, X, V','copy, cut, paste'],['Ctrl + wheel','zoom']];
+// touches dessinées comme sur un clavier : on suit le raccourci choisi, même s'il a été changé
+function touches(c){const t=T(),fond=dark?'#303236':'#e6e6e3',bord=dark?'#1d1f21':'#cfcfcb',h=22;let x=0,o='';for(const k of c.replace(/\+\+$/,'+plus').split('+')){if(!k)continue;
+    if(k==='Enter'){const p=(dy,f)=>`<path d="M${x+4} ${dy}h20a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-13a4 4 0 0 1-4-4v-7h-3a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4z" fill="${f}"/>`;o+=p(1.6,bord)+p(0,fond)+`<path d="M${x+21.5} 6.500v5.500a1.500 1.500 0 0 1-1.500 1.500h-8m2.800-2.900-2.900 2.900 2.900 2.900" fill="none" stroke="${t.mute}" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/>`;x+=32;continue}
+    const s=k==='Shift'?'':k==='plus'?'+':FR[k]||k;mc.font=`600 11.5px ${FONT}`;const w=Math.max(22,s?Math.ceil(mc.measureText(s).width)+13:24);
+    o+=`<rect x="${x}" y="1.600" width="${w}" height="${h}" rx="5" fill="${bord}"/><rect x="${x}" width="${w}" height="${h}" rx="5" fill="${fond}"/>`+(s?`<text x="${x+w/2}" y="15" text-anchor="middle" font-size="11.500" font-weight="600" fill="${t.mute}">${esc(s)}</text>`:`<path d="M${x+w/2} 5.500l5.200 5.500h-2.700v4.500h-5v-4.500h-2.700z" fill="none" stroke="${t.mute}" stroke-width="1.700" stroke-linejoin="round"/>`);x+=w+4}
+  return{w:x-4,h:h+2,svg:o}}
 let rec=null;
 function help(){rec=null;$('help').hidden=false;drawHelp()}
 function drawHelp(msg){const c=$('help').firstElementChild,y=c.scrollTop;c.innerHTML=`<h2>Shortcuts</h2><p>${msg?esc(msg):'Click a key to change it.'}</p><div class="keys">${ACT.map(a=>`<span>${a.label}</span><button data-a="${a.id}" class="key${rec===a.id?' on':''}">${rec===a.id?'Press…':esc(nice(keyOf(a)))}</button>`).join('')}</div><button class="reset">Restore the default shortcuts</button><h3>In the document</h3><div class="gest">${[['Enter','new section at the same level'],['Tab, Shift + Tab','go down or up a level'],['Ctrl + Enter','add a paragraph under the heading'],['Alt + ↑ ↓','move a section'],['Ctrl + B, I, U','bold, italic, underline'],['Ctrl + Shift + X, H','strikethrough, highlight'],['Ctrl + K','link'],['Ctrl + Alt + 1 to 4, 0','section, subsection, point, detail, paragraph']].map(h=>`<b>${h[0]}</b><span>${h[1]}</span>`).join('')}</div><h3>Mouse and gestures</h3><div class="gest">${GEST.map(h=>`<b>${h[0]}</b><span>${h[1]}</span>`).join('')}</div>`;c.scrollTop=y;
@@ -288,9 +299,14 @@ function slots(n){const cx=n._x+n._w/2,cy=n._y+n._h/2,L=n._x-15,R=n._x+n._w+15,U
   else{if(!n._p){if(!shut)o.push({k:'in',x:R,y:cy,s:'R'});if(doc.mode==='h')o.push({k:'in',x:L,y:cy,s:'L'})}else{if(!shut)o.push({k:'in',x:n._s>0?R:L,y:cy});o.push({k:'up',x:cx,y:U},{k:'dn',x:cx,y:B})}}return o}
 const foldAt=n=>{if(!n.children.length||n.collapsed||!n._p&&!V())return null;return V()?{x:n._x+n._w/2+22,y:n._y+n._h+15}:{x:n._s>0?n._x+n._w+36:n._x-36,y:n._y+n._h/2}};
 const TIP={in:'Add a branch',up:'Add before',dn:'Add after',rl:'New central idea on the left',rr:'New central idea on the right'};
-function knob(p,c,attr,plus,tip,on){return`<g ${attr} class="knob"><title>${tip}</title><circle cx="${p.x}" cy="${p.y}" r="13" fill="transparent"/><circle cx="${p.x}" cy="${p.y}" r="8.500" fill="${on?c:T().bg}" stroke="${c}" stroke-width="1.300"/><path d="M${p.x-3.6} ${p.y}h7.200${plus?`M${p.x} ${p.y-3.6}v7.200`:''}" stroke="${on?T().bg:c}" stroke-width="1.500" stroke-linecap="round"/></g>`}
+const DE={in:'child',up:'sibBefore',dn:'sib',fold:'fold'};
+// au survol du bouton, la touche équivalente apparaît du côté libre
+function aideTouche(p,n){const a=ACT.find(a=>a.id===DE[p.k]),c=a&&keyOf(a);if(!c)return'';const q=touches(c),dx=p.x-(n._x+n._w/2),cote=Math.abs(dx)>n._w/2,rang=V()&&!n._p?._stk; // rang : cases côte à côte
+  let x,y;if(cote&&rang&&p.k!=='in'&&p.k!=='fold'){x=p.x-q.w/2;y=n._y+n._h+9}else if(cote){x=dx>0?p.x+17:p.x-17-q.w;y=p.y-12}else if(p.k==='in'){x=p.x-q.w/2;y=p.y+15}else{x=p.x+17;y=p.y-12}
+  return`<g class="tc" transform="translate(${x} ${y})"><rect x="-3" y="-3" width="${q.w+6}" height="${q.h+6}" rx="8" fill="${T().bg}"/>${q.svg}</g>`}
+function knob(p,c,attr,plus,tip,on,aide=''){return`<g ${attr} class="knob" aria-label="${tip}">${aide||(tip?`<title>${tip}</title>`:'')}<circle cx="${p.x}" cy="${p.y}" r="13" fill="transparent"/><circle cx="${p.x}" cy="${p.y}" r="8.500" fill="${on?c:T().bg}" stroke="${c}" stroke-width="1.300"/><path d="M${p.x-3.6} ${p.y}h7.200${plus?`M${p.x} ${p.y-3.6}v7.200`:''}" stroke="${on?T().bg:c}" stroke-width="1.500" stroke-linecap="round"/></g>`}
 function renderPlus(){const g=$('plus');if(editing||D?.go||verrou()){g.innerHTML='';return}const n=get(hov)||(!many()&&get(sel));if(!n||n._x===undefined||!els.has(n.id)){g.innerHTML='';return}
-  const c=colOf(n),f=foldAt(n);g.innerHTML=slots(n).map((p,i)=>knob(p,c,`data-slot="${i}" data-n="${n.id}"`,true,TIP[p.k])).join('')+(f?knob(f,c,`data-fold="${n.id}"`,false,'Fold'):'')}
+  const c=colOf(n),f=foldAt(n);g.innerHTML=slots(n).map((p,i)=>knob(p,c,`data-slot="${i}" data-n="${n.id}"`,true,TIP[p.k],false,aideTouche(p,n))).join('')+(f?knob(f,c,`data-fold="${n.id}"`,false,'Fold',false,aideTouche({...f,k:'fold'},n)):'')}
 function hover(w){const cur=get(hov);if(cur&&els.has(cur.id)){const f=foldAt(cur);if([...slots(cur),...(f?[f]:[])].some(p=>Math.hypot(p.x-w.x,p.y-w.y)<13))return hov}
   const box=(n,m)=>w.x>=n._x-m&&w.x<=n._x+n._w+m&&w.y>=n._y-m&&w.y<=n._y+n._h+m;const l=visible(),t=l.find(n=>box(n,0));if(t)return t.id;if(cur&&els.has(cur.id)&&box(cur,30))return hov;return null}
 function addAt(n,p){if(p.k==='in')return addChild(n.id,p.s);if(p.k==='up'||p.k==='dn'){sel=n.id;multi.clear();return addSib(p.k==='up')}

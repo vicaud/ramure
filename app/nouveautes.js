@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.2.0','27 décembre 2026',['La touche à utiliser s’affiche quand tu passes la souris sur un +','Un rappel sous la case : Maj + Entrée pour aller à la ligne']],
 ['2.1.1','27 décembre 2026',['Le clic de création des cases est joué en entier']],
 ['2.1.0','27 décembre 2026',['Ramure existe en anglais et prend la langue de Windows','Les questions s’écrivent dans la langue de ton cours','Un clic sonore quand tu crées une case, à couper dans les Paramètres','Les Paramètres ont leur roue dentée, les exports leur bouton de partage']],
 ['2.0.0','27 décembre 2026',['Réviser : Ramure t’interroge sur ton cours et corrige tes réponses','Les questions viennent uniquement du cours que tu as ajouté','Des pastilles montrent sur la carte ce qui est compris et ce qui est à revoir','Mises à jour automatiques']],

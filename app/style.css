@@ -89,3 +89,5 @@ body[data-vue=deux] #bar{bottom:76px}body[data-vue=deux] #mini{bottom:16px}
 .cache{visibility:hidden}
 #bMaj{background:var(--ink);color:var(--bg);padding:0 12px;margin-right:6px;font-size:13px;height:28px}#bMaj:hover{opacity:.85}.nv{margin:0 0 18px;padding-left:20px;line-height:1.6}.card h3 small{color:var(--mute);font-weight:400;margin-left:6px}.card .seg .oui{background:var(--ink);color:var(--bg)}
 .map .hi{color:var(--mute)}
+.tc{opacity:0;pointer-events:none;transition:opacity .14s}.knob:hover .tc{opacity:1}
+#lig{position:fixed;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:4px 10px 4px 6px;border-radius:9px;background:var(--bg);color:var(--mute);font-size:12.5px;white-space:nowrap;pointer-events:none;z-index:2;opacity:0;visibility:hidden}#lig.on{opacity:1;visibility:visible;transition:opacity .25s .45s}#lig svg{display:block}

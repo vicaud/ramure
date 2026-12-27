@@ -1,14 +1,16 @@
 {
- "version": "2.1.1",
+ "version": "2.2.0",
  "date": "27 décembre 2026",
  "notes": [
-  "Le clic de création des cases est joué en entier"
+  "La touche à utiliser s’affiche quand tu passes la souris sur un +",
+  "Un rappel sous la case : Maj + Entrée pour aller à la ligne"
  ],
  "notes_en": [
-  "The box creation click now plays in full"
+  "Hover over a + to see which key does the same thing",
+  "A reminder under the box: Shift + Enter for a new line"
  ],
  "electron": 45,
- "fichier": "ramure-2.1.1.json.gz",
- "taille": 310670,
- "sha256": "85b6208e0fdc72cce1edfe189399377f94c4fc8b12ebba8b4b30cf2eb8e3e507"
+ "fichier": "ramure-2.2.0.json.gz",
+ "taille": 314443,
+ "sha256": "783a54be0d9b9693505dcd873f05a92d762f40e42c5e76701f1776292ef9b54e"
 }

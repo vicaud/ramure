@@ -1,5 +1,9 @@
 # What's new / Nouveautés
 
+## 2.2.0 (27 December 2026)
+- Hover over a + to see which key does the same thing. (La touche à utiliser s’affiche au survol d’un +.)
+- While you type, a reminder shows Shift + Enter for a new line. (Un rappel de Maj + Entrée s’affiche pendant la saisie.)
+
 ## 2.1.1 (27 December 2026)
 - The box creation click now plays in full. (Le clic de création des cases est joué en entier.)
 
