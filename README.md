@@ -1,131 +1,140 @@
-<p align="center"><img src="images/banniere.png" alt="Ramure : une carte mentale remplie de texte, avec des branches de couleur"></p>
+<p align="right"><b>English</b> · <a href="LISEZMOI.md">Français</a></p>
 
-<h3 align="center">La prise de notes, révolutionnée : vois tout ton cours, puis prouve que tu l’as compris.</h3>
+<p align="center"><img src="images/banniere-en.png" alt="Ramure: a mind map full of text, with coloured branches"></p>
+
+<h3 align="center">Note-taking, reinvented: see your whole course, then prove you understand it.</h3>
 
 <p align="center">
-<a href="https://github.com/vicaud/ramure/releases/latest"><b>Télécharger pour Windows</b></a> &nbsp;·&nbsp;
-<a href="#en-31-secondes">Voir la vidéo</a> &nbsp;·&nbsp;
-<a href="#réviser">Réviser</a> &nbsp;·&nbsp;
-<a href="#questions">Questions</a>
+<a href="https://github.com/vicaud/ramure/releases/latest"><b>Download for Windows</b></a> &nbsp;·&nbsp;
+<a href="#in-30-seconds">Watch the demo</a> &nbsp;·&nbsp;
+<a href="#study">Study</a> &nbsp;·&nbsp;
+<a href="#faq">FAQ</a>
 </p>
 
-Un cours est un réseau d’idées. Un cahier l’aplatit en lignes. **Ramure lui rend sa forme** : les grandes parties d’un côté, le détail au bout des branches, et tout le chapitre visible d’un seul regard.
+A course is a web of ideas. A notebook flattens it into lines. **Ramure gives it back its shape**: the main parts up front, the detail at the end of the branches, and the whole chapter in a single view.
 
-Et surtout, Ramure ne s’arrête pas à la prise de notes. Il lit ton cours, te pose les questions qui comptent, et ne valide pas une réponse floue.
+It doesn't stop at taking notes, either. Ramure reads your course, asks you the questions that matter, and won't accept a vague answer.
 
-C’est gratuit, sans publicité, et il n’y a rien d’autre à installer.
+It's free, has no ads, and needs nothing else installed.
 
-## En 30 secondes
+> **The interface is in French for now.** An English version is planned. The screenshots below show the app as it is today.
 
-<a href="images/ramure.mp4"><img src="images/ramure.webp" alt="Démonstration : créer des cases, voir tout le chapitre, passer en document, répondre à une question"></a>
+## In 30 seconds
 
-<sub>[Ouvrir la vidéo en haute qualité](images/ramure.mp4)</sub>
+<a href="images/ramure-en.mp4"><img src="images/ramure-en.webp" alt="Demo: creating boxes, seeing a whole chapter, switching to a document, answering a question"></a>
 
-## Un chapitre entier, avec tout le détail
+<sub>[Open the full-quality video](images/ramure-en.mp4)</sub>
 
-Des titres courts pour se repérer. Des cases développées quand on entre dans le sujet. Ici, trois chapitres rédigés, 124 cases et près de 1 900 mots sur le même écran.
+## A whole chapter, in full detail
 
-<img src="images/mur.png" alt="Trois cartes mentales complètes côte à côte : la mémoire, l’océan et le climat, la révolution industrielle">
+Short titles to find your way. Longer boxes once you get into the subject. Here are three written chapters on one screen: 124 boxes and nearly 1,900 words.
 
-De près, chaque case se lit comme une vraie note.
+<img src="images/mur.png" alt="Three complete mind maps side by side: memory, the ocean and climate, the Industrial Revolution">
 
-<img src="images/pres.png" alt="Zoom sur les méthodes d’apprentissage : chaque case contient plusieurs phrases">
+Up close, every box reads like a real note.
 
-## Aussi rapide que la parole du prof
+<img src="images/pres.png" alt="Close-up of the study methods section: each box holds several sentences">
 
-Entrée ajoute une case dessous. Tab en ajoute une à côté. Les couleurs, les tailles et l’alignement se règlent tout seuls.
+## Keep up with the lecture
 
-<img src="images/creer.gif" alt="Une carte se construit au clavier, puis change de disposition">
+Enter adds a box below. Tab adds one beside it. Colours, sizes and alignment take care of themselves.
 
-## La carte est aussi un document
+<img src="images/creer.gif" alt="A map being built from the keyboard, then switching layout">
 
-La même matière sous deux formes : la carte pour voir les liens, le document pour lire et rédiger. Tu modifies l’un, l’autre suit. Les titres, la numérotation et le sommaire se font à partir des branches.
+## The map is also a document
 
-<img src="images/deux.png" alt="La carte à gauche et le document à droite, reliés">
+The same material in two forms: the map to see how ideas connect, the document to read and write. Edit one and the other follows. Headings, numbering and the table of contents come from the branches.
 
-<img src="images/document.png" alt="La vue Document avec son sommaire">
+<img src="images/deux.png" alt="The map on the left and the linked document on the right">
 
-## Réviser
+<img src="images/document.png" alt="The document view with its table of contents">
 
-Relire donne l’impression de savoir. Ramure vérifie.
+## Study
 
-1. Colle ton cours, une seule fois par chapitre.
-2. Choisis une partie. Ramure prépare 3, 5 ou 8 questions de compréhension sur l’essentiel, toutes tirées de ton cours.
-3. Réponds avec tes mots. Si c’est incomplet, tu reçois un indice, pas la réponse.
+Rereading makes you feel like you know it. Ramure checks.
 
-<img src="images/contradicteur.gif" alt="Ramure pose une question, signale une réponse incomplète, donne un indice, puis valide">
+1. Paste your course once per chapter.
+2. Pick a part. Ramure prepares 3, 5 or 8 comprehension questions, all drawn from your course.
+3. Answer in your own words. If something is missing, you get a hint, not the answer.
 
-<img src="images/reviser.png" alt="Les quatre étapes : une question, un indice, la réponse comprise, le bilan">
+<img src="images/contradicteur.gif" alt="Ramure asks a question, flags an incomplete answer, gives a hint, then accepts the new answer">
 
-Pendant la question, la carte cache les cases qui donneraient la réponse. Après, une pastille montre ce qui est compris et ce qui est à revoir. Ce qui est fragile revient en premier, ce qui est su revient plus tard.
+<img src="images/reviser-en.png" alt="The four steps: a question, a hint, an accepted answer, the summary">
 
-**Pour que les questions restent justes**, chaque question doit s’appuyer sur une phrase présente mot pour mot dans ton cours, sinon elle est jetée. Tu peux écarter une question inutile, et demander un deuxième avis quand tu n’es pas d’accord. Une IA peut quand même se tromper : ton cours et ton professeur gardent le dernier mot.
+While you answer, the map hides the boxes that would give it away. Afterwards, a dot shows what you've understood and what needs another look. Weak spots come back first, and what you know comes back later.
 
-## Tout ce qu’il y a dedans
+**To keep questions on topic**, each one must rest on a sentence found word for word in your course, or it's thrown out. You can skip a pointless question, and ask for a second opinion when you disagree with a verdict. An AI can still be wrong: your course and your teacher have the final say.
+
+## Everything inside
 
 | | |
 |---|---|
-| **Dispositions** | verticale, compacte, horizontale ou vers la droite |
-| **Niveaux** | plier tout un chapitre à la profondeur voulue |
-| **Numérotation** | I. A. 1. automatique, tapée à la main ou masquée |
-| **Mise en forme** | couleurs, fonds, tailles libres, gras, surlignage, liens |
-| **Contenu** | notes, tâches, tableaux |
-| **Concentration** | une seule branche visible, le reste s’efface |
-| **Exports** | PDF, PNG, SVG, Word, Markdown, OPML, texte |
-| **Imports** | Markdown, texte, OPML |
-| **Historique** | revenir à une version précédente d’une carte |
-| **Plusieurs PC** | un code personnel, sans e-mail ni mot de passe |
-| **Raccourcis** | tous modifiables |
-| **Mises à jour** | téléchargées en arrière-plan, installées quand tu le décides |
+| **Layouts** | vertical, compact, horizontal or left to right |
+| **Levels** | fold a whole chapter to the depth you want |
+| **Numbering** | automatic I. A. 1., typed by hand, or hidden |
+| **Formatting** | colours, fills, any text size, bold, highlights, links |
+| **Content** | notes, tasks, tables |
+| **Focus** | one branch stands out, the rest fades |
+| **Export** | PDF, PNG, SVG, Word, Markdown, OPML, plain text |
+| **Import** | Markdown, plain text, OPML |
+| **History** | go back to an earlier version of a map |
+| **Several PCs** | one personal code, no email or password |
+| **Shortcuts** | all customisable |
+| **Updates** | downloaded in the background, installed when you say so |
 
 <details>
-<summary><b>Et la nuit, à quoi ça ressemble ?</b></summary>
+<summary><b>What does it look like at night?</b></summary>
 <br>
-<img src="images/sombre.png" alt="La même application en mode sombre">
+<img src="images/sombre.png" alt="The same app in dark mode">
 </details>
 
-## Installer
+## Install
 
-1. Télécharge `Ramure-Installation.exe` dans la [dernière version](https://github.com/vicaud/ramure/releases/latest).
-2. Ouvre-le. Si Windows affiche un écran bleu, choisis « Informations complémentaires », puis « Exécuter quand même » : l’application n’a pas de signature payante.
-3. Ensuite, Ramure se met à jour tout seul.
+1. Download `Ramure-Installation.exe` from the [latest release](https://github.com/vicaud/ramure/releases/latest).
+2. Open it. If Windows shows a blue warning, choose "More info", then "Run anyway". The app doesn't have a paid signature.
+3. From then on, Ramure keeps itself up to date.
 
-Il faut Windows 10 ou 11, 64 bits.
+Requires 64-bit Windows 10 or 11.
 
-## Questions
+## FAQ
 
-**Est-ce vraiment gratuit ?**
-Oui. Les questions utilisent l’offre gratuite de Cloudflare, partagée entre tout le monde. Si la limite du jour est atteinte, elles reviennent dans la nuit. Tout le reste marche sans limite.
+**Is it really free?**
+Yes. The questions run on Cloudflare's free tier, which all users share. If the daily limit is reached, they come back at midnight UTC. Everything else works without limits.
 
-**Où sont mes cartes ?**
-Sur ton PC, dans `Documents\Ramure`. Avec un compte, elles sont aussi chiffrées sur ton ordinateur avant d’être envoyées : le serveur ne peut pas les lire.
+**Can I study a course in English?**
+Not reliably yet. The questions are written and marked in French.
 
-**Et pendant une révision ?**
-Le passage étudié et ta réponse sont envoyés en clair à l’IA, le temps de la question. Le serveur de Ramure ne les enregistre pas.
+**Where are my maps?**
+On your PC, in `Documents\Ramure`. If you create an account, they are also encrypted on your computer before being uploaded, so the server can't read them.
 
-**Et si je perds mon code ?**
-Il ne peut pas être retrouvé. Il reste affiché dans les Paramètres d’un PC déjà connecté.
+**What about during a study session?**
+The passage you're studying and your answer are sent to the AI, which has to be able to read them. Ramure's server doesn't store them.
 
-**Faut-il Internet ?**
-Seulement pour réviser, synchroniser et mettre à jour.
+**What if I lose my code?**
+It can't be recovered. It stays visible in Settings on any PC that is still signed in.
 
-## Pour les curieux
+**Do I need the internet?**
+Only to study, sync and update.
+
+## For the curious
 
 ```
-app/       l’application (Electron, JavaScript sans framework)
-serveur/   comptes chiffrés et questions (Cloudflare Workers, D1, Workers AI)
-maj/       la dernière mise à jour, lue par l’application
-exemples/  les cartes montrées ici, à importer dans Ramure
-tests/     synchronisation, comptes, révision
+app/       the app (Electron, plain JavaScript, no framework)
+serveur/   encrypted accounts and questions (Cloudflare Workers, D1, Workers AI)
+maj/       the latest update, read by the app
+exemples/  the maps shown here, ready to import into Ramure
+tests/     sync, accounts, study sessions
 ```
 
 ```bash
 npm install
-npx electron app        # lancer l’application
-npm test                # synchronisation et comptes
-npm run installateur    # fabriquer l’installateur (demande NSIS)
+npx electron app        # run the app
+npm test                # run the tests
+npm run installateur    # build the installer (requires NSIS)
 ```
 
-Les numéros suivent `grand changement . nouvelle fonction . correction`. Le détail est dans les [nouveautés](NOUVEAUTES.md), et la façon de publier dans [PUBLIER.md](PUBLIER.md).
+Version numbers follow `major change . new feature . fix`. See [what's new](NOUVEAUTES.md) and [how to publish a version](PUBLIER.md) (both in French).
 
-La police est [Source Serif 4](https://github.com/adobe-fonts/source-serif), sous licence SIL Open Font.
+Found a bug or have an idea? [Open an issue](https://github.com/vicaud/ramure/issues).
+
+The typeface is [Source Serif 4](https://github.com/adobe-fonts/source-serif), under the SIL Open Font License.
