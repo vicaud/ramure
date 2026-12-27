@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.10.0','28 décembre 2026',['Les deux : glisse la séparation entre la carte et le document, jusqu’à ce que le document tienne pile','Ctrl + molette sur le document change sa taille, et la limite suit. Ctrl + 0 revient à la normale']],
 ['2.9.2','28 décembre 2026',['Couleurs : le texte prend la teinte de sa partie, sur un fond pastel assorti, dans la carte et le document']],
 ['2.9.1','27 décembre 2026',['Glisser un fichier affiche une zone de dépôt, et tu peux glisser un lien Google Docs depuis ton navigateur']],
 ['2.9.0','27 décembre 2026',['Importe tes PDF, Word, PowerPoint et OpenDocument : titres, listes, tableaux et cases à cocher sont gardés','Google Docs, Slides et Drive : colle le lien, Ramure s’occupe du reste','Tu peux aussi déposer un fichier directement dans la fenêtre','Rien ne quitte ton PC : les fichiers sont lus par l’app elle-même']],

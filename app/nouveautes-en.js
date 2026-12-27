@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.10.0','28 December 2026',['Both: drag the divider between the map and the document, until the document just fits','Ctrl + wheel on the document changes its size, and the limit follows. Ctrl + 0 resets it']],
 ['2.9.2','28 December 2026',['Colours: text takes its section’s hue, on a matching pastel background, on the map and in the document']],
 ['2.9.1','27 December 2026',['Dragging a file shows a drop area, and you can drag a Google Docs link from your browser']],
 ['2.9.0','27 December 2026',['Import your PDF, Word, PowerPoint and OpenDocument files: headings, lists, tables and checkboxes are kept','Google Docs, Slides and Drive: paste the link, Ramure does the rest','You can also drop a file straight onto the window','Nothing leaves your PC: files are read by the app itself']],

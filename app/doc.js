@@ -2,7 +2,8 @@
 /* Vue Document : la carte lue comme un texte à chapitres.
    doc.txt absent = document lié (il affiche et modifie la carte) ; présent = copie séparée. */
 let vue='carte',dl=[],dq=new Map(),dsrc=false,dnew=null,dt={id:null,t:0},dh=null;
-const W=()=>vue==='deux'?Math.round(innerWidth/2):innerWidth-(rvo?RVL:0);
+// vue « Les deux » : sp = largeur de la carte, dz = taille du document (Ctrl + molette)
+let dz=1,part=.5,pile=false,sp=0,rs={w:0,h:0};const W=()=>vue==='deux'?sp||Math.round(innerWidth/2):innerWidth-(rvo?RVL:0);
 const dTree=()=>doc.txt||doc.roots;
 
 /* ---------- chapitrage ---------- */
@@ -80,7 +81,7 @@ function peindre(){const f=$('dfond');if(!f||vue==='carte')return;const z=f.getB
   for(const b of dh.querySelectorAll('.blk')){const o=dq.get(b.dataset.id),c=o&&b.dataset.k==='t'?surligne(o):null,mk=b.querySelector('mark');if(!c&&!mk)continue;
     if(c&&b.textContent){rg.selectNodeContents(b);const l=lignes(rg.getClientRects());
       // le numéro fait partie du surlignage
-      if(l.length&&b.dataset.l){const s=getComputedStyle(b);mc.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;l[0].l=/center|right/.test(s.textAlign)?l[0].l-mc.measureText(b.dataset.l).width-parseFloat(s.fontSize)*.15:b.getBoundingClientRect().left}
+      if(l.length&&b.dataset.l){const s=getComputedStyle(b);mc.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;l[0].l=/center|right/.test(s.textAlign)?l[0].l-(mc.measureText(b.dataset.l).width+parseFloat(s.fontSize)*.15)*dz:b.getBoundingClientRect().left}
       put(l,c)}
     if(mk){const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let cur=null,rs=[];const fin=()=>{if(cur)put(lignes(rs),fluo(cur));rs=[]};for(let t;t=w.nextNode();){const m=t.parentElement.closest('mark'),k=m?m.dataset.g||'h':null;if(k!==cur){fin();cur=k}if(k){rg.selectNodeContents(t);rs.push(...rg.getClientRects())}}fin()}}
   const h=out.join('');if(f._h!==h){f.innerHTML=h;f._h=h}
@@ -184,8 +185,26 @@ function link(){commit();if(!doc.txt){push();doc.txt=JSON.parse(JSON.stringify(d
   const join=keep=>{push();if(keep==='doc')doc.roots=doc.txt;delete doc.txt;done();if(vue!=='doc')fit();toast('Carte et document sont liés')};
   if(JSON.stringify(doc.txt)===JSON.stringify(doc.roots))return join('carte');
   openPop('<p class="ask">La carte et le document sont différents.<br>Quelle version garder ?</p><div class="row"><button data-w="carte">Celle de la carte</button><button data-w="doc">Celle du document</button></div>',$('dlink'));pop.querySelectorAll('button').forEach(b=>b.onclick=()=>{closePop();join(b.dataset.w)})}
-function setVue(v){commit();closePop();if(v!=='carte')fermerRev();const was=vue;vue=v;pref('vue',v);document.body.dataset.vue=v;document.documentElement.style.setProperty('--mw',v==='deux'?'50vw':'0px');for(const b of $('vues').children){b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v)}
+function setVue(v){commit();closePop();if(v!=='carte')fermerRev();const was=vue;vue=v;pref('vue',v);document.body.dataset.vue=v;document.documentElement.style.setProperty('--mw',v==='deux'?'var(--sp)':'0px');partage(true);for(const b of $('vues').children){b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v)}
   if(!doc)return;render(true);if(v!=='doc'&&was!==v){fit();if(v==='deux'&&view.z<.6){const n=get(sel)||doc.roots[0];view.z=.75;view.x=W()/2-(n._x+n._w/2)*.75;view.y=innerHeight*.3-n._y*.75;applyView()}}if(v==='doc')dh.focus({preventScroll:true});else if(v==='carte')cv.focus()}
+
+/* ---------- partage de la fenêtre entre carte et document ---------- */
+// place qu'il faut au document pour tenir pile, à sa taille actuelle
+const docPile=()=>Math.ceil(740*dz+72+($('dpage').offsetWidth-$('dpage').clientWidth||10));
+// la carte ne dépasse pas l'endroit où le document tient pile ; elle garde toujours de quoi être utilisée
+const spMin=()=>Math.min(340,Math.round(innerWidth*.4)),spMax=()=>Math.max(spMin(),innerWidth-docPile());
+function partage(net){const av=sp;sp=vue==='deux'?Math.round(Math.max(spMin(),Math.min(spMax(),pile?1e9:part*innerWidth))):0;document.documentElement.style.setProperty('--sp',(sp||innerWidth/2)+'px');const s=$('sep');if(s)s.classList.toggle('pile',vue==='deux'&&sp>=spMax());
+  if(!net&&av&&sp&&av!==sp&&doc){cam=null;view.x+=(sp-av)/2;rs.w=sp;applyView();spy();bub()}}
+// taille du document ; le point sous la souris ne bouge pas
+function docZoom(z,y){z=Math.round(Math.max(.5,Math.min(2,z))*100)/100;if(Math.abs(z-1)<.03)z=1;if(z===dz)return;const p=$('dpage'),r=p.getBoundingClientRect(),h=(y??r.top+r.height/2)-r.top,k=z/dz,t=dh.offsetTop,s=p.scrollTop;dz=z;dh.style.zoom=z;partage();p.scrollTop=s<4?0:(s+h-t)*k+t-h;peindre();spy();bub();pref('dz',z);toast('Document : '+Math.round(z*100)+' %')}
+function initPartage(){const s=$('sep');dz=+pref('dz')||1;dh.style.zoom=dz;part=+pref('part')||.5;pile=pref('pile')==='1';let g=null;
+  s.onpointerdown=e=>{if(e.button)return;e.preventDefault();g=e.clientX-sp;s.setPointerCapture(e.pointerId);document.body.classList.add('glisse');closePop()};
+  s.onpointermove=e=>{if(g===null)return;const x=e.clientX-g;pile=x>=spMax()-6;part=Math.max(.05,Math.min(.95,x/innerWidth));partage()};
+  s.onpointerup=s.onpointercancel=()=>{if(g===null)return;g=null;document.body.classList.remove('glisse');part=sp/innerWidth;pref('part',part.toFixed(4));pref('pile',pile?'1':'0')};
+  s.ondblclick=()=>{part=.5;pile=false;pref('part','');pref('pile','0');partage()};
+  s.onkeydown=e=>{const d={ArrowLeft:-24,ArrowRight:24}[e.key];if(!d)return;e.preventDefault();e.stopPropagation();part=(sp+d)/innerWidth;pile=sp+d>=spMax();partage();part=sp/innerWidth;pref('part',part.toFixed(4));pref('pile',pile?'1':'0')};
+  $('dv').addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();e.stopPropagation();docZoom(dz*Math.exp(-Math.max(-60,Math.min(60,e.deltaY*(e.deltaMode?33:1)))*.0016),e.clientY)},{passive:false,capture:true});
+  dh.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||e.key!=='0'&&e.code!=='Digit0'&&e.code!=='Numpad0')return;e.preventDefault();e.stopPropagation();docZoom(1)},true)}
 
 /* ---------- exports du document ---------- */
 const docHead=o=>o.d===0?'h1':o.li||o.d>4?'p':'h'+Math.min(o.d+1,5);
@@ -281,14 +300,14 @@ function initDoc(){dh=$('dtext');
   dh.addEventListener('drop',e=>e.preventDefault());dh.addEventListener('dragstart',e=>e.preventDefault());
   dh.addEventListener('blur',()=>{if(dnew&&pop.hidden){const o=dq.get(dnew);dnew=null;if(o&&!o.n.note)drawDoc()}});
   document.addEventListener('selectionchange',()=>{if(vue==='carte')return;if(document.activeElement!==dh)return bub();const s=dsel();if(!s)return;dbar();if(vue==='deux'&&!doc.txt&&sel!==s.a.id&&get(s.a.id)){for(let p=get(s.a.id)._p;p;p=p._p)if(p.collapsed)return;dsrc=true;try{select(s.a.id)}finally{dsrc=false}}});
-  addEventListener('resize',()=>{if(vue!=='carte'){spy();bub()}});setVue(['doc','deux'].includes(pref('vue'))?pref('vue'):'carte')}
+  addEventListener('resize',()=>{if(vue!=='carte'){spy();bub()}});initPartage();setVue(['doc','deux'].includes(pref('vue'))?pref('vue'):'carte')}
 
 /* ---------- vue d'ensemble de la carte ---------- */
 function levels(){if(!pop.hidden)return closePop();let m=0;map.forEach(n=>{if(n.children.length)m=Math.max(m,n._d+1)});openPop(`<div class="row"><p class="ask">Niveaux affichés</p>${Array.from({length:Math.min(m,6)},(_,i)=>`<button data-n="${i+1}">${i+1}</button>`).join('')}<button data-n="99">Tout</button></div>`,$('blev'));
   pop.querySelectorAll('button').forEach(b=>b.onclick=()=>{closePop();showLevel(+b.dataset.n)})}
 function showLevel(k){change(()=>map.forEach(n=>{if(n.children.length&&n._d>=k)n.collapsed=true;else delete n.collapsed}));fit()}
 let mb=null;
-function drawMini(){const g=$('mini');if(!doc||vue==='doc'){g.setAttribute('hidden','');return}const b=bounds(),z=view.z,big=b.w*z>W()*1.08||b.h*z>innerHeight*1.02;if(!big){g.setAttribute('hidden','');return}g.removeAttribute('hidden');
+function drawMini(){const g=$('mini');if(!doc||vue==='doc'||vue==='deux'&&sp<540){g.setAttribute('hidden','');return}const b=bounds(),z=view.z,big=b.w*z>W()*1.08||b.h*z>innerHeight*1.02;if(!big){g.setAttribute('hidden','');return}g.removeAttribute('hidden');
   const mw=190,mh=Math.max(46,Math.min(130,mw*b.h/b.w)),k=Math.min((mw-16)/b.w,(mh-16)/b.h),ox=(mw-b.w*k)/2-b.x*k,oy=(mh-b.h*k)/2-b.y*k;mb={k,ox,oy};g.setAttribute('width',mw);g.setAttribute('height',mh);
   const h=visible().map(n=>`<rect x="${(n._x*k+ox).toFixed(1)}" y="${(n._y*k+oy).toFixed(1)}" width="${Math.max(2,n._w*k).toFixed(1)}" height="${Math.max(1.6,n._h*k).toFixed(1)}" rx="1" fill="${isSel(n)?'#DE7F59':colOf(n)}" opacity="${n._d<2||isSel(n)?.9:.4}"/>`).join('');if(g.firstElementChild._h!==h){g.firstElementChild.innerHTML=h;g.firstElementChild._h=h}
   const r=g.lastElementChild,x0=Math.max(1,-view.x/z*k+ox),y0=Math.max(1,-view.y/z*k+oy),x1=Math.min(mw-1,(W()-view.x)/z*k+ox),y1=Math.min(mh-1,(innerHeight-view.y)/z*k+oy);r.setAttribute('x',x0);r.setAttribute('y',y0);r.setAttribute('width',Math.max(4,x1-x0));r.setAttribute('height',Math.max(4,y1-y0))}

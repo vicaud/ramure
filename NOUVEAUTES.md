@@ -1,5 +1,9 @@
 # What's new / Nouveautés
 
+## 2.10.0 (28 December 2026)
+- Both: drag the divider between the map and the document, until the document just fits. (Les deux : glisse la séparation entre la carte et le document, jusqu’à ce que le document tienne pile.)
+- Ctrl + wheel on the document changes its size, and the limit follows. Ctrl + 0 resets it. (Ctrl + molette sur le document change sa taille, et la limite suit. Ctrl + 0 revient à la normale.)
+
 ## 2.9.2 (28 December 2026)
 - Colours: text takes its section’s hue, on a matching pastel background, on the map and in the document. (Couleurs : le texte prend la teinte de sa partie, sur un fond pastel assorti, dans la carte et le document.)
 

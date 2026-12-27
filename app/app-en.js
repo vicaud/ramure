@@ -469,5 +469,5 @@ initDoc();initMini();theme();tips();
 if(!docs.length){ // exemple, enregistré seulement s'il est modifié
 const b=(t,s,c,k)=>N(t,k,{side:s,c:PAL[c]});docs=[mk([N('Welcome to Ramure',[b('Create','R',0,[N('Enter: below'),N('Tab: beside')]),b('Organise','R',1,[N('Drag a + onto another')]),b('Enrich','L',2,[N('Tasks',[],{task:'done'}),N('Notes',[],{note:'Read and edit a note here.'})]),b('Share','L',3,[N('PDF, images'),N('Google Drive')])],{x:0,y:0})])];docs[0]._w=1}
 const vieux=docs.length&&!docs[0]._w;open(docs.find(d=>d.id===pref('last'))||docs[0]);if(!web){store.onMaj(()=>majInfo());majInfo('pret').then(()=>{if(M&&vieux&&pref('vu')!==M.version)toast(`Ramure ${M.version} is installed. See what’s new in Settings.`);if(M)pref('vu',M.version)})}if(store.onChange){store.onChange(reload);store.onState(async()=>{if($('set').hidden||!S?.compte||wait||ask)return;S=await store.sync();drawSet()})}
-let rs={w:W(),h:innerHeight};addEventListener('resize',()=>{cam=null;view.x+=(W()-rs.w)/2;view.y+=(innerHeight-rs.h)/2;rs={w:W(),h:innerHeight};closePop();applyView()});
+rs={w:W(),h:innerHeight};addEventListener('resize',()=>{partage(true);cam=null;view.x+=(W()-rs.w)/2;view.y+=(innerHeight-rs.h)/2;rs={w:W(),h:innerHeight};closePop();applyView()});
 })();

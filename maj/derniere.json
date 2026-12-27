@@ -1,14 +1,16 @@
 {
- "version": "2.9.2",
+ "version": "2.10.0",
  "date": "28 décembre 2026",
  "notes": [
-  "Couleurs : le texte prend la teinte de sa partie, sur un fond pastel assorti, dans la carte et le document"
+  "Les deux : glisse la séparation entre la carte et le document, jusqu’à ce que le document tienne pile",
+  "Ctrl + molette sur le document change sa taille, et la limite suit. Ctrl + 0 revient à la normale"
  ],
  "notes_en": [
-  "Colours: text takes its section’s hue, on a matching pastel background, on the map and in the document"
+  "Both: drag the divider between the map and the document, until the document just fits",
+  "Ctrl + wheel on the document changes its size, and the limit follows. Ctrl + 0 resets it"
  ],
  "electron": 45,
- "fichier": "ramure-2.9.2.json.gz",
- "taille": 1160716,
- "sha256": "101987c4f18e8ea0a853307e87b79642ecb1f2320204422af6b1dc5ee09ac318"
+ "fichier": "ramure-2.10.0.json.gz",
+ "taille": 1165095,
+ "sha256": "9f06dcaa26f2921c862a58e352732d2716233cdb7ac31285677f630f48ca79b0"
 }
