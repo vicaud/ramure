@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.1.1','27 December 2026',['The box creation click now plays in full']],
 ['2.1.0','27 December 2026',['Ramure is available in English and follows your Windows language','Questions are written in the language of your course','A click sound when you create a box, which you can turn off in Settings','Settings now has its own gear button, and exports have a share button']],
 ['2.0.0','27 December 2026',['Study: Ramure quizzes you on your course and marks your answers','Every question comes from the course you added','Dots on the map show what you’ve understood and what needs review','Automatic updates']],
 ['1.7.0','',['Vertical, compact or horizontal mind maps','Document view linked to the map, with tables, links and history','Ramure account: the same maps on all your PCs','PDF, image, Word and Markdown export']]];

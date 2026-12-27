@@ -1,5 +1,8 @@
 # What's new / Nouveautés
 
+## 2.1.1 (27 December 2026)
+- The box creation click now plays in full. (Le clic de création des cases est joué en entier.)
+
 ## 2.1.0 (27 December 2026)
 - Ramure is now available in English and follows your Windows language. You can change it in Settings.
 - Questions are written in the language of your course.

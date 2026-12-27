@@ -1,20 +1,14 @@
 {
- "version": "2.1.0",
+ "version": "2.1.1",
  "date": "27 décembre 2026",
  "notes": [
-  "Ramure existe en anglais et prend la langue de Windows",
-  "Les questions s’écrivent dans la langue de ton cours",
-  "Un clic sonore quand tu crées une case, à couper dans les Paramètres",
-  "Les Paramètres ont leur roue dentée, les exports leur bouton de partage"
+  "Le clic de création des cases est joué en entier"
  ],
  "notes_en": [
-  "Ramure is available in English and follows your Windows language",
-  "Questions are written in the language of your course",
-  "A click sound when you create a box, which you can turn off in Settings",
-  "Settings now has its own gear button, and exports have a share button"
+  "The box creation click now plays in full"
  ],
  "electron": 45,
- "fichier": "ramure-2.1.0.json.gz",
- "taille": 310695,
- "sha256": "a06749a7e283597bf7cecbaafe066dfa03ca1132ede2687fc23e7e5f4dcf586a"
+ "fichier": "ramure-2.1.1.json.gz",
+ "taille": 310670,
+ "sha256": "85b6208e0fdc72cce1edfe189399377f94c4fc8b12ebba8b4b30cf2eb8e3e507"
 }
