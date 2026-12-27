@@ -497,3 +497,10 @@ Glisser pour ajuster, double-clic pour partager en deux|Drag to adjust, double-c
 Séparation entre la carte et le document|Divider between the map and the document
 Les deux : glisse la séparation entre la carte et le document, jusqu’à ce que le document tienne pile|Both: drag the divider between the map and the document, until the document just fits
 Ctrl + molette sur le document change sa taille, et la limite suit. Ctrl + 0 revient à la normale|Ctrl + wheel on the document changes its size, and the limit follows. Ctrl + 0 resets it
+Pas de connexion|No connection
+Synchronisation de tes cartes…|Syncing your maps…
+Tout est enregistré sur ce PC et partira à la prochaine ouverture.|Everything is saved on this PC and will sync next time you open Ramure.
+Ramure se ferme juste après.|Ramure will close right after.
+Fermer sans attendre|Close without waiting
+Quand tu fermes Ramure, tout s’enregistre et se synchronise avant que la fenêtre se ferme|When you close Ramure, everything is saved and synced before the window closes
+Sans connexion, tes cartes restent sur le PC et partent à la prochaine ouverture|Offline, your maps stay on the PC and sync next time you open it

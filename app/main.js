@@ -118,7 +118,18 @@ app.whenReady().then(()=>{
   win.webContents.on('will-navigate',e=>e.preventDefault());
   win.once('ready-to-show',()=>win.show());
   win.on('focus',()=>plan(200));
+  win.on('close',e=>{if(fini)return;e.preventDefault();fermer()});
+  // Windows s'éteint : on n'a que le temps d'enregistrer sur le PC
+  win.on('query-session-end',()=>{enregistre()});
   page();
 });
-app.on('second-instance',()=>{if(win){if(win.isMinimized())win.restore();win.focus()}});
-app.on('window-all-closed',()=>{if(cfg.compte)Promise.race([runCompte().then(()=>again&&runCompte()),new Promise(r=>setTimeout(r,5000))]).finally(()=>app.quit());else{run();app.quit()}});
+app.on('second-instance',()=>{if(win&&!win.isDestroyed()){if(win.isMinimized())win.restore();win.focus()}});
+// ---------- fermeture : tout s'enregistre, puis se synchronise, puis la fenêtre se ferme ----------
+let fini=false,ferme=false,presse=null;const pause=ms=>new Promise(r=>setTimeout(r,ms)),dit=p=>{if(win&&!win.isDestroyed())win.webContents.send('ferme',p)};
+const enregistre=()=>win.webContents.isCrashed()?null:Promise.race([win.webContents.executeJavaScript('window.toutEnregistrer?.()').catch(()=>{}),pause(2500)]);
+async function fermer(){if(ferme)return;ferme=true;const attendre=new Promise(r=>presse=r);try{await enregistre();clearTimeout(timer);
+    if(cfg.compte){dit('sync');const tout=(async()=>{while(busy)await busy;clearTimeout(timer);await runCompte();while(busy)await busy})();await Promise.race([tout.catch(()=>{}),attendre,pause(25000)]);if(state==='off'&&!presse.fait){dit('hors');await Promise.race([pause(1800),attendre])}}
+    else run()}catch{}
+  fini=true;if(win&&!win.isDestroyed())win.destroy()}
+ipcMain.handle('quitter',rep(()=>{if(presse){presse.fait=true;presse()}}));
+app.on('window-all-closed',()=>app.quit());

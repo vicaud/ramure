@@ -24,7 +24,12 @@ const pref=(k,v)=>{try{if(v===undefined)return localStorage['r_'+k];localStorage
 let docs=[],doc,sel=null,undo=[],redo=[],view={x:0,y:0,z:1},dark=false,focus=false,saveT,editing=null;
 function saveNow(){clearTimeout(saveT);saveT=0;if(!doc)return;try{const old=doc._b;const cp=store.save(doc.id,JSON.stringify(doc),old);doc._b=doc.updated;delete doc._w;if(cp===true){toast('Carte modifiée sur un autre PC : les deux versions sont gardées');reload()}}catch(e){toast('Enregistrement impossible : '+e.message)}}
 const touch=()=>{doc.updated=Date.now();clearTimeout(saveT);saveT=setTimeout(saveNow,300)};
-addEventListener('beforeunload',()=>{commit();if(saveT)saveNow()});
+// tout ce qui est en cours d'écriture : case, note, texte du document
+function toutEnregistrer(){closePop();commit();if(saveT)saveNow()}window.toutEnregistrer=toutEnregistrer;
+addEventListener('beforeunload',toutEnregistrer);
+// à la fermeture, la fenêtre reste le temps que les cartes partent vers le compte
+let fermeT;store.onFerme?.(p=>{const f=$('fin');for(const e of document.body.children)if(e!==f)e.inert=true;f.dataset.p=p;f.querySelector('b').textContent=p==='hors'?'Pas de connexion':'Synchronisation de tes cartes…';f.querySelector('span').textContent=p==='hors'?'Tout est enregistré sur ce PC et partira à la prochaine ouverture.':'Ramure se ferme juste après.';clearTimeout(fermeT);if(p==='hors')f.classList.add('show');else fermeT=setTimeout(()=>f.classList.add('show'),180);setTimeout(()=>f.classList.add('long'),3500)});
+$('fin').querySelector('button').onclick=()=>store.quitter();
 // une autre machine a modifié le dossier partagé
 function reload(){if(editing){setTimeout(reload,800);return}if(saveT)saveNow();let l;try{l=store.list().filter(valid)}catch{return}l.forEach(d=>d._b=d.updated);
   const cur=l.find(d=>d.id===doc?.id);if(cur&&cur.updated===doc.updated)l[l.indexOf(cur)]=doc;else if(!cur&&doc?._w&&!l.length)l.push(doc);docs=l;

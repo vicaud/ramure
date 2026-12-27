@@ -1,16 +1,16 @@
 {
- "version": "2.10.0",
+ "version": "2.11.0",
  "date": "28 décembre 2026",
  "notes": [
-  "Les deux : glisse la séparation entre la carte et le document, jusqu’à ce que le document tienne pile",
-  "Ctrl + molette sur le document change sa taille, et la limite suit. Ctrl + 0 revient à la normale"
+  "Quand tu fermes Ramure, tout s’enregistre et se synchronise avant que la fenêtre se ferme",
+  "Sans connexion, tes cartes restent sur le PC et partent à la prochaine ouverture"
  ],
  "notes_en": [
-  "Both: drag the divider between the map and the document, until the document just fits",
-  "Ctrl + wheel on the document changes its size, and the limit follows. Ctrl + 0 resets it"
+  "When you close Ramure, everything is saved and synced before the window closes",
+  "Offline, your maps stay on the PC and sync next time you open it"
  ],
  "electron": 45,
- "fichier": "ramure-2.10.0.json.gz",
- "taille": 1165095,
- "sha256": "9f06dcaa26f2921c862a58e352732d2716233cdb7ac31285677f630f48ca79b0"
+ "fichier": "ramure-2.11.0.json.gz",
+ "taille": 1167460,
+ "sha256": "c2f7a8dfac72360f73d4a9e9e4021b6e4031b4e0da8fec19d05e5989996fbdfc"
 }

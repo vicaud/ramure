@@ -1,5 +1,9 @@
 # What's new / Nouveautés
 
+## 2.11.0 (28 December 2026)
+- When you close Ramure, everything is saved and synced before the window closes. (Quand tu fermes Ramure, tout s’enregistre et se synchronise avant que la fenêtre se ferme.)
+- Offline, your maps stay on the PC and sync next time you open it. (Sans connexion, tes cartes restent sur le PC et partent à la prochaine ouverture.)
+
 ## 2.10.0 (28 December 2026)
 - Both: drag the divider between the map and the document, until the document just fits. (Les deux : glisse la séparation entre la carte et le document, jusqu’à ce que le document tienne pile.)
 - Ctrl + wheel on the document changes its size, and the limit follows. Ctrl + 0 resets it. (Ctrl + molette sur le document change sa taille, et la limite suit. Ctrl + 0 revient à la normale.)
