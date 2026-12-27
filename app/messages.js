@@ -1,5 +1,10 @@
 // messages du programme principal, en anglais ; « $ » est remplacé par un nom
 module.exports={
+'ce fichier est trop lourd':'this file is too large',
+'Importer':'Import',
+'Documents':'Documents',
+'ce raccourci Google ne peut pas être lu':'this Google shortcut can’t be read',
+'ce lien n’est pas un lien Google Drive':'this isn’t a Google Drive link',
 'il faut un compte Ramure':'you need a Ramure account',
 'ce code n’est pas complet ou contient une erreur':'this code is incomplete or contains a mistake',
 'ce dossier est déjà celui de ce PC':'this is already this PC’s own folder',

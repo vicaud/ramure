@@ -71,6 +71,7 @@ Pendant la question, la carte cache les cases qui donneraient la réponse. Aprè
 | **Niveaux** | plier tout un chapitre à la profondeur voulue |
 | **Coloration intelligente** | une couleur par grande partie, reprise en surlignage dans le document |
 | **Collage intelligent** | colle un cours depuis Word, Google Docs, Notion ou une page web : titres, listes, cases à cocher et tableaux sont gardés |
+| **Import** | PDF, Word, PowerPoint, OpenDocument, Google Docs et Drive, avec leur mise en page. Les fichiers sont lus sur ton PC |
 | **Numérotation** | I. A. 1. automatique, tapée à la main ou masquée |
 | **Mise en forme** | couleurs, fonds, tailles libres, gras, surlignage, liens |
 | **Contenu** | notes, tâches, tableaux |
@@ -134,4 +135,4 @@ npm run installateur    # fabriquer l’installateur (demande NSIS)
 
 Les numéros suivent `grand changement . nouvelle fonction . correction`. Le détail est dans les [nouveautés](NOUVEAUTES.md), et la façon de publier dans [PUBLIER.md](PUBLIER.md).
 
-La police est [Source Serif 4](https://github.com/adobe-fonts/source-serif), sous licence SIL Open Font.
+La police est [Source Serif 4](https://github.com/adobe-fonts/source-serif), sous licence SIL Open Font. Les PDF sont lus avec [PDF.js](https://github.com/mozilla/pdf.js), sous licence Apache 2.0.

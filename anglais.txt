@@ -461,3 +461,28 @@ Coller un cours garde ses titres, ses listes, ses cases à cocher et ses tableau
 Marche depuis Word, Google Docs, Notion, Claude, une page web ou du texte simple|Works from Word, Google Docs, Notion, Claude, a web page or plain text
 Un long cours collé arrive replié sur ses grandes parties dans la carte|A long pasted course opens folded to its main sections on the map
 Tableaux : la largeur des colonnes suit leur contenu|Tables: column widths follow their content
+Ce PDF est protégé par un mot de passe|This PDF is password-protected
+Ce PDF ne peut pas être lu|This PDF can’t be read
+Ce PDF ne contient que des images : il n’y a pas de texte à reprendre|This PDF only contains images: there is no text to import
+Ancien format : enregistre-le d’abord en .docx ou en PDF|Old format: save it as .docx or PDF first
+Ce fichier ne contient pas de texte|This file contains no text
+Lecture de|Reading
+cartes importées|maps imported
+Ouverture du document…|Opening the document…
+Google télécharge le document : Ramure l’ouvre dès qu’il arrive|Google is downloading the document: Ramure will open it as soon as it arrives
+Rien n’est arrivé. Ouvre le fichier téléchargé avec Importer|Nothing arrived. Open the downloaded file with Import
+Colle le lien d’un Google Docs, d’un Google Slides ou d’un fichier de ton Drive.|Paste the link to a Google Doc, Google Slides or a file in your Drive.
+Lien du document|Document link
+Importer|Import
+Ouvrir mon Drive|Open my Drive
+Ce lien n’est pas un lien Google Drive|This isn’t a Google Drive link
+Fichier de ce PC…|File on this PC…
+PDF, Word, PowerPoint|PDF, Word, PowerPoint
+Google Docs ou Drive…|Google Docs or Drive…
+par lien|by link
+dossier|folder
+Importer un document|Import a document
+Importe tes PDF, Word, PowerPoint et OpenDocument : titres, listes, tableaux et cases à cocher sont gardés|Import your PDF, Word, PowerPoint and OpenDocument files: headings, lists, tables and checkboxes are kept
+Google Docs, Slides et Drive : colle le lien, Ramure s’occupe du reste|Google Docs, Slides and Drive: paste the link, Ramure does the rest
+Tu peux aussi déposer un fichier directement dans la fenêtre|You can also drop a file straight onto the window
+Rien ne quitte ton PC : les fichiers sont lus par l’app elle-même|Nothing leaves your PC: files are read by the app itself

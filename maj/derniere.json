@@ -1,20 +1,20 @@
 {
- "version": "2.8.0",
+ "version": "2.9.0",
  "date": "27 décembre 2026",
  "notes": [
-  "Coller un cours garde ses titres, ses listes, ses cases à cocher et ses tableaux",
-  "Marche depuis Word, Google Docs, Notion, Claude, une page web ou du texte simple",
-  "Un long cours collé arrive replié sur ses grandes parties dans la carte",
-  "Tableaux : la largeur des colonnes suit leur contenu"
+  "Importe tes PDF, Word, PowerPoint et OpenDocument : titres, listes, tableaux et cases à cocher sont gardés",
+  "Google Docs, Slides et Drive : colle le lien, Ramure s’occupe du reste",
+  "Tu peux aussi déposer un fichier directement dans la fenêtre",
+  "Rien ne quitte ton PC : les fichiers sont lus par l’app elle-même"
  ],
  "notes_en": [
-  "Pasting a course keeps its headings, lists, checkboxes and tables",
-  "Works from Word, Google Docs, Notion, Claude, a web page or plain text",
-  "A long pasted course opens folded to its main sections on the map",
-  "Tables: column widths follow their content"
+  "Import your PDF, Word, PowerPoint and OpenDocument files: headings, lists, tables and checkboxes are kept",
+  "Google Docs, Slides and Drive: paste the link, Ramure does the rest",
+  "You can also drop a file straight onto the window",
+  "Nothing leaves your PC: files are read by the app itself"
  ],
  "electron": 45,
- "fichier": "ramure-2.8.0.json.gz",
- "taille": 347288,
- "sha256": "39463643a253820ed44e5c5515b4f02b78e63902cba8f96d59321feaef642038"
+ "fichier": "ramure-2.9.0.json.gz",
+ "taille": 1158208,
+ "sha256": "215cebf4bb224fb94985f17ae6f0340bc7d60e7f7407e9ad7c2770b1f00933d8"
 }

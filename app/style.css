@@ -17,7 +17,7 @@ header{position:fixed;inset:0 0 auto;height:44px;padding:0 146px 0 8px;display:f
 input{font:inherit;color:var(--ink);background:var(--hover);border:0;border-radius:8px;height:30px;padding:0 10px;width:200px}
 #side{position:fixed;top:44px;bottom:12px;left:8px;width:236px;background:var(--panel);border-radius:14px;box-shadow:var(--sh);transform:translateX(-260px);visibility:hidden;transition:transform .22s cubic-bezier(.2,.8,.2,1),visibility .22s;z-index:6;display:flex;flex-direction:column;padding:8px}
 #side.open{transform:none;visibility:visible}
-.shead{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 6px 10px;font-weight:600}
+.shead span{flex:1}.shead{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 6px 10px;font-weight:600}
 #maps{overflow:auto;flex:1}.map{display:flex;align-items:center;border-radius:9px}.map:hover,.map.on{background:var(--hover)}
 .map>button:first-child{flex:1;min-width:0;display:block;text-align:left;height:36px;padding:0 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:none}
 .map.on>button:first-child{color:var(--ink)}.map .del{opacity:0}.map:hover .del,.del:focus-visible{opacity:1}
@@ -96,3 +96,4 @@ body[data-vue=deux] #bar{bottom:76px}body[data-vue=deux] #mini{bottom:16px}
 #drail{position:absolute;left:274px;top:50%;transform:translateY(-50%);z-index:3;width:34px;padding:8px 0 8px 4px;cursor:pointer}.sanssom #drail,body[data-vue=deux] #drail{left:4px}@media(max-width:900px){#drail{left:4px}}
 #drail i{display:flex;align-items:center;--l:5px}#drail i:before{content:"";height:1.5px;border-radius:1px;width:calc(var(--l) + var(--v,0)*1px);background:var(--mute);opacity:.6;transition:width .14s cubic-bezier(.2,.8,.2,1),opacity .14s}#drail [data-d="0"]{--l:16px}#drail [data-d="1"]{--l:12px}#drail [data-d="2"]{--l:8px}#drail :is(.on,.vise):before{background:var(--ink);opacity:1;height:2px}
 #dap{position:absolute;width:290px;padding:12px 14px;pointer-events:none;z-index:6}#dap b{display:block;font-size:15px;line-height:1.35;font-weight:600}#dap b i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}#dap p{margin:5px 0 0;font:13px/1.5 "Anthropic Sans Text","Anthropic Sans","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}#dap small{display:block;margin-top:7px;color:var(--mute);font-size:12px}
+.lkg{width:330px;padding:6px 8px}.lkg p{margin:2px 2px 8px;line-height:1.45}.lkg .lk input{flex:1;width:auto}.lkg .lnk{margin:8px 2px 2px}

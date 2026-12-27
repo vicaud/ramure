@@ -73,6 +73,7 @@ While you answer, the map hides the boxes that would give it away. Afterwards, a
 | **Levels** | fold a whole chapter to the depth you want |
 | **Smart colours** | one colour per main section, also used to highlight headings in the document |
 | **Smart paste** | paste a course from Word, Google Docs, Notion or a web page: headings, lists, checkboxes and tables are kept |
+| **Import** | PDF, Word, PowerPoint, OpenDocument, Google Docs and Drive, with their layout. Files are read on your PC |
 | **Numbering** | automatic I. A. 1., typed by hand, or hidden |
 | **Formatting** | colours, fills, any text size, bold, highlights, links |
 | **Content** | notes, tasks, tables |
@@ -141,4 +142,4 @@ Version numbers follow `major change . new feature . fix`. See [what's new](NOUV
 
 Found a bug or have an idea? [Open an issue](https://github.com/vicaud/ramure/issues).
 
-The typeface is [Source Serif 4](https://github.com/adobe-fonts/source-serif), under the SIL Open Font License.
+The typeface is [Source Serif 4](https://github.com/adobe-fonts/source-serif), under the SIL Open Font License. PDFs are read with [PDF.js](https://github.com/mozilla/pdf.js), under the Apache 2.0 licence.

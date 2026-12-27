@@ -71,7 +71,26 @@ ipcMain.handle('copy',async(_e,b)=>{try{await clipboard.write([new ClipboardItem
 const first=l=>l.find(p=>{try{return p&&fs.statSync(p).isDirectory()}catch{return false}});
 function clouds(){const h=os.homedir(),o=[{id:'drive',name:'Google Drive',dir:first([...'GHI'].flatMap(l=>[l+':\\Mon Drive',l+':\\My Drive']).concat(['Mon Drive','My Drive','Google Drive'].map(n=>path.join(h,n))))}];
   for(const[id,name,d]of[['onedrive','OneDrive',process.env.OneDrive||path.join(h,'OneDrive')],['dropbox','Dropbox',path.join(h,'Dropbox')],['icloud','iCloud Drive',path.join(h,'iCloudDrive')]])if(first([d]))o.push({id,name,dir:d});return o}
-on('places',()=>clouds().map(({id,name})=>({id,name})));
+on('places',()=>clouds().map(({id,name,dir})=>({id,name,ready:!!dir})));
+
+// ---------- importer ----------
+const LUS=/\.(docx|docm|pdf|pptx|odt|html?|csv|md|txt|opml|ramure)$/i,TROP=120e6;
+const lit=f=>{if(fs.statSync(f).size>TROP)throw Error('ce fichier est trop lourd');return{name:path.basename(f),data:fs.readFileSync(f)}};
+// depuis un dossier Drive, OneDrive… ; un .gdoc n'est qu'un raccourci vers Google
+ipcMain.handle('choisir',rep(async id=>{const k=clouds().find(x=>x.id===id);if(!k?.dir)throw Error('emplacement introuvable');const r=await dialog.showOpenDialog(win,{title:T('Importer'),defaultPath:k.dir,properties:['openFile','multiSelections'],filters:[{name:T('Documents'),extensions:['docx','docm','pdf','pptx','odt','html','htm','csv','md','txt','opml','ramure','gdoc','gslides']}]});if(r.canceled)return[];
+  return r.filePaths.map(f=>{const g=/\.(gdoc|gslides)$/i.exec(f);if(!g)return lit(f);const j=JSON.parse(fs.readFileSync(f,'utf8')),i=j.doc_id||/\/d\/([\w-]+)/.exec(j.url||'')?.[1];if(!i)throw Error('ce raccourci Google ne peut pas être lu');return{lien:`https://docs.google.com/${g[1].toLowerCase()==='gdoc'?'document':'presentation'}/d/${i}/edit`}})}));
+// lien Google : direct si le document est partagé, sinon par le navigateur où la personne est déjà connectée
+function exportGoogle(u){let x;try{x=new URL(String(u))}catch{throw Error('ce lien n’est pas un lien Google Drive')}const m=/^\/(?:a\/[^/]+\/)?(document|presentation|spreadsheets|file)\/(?:u\/\d+\/)?d\/([\w-]{10,})/.exec(x.pathname),i=m?m[2]:/^[\w-]{10,}$/.test(x.searchParams.get('id')||'')?x.searchParams.get('id'):null;
+  if(x.protocol!=='https:'||!/^(docs|drive)\.google\.com$/.test(x.hostname)||!i)throw Error('ce lien n’est pas un lien Google Drive');
+  if(m?.[1]==='document')return{url:`https://docs.google.com/document/d/${i}/export?format=docx`,ext:'docx'};if(m?.[1]==='presentation')return{url:`https://docs.google.com/presentation/d/${i}/export/pptx`,ext:'pptx'};
+  if(m?.[1]==='spreadsheets'){const g=/gid=(\d+)/.exec(x.hash+x.search)?.[1];return{url:`https://docs.google.com/spreadsheets/d/${i}/export?format=csv${g?'&gid='+g:''}`,ext:'csv'}}return{url:`https://drive.google.com/uc?export=download&id=${i}`,ext:''}}
+let guet=null;
+ipcMain.handle('drive',rep(async u=>{const g=exportGoogle(u);
+  try{const r=await net.fetch(g.url,{credentials:'omit',signal:AbortSignal.timeout(30000)}),d=r.headers.get('content-disposition')||'';if(r.ok&&d&&!/text\/html/.test(r.headers.get('content-type')||'')){const b=Buffer.from(await r.arrayBuffer()),n=/filename\*=UTF-8''([^;]+)/i.exec(d)?.[1],s=/filename="([^"]+)"/i.exec(d)?.[1];let nom=n?decodeURIComponent(n):s||'Document';if(!LUS.test(nom)&&g.ext)nom+='.'+g.ext;if(b.length<TROP)return{name:nom,data:b}}}catch{}
+  const dl=app.getPath('downloads'),avant=new Map();try{for(const f of fs.readdirSync(dl))avant.set(f,fs.statSync(path.join(dl,f)).mtimeMs)}catch{}guet={dl,avant,ext:g.ext};await shell.openExternal(g.url);return{attente:true}}));
+// le fichier arrive dans Téléchargements : on attend qu'il soit complet
+ipcMain.handle('telecharge',rep(async()=>{const g=guet;guet=null;if(!g)return null;const taille=new Map();for(let k=0;k<240;k++){await new Promise(r=>setTimeout(r,750));if(guet)return null;let l=[];try{l=fs.readdirSync(g.dl)}catch{continue}
+  for(const f of l){if(!LUS.test(f)||g.ext&&!f.toLowerCase().endsWith('.'+g.ext))continue;try{const s=fs.statSync(path.join(g.dl,f));if(g.avant.get(f)===s.mtimeMs||!s.size)continue;if(taille.get(f)===s.size){const v=lit(path.join(g.dl,f));if(win){if(win.isMinimized())win.restore();win.focus()}return v}taille.set(f,s.size)}catch{}}}return null}));
 const freeName=(d,n)=>{let p=path.join(d,n+'.pdf');for(let i=2;fs.existsSync(p);i++)p=path.join(d,`${n} (${i}).pdf`);return p};
 // une seule grande page : on agrandit la hauteur jusqu'à ce que tout tienne
 async function tenant(v,html,tmp){let h=1100;for(let i=0;i<12;i++){const m={top:.7,bottom:.7,left:.95,right:.95},b=await v.webContents.printToPDF({printBackground:true,pageSize:{width:8.27,height:h/96},margins:m}),n=(b.toString('latin1').match(/\/Type\s*\/Page[^s]/g)||[]).length;if(n<=1||h>=19000)return b;h=Math.min(19000,Math.max(h+300,Math.ceil(h*(n-.4))))}}

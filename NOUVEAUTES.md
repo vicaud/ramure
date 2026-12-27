@@ -1,5 +1,11 @@
 # What's new / Nouveautés
 
+## 2.9.0 (27 December 2026)
+- Import your PDF, Word, PowerPoint and OpenDocument files: headings, lists, tables and checkboxes are kept. (Importe tes PDF, Word, PowerPoint et OpenDocument : titres, listes, tableaux et cases à cocher sont gardés.)
+- Google Docs, Slides and Drive: paste the link, Ramure does the rest. (Google Docs, Slides et Drive : colle le lien, Ramure s’occupe du reste.)
+- You can also drop a file straight onto the window. (Tu peux aussi déposer un fichier directement dans la fenêtre.)
+- Nothing leaves your PC: files are read by the app itself. (Rien ne quitte ton PC : les fichiers sont lus par l’app elle-même.)
+
 ## 2.8.0 (27 December 2026)
 - Pasting a course keeps its headings, lists, checkboxes and tables. (Coller un cours garde ses titres, ses listes, ses cases à cocher et ses tableaux.)
 - Works from Word, Google Docs, Notion, Claude, a web page or plain text. (Marche depuis Word, Google Docs, Notion, Claude, une page web ou du texte simple.)

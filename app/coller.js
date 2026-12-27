@@ -44,6 +44,10 @@ function lireHTML(h){
     const cc=!c.li&&[...n.children].some(estCase);vide(c);if(cc){x.li={lv:0,o:false,tache:null,b:null};suite(n,x);return vide(x)}suite(n,x);vide(x);
   }
   const racine={m:{L:''},px:0};suite(d.body,racine);vide(racine);
+  // cases et puces tapées à la main en début de ligne
+  for(const b of out){const m=b.k!=='h'&&b.t&&/^(?:([☐☑☒✓✔])|([•◦▪‣]))[ \u00a0]*(?=\S)/.exec(b.t);if(!m||b.task||b.k==='li'&&m[2])continue;if(b.k==='p'){b.k='li';b.lv=m[2]&&/[◦▪]/.test(m[2])?1:0;b.o=false}if(m[1])b.task=m[1]==='☐'?'todo':'done';b.t=b.t.slice(m[0].length);b.f=rcut(b.f,m[0].length,1e9)}
+  // un titre de document écrit en grand, au-dessus de vrais titres
+  {const a=out[0],q=out.filter(b=>b.k==='p'&&b.px).map(b=>b.px).sort((x,y)=>x-y),c=q[q.length>>1];if(out.some(b=>b.k==='h')&&a.k==='p'&&c&&a.px>=c*1.3&&a.t.length<140){a.k='h';a.lv=0;a.t=a.t.replace(/\n/g,' ');a.f=[[a.t.length,'']]}}
   // aucun titre déclaré : la taille ou le gras des lignes courtes en tiennent lieu
   if(!out.some(b=>b.k==='h')){const ps=out.filter(b=>b.k==='p'),poids=new Map();ps.forEach(b=>poids.set(b.px,(poids.get(b.px)||0)+b.t.length));const corps=[...poids].sort((a,b)=>b[1]-a[1])[0]?.[0]||0,court=b=>b.t.length<=140&&!b.t.includes('\n'),gr=b=>corps&&b.px>=corps*1.12&&court(b),tl=[...new Set(ps.filter(gr).map(b=>b.px))].sort((a,b)=>b-a);
     if(ps.length>1)ps.forEach(b=>{const lv=gr(b)?tl.indexOf(b.px)+1:b.b&&court(b)&&!/[.;,]$/.test(b.t)?tl.length+1:0;if(lv){b.k='h';b.lv=lv;b.f=[[b.t.length,'']]}})}
