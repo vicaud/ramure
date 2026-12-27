@@ -493,7 +493,6 @@ Glisser un fichier affiche une zone de dépôt, et tu peux glisser un lien Googl
 Couleurs : le texte prend la teinte de sa partie, sur un fond pastel assorti, dans la carte et le document|Colours: text takes its section’s hue, on a matching pastel background, on the map and in the document
 28 décembre 2026|28 December 2026
 Document :|Document:
-Glisser pour ajuster, double-clic pour partager en deux|Drag to adjust, double-click to split in half
 Séparation entre la carte et le document|Divider between the map and the document
 Les deux : glisse la séparation entre la carte et le document, jusqu’à ce que le document tienne pile|Both: drag the divider between the map and the document, until the document just fits
 Ctrl + molette sur le document change sa taille, et la limite suit. Ctrl + 0 revient à la normale|Ctrl + wheel on the document changes its size, and the limit follows. Ctrl + 0 resets it
@@ -504,3 +503,4 @@ Ramure se ferme juste après.|Ramure will close right after.
 Fermer sans attendre|Close without waiting
 Quand tu fermes Ramure, tout s’enregistre et se synchronise avant que la fenêtre se ferme|When you close Ramure, everything is saved and synced before the window closes
 Sans connexion, tes cartes restent sur le PC et partent à la prochaine ouverture|Offline, your maps stay on the PC and sync next time you open it
+Les deux : la souris change de forme entre la carte et le document, sans poignée|Both: the mouse pointer changes between the map and the document, with no handle

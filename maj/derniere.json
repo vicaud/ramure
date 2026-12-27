@@ -1,16 +1,14 @@
 {
- "version": "2.11.0",
+ "version": "2.11.1",
  "date": "28 décembre 2026",
  "notes": [
-  "Quand tu fermes Ramure, tout s’enregistre et se synchronise avant que la fenêtre se ferme",
-  "Sans connexion, tes cartes restent sur le PC et partent à la prochaine ouverture"
+  "Les deux : la souris change de forme entre la carte et le document, sans poignée"
  ],
  "notes_en": [
-  "When you close Ramure, everything is saved and synced before the window closes",
-  "Offline, your maps stay on the PC and sync next time you open it"
+  "Both: the mouse pointer changes between the map and the document, with no handle"
  ],
  "electron": 45,
- "fichier": "ramure-2.11.0.json.gz",
- "taille": 1167460,
- "sha256": "c2f7a8dfac72360f73d4a9e9e4021b6e4031b4e0da8fec19d05e5989996fbdfc"
+ "fichier": "ramure-2.11.1.json.gz",
+ "taille": 1167395,
+ "sha256": "7e68ad1b6ae450207489d1754c6d2803c14ddb0896fac3a4842c7ef029a60fda"
 }

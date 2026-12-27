@@ -1,5 +1,8 @@
 # What's new / Nouveautés
 
+## 2.11.1 (28 December 2026)
+- Both: the mouse pointer changes between the map and the document, with no handle. (Les deux : la souris change de forme entre la carte et le document, sans poignée.)
+
 ## 2.11.0 (28 December 2026)
 - When you close Ramure, everything is saved and synced before the window closes. (Quand tu fermes Ramure, tout s’enregistre et se synchronise avant que la fenêtre se ferme.)
 - Offline, your maps stay on the PC and sync next time you open it. (Sans connexion, tes cartes restent sur le PC et partent à la prochaine ouverture.)

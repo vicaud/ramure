@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.11.1','28 décembre 2026',['Les deux : la souris change de forme entre la carte et le document, sans poignée']],
 ['2.11.0','28 décembre 2026',['Quand tu fermes Ramure, tout s’enregistre et se synchronise avant que la fenêtre se ferme','Sans connexion, tes cartes restent sur le PC et partent à la prochaine ouverture']],
 ['2.10.0','28 décembre 2026',['Les deux : glisse la séparation entre la carte et le document, jusqu’à ce que le document tienne pile','Ctrl + molette sur le document change sa taille, et la limite suit. Ctrl + 0 revient à la normale']],
 ['2.9.2','28 décembre 2026',['Couleurs : le texte prend la teinte de sa partie, sur un fond pastel assorti, dans la carte et le document']],
