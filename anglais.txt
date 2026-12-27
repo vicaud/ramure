@@ -420,3 +420,11 @@ Garder les miens|Keep mine
 Chaque niveau garde le même signe partout : I. puis A. puis 1.|Each level uses the same numbering everywhere: I. then A. then 1.
 Les numéros restent comme tu les as tapés, même s’ils changent d’une partie à l’autre.|Numbers stay as you typed them, even if they differ from one section to another.
 Paramètres : uniformiser les numéros tapés à la main, ou garder les tiens|Settings: make hand-typed numbers consistent, or keep yours
+Révisions passées|Past study sessions
+Confirmer ?|Confirm?
+Oublier celles de cette carte|Forget this map’s
+Oublier toutes les cartes|Forget all maps’
+Efface les questions déjà vues, les résultats et les pastilles. Tes cartes et tes cours restent. C’est définitif.|Erases the questions you’ve seen, your results and the dots. Your maps and courses stay. This can’t be undone.
+Aucune révision enregistrée.|No study sessions saved.
+Révisions oubliées|Study sessions forgotten
+Paramètres : oublier les révisions passées, pour une carte ou pour toutes|Settings: forget past study sessions, for one map or all of them

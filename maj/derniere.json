@@ -1,14 +1,14 @@
 {
- "version": "2.4.0",
+ "version": "2.5.0",
  "date": "27 décembre 2026",
  "notes": [
-  "Paramètres : uniformiser les numéros tapés à la main, ou garder les tiens"
+  "Paramètres : oublier les révisions passées, pour une carte ou pour toutes"
  ],
  "notes_en": [
-  "Settings: make hand-typed numbers consistent, or keep yours"
+  "Settings: forget past study sessions, for one map or all of them"
  ],
  "electron": 45,
- "fichier": "ramure-2.4.0.json.gz",
- "taille": 317048,
- "sha256": "612c21fa1af875b95e8eb16b9464657155004ef524e28e04ce9af4400877923f"
+ "fichier": "ramure-2.5.0.json.gz",
+ "taille": 321035,
+ "sha256": "85856a6d0dec71d07610d7b06976e286ad608a32eae28b22e696547d23ce4f11"
 }

@@ -1,5 +1,8 @@
 # What's new / Nouveautés
 
+## 2.5.0 (27 December 2026)
+- Settings: forget past study sessions, for one map or all of them. (Oublier les révisions passées, pour une carte ou pour toutes.)
+
 ## 2.4.0 (27 December 2026)
 - Settings: make hand-typed numbers consistent, or keep yours. (Uniformiser les numéros tapés à la main, ou garder les siens.)
 

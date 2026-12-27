@@ -44,6 +44,10 @@ function preparer(p,k){const key=doc.id+p.id;return enCours[key]||=(async()=>{co
 function file(p,k){const t=Date.now(),rang=q=>!q.et?1:q.et!=='ok'?0:q.du<=t?2:3;return questions(p).sort((a,b)=>rang(a)-rang(b)||(a.at||0)-(b.at||0)).slice(0,k)}
 const manque=(p,k)=>{const l=questions(p);return l.length<24&&l.filter(q=>q.et!=='ok'||q.du<=Date.now()).length<k};
 
+// oublier : plus de questions vues, de pastilles ni de résultats ; le texte du cours reste
+const aRevise=d=>!!d.qs?.length;
+function oublierRev(tout){fermerRev();let n=0;for(const d of tout?docs:[doc]){if(!aRevise(d))continue;delete d.qs;n++;if(d===doc)touch();else{d.updated=Date.now();try{store.save(d.id,JSON.stringify(d),d._b);d._b=d.updated}catch(e){toast('Couldn’t save: '+e.message)}}}if(saveT)saveNow();render();return n}
+
 /* ---------- ouvrir, fermer ---------- */
 function largeur(o){if(rvo===o)return;const dx=(o?-1:1)*RVL/2;rvo=o;document.body.classList.toggle('rev',o);$('rv').inert=!o;$('bRev').classList.toggle('on',o);cam=null;view.x+=dx;applyView()}
 function fermerRev(){if(!rvo)return;ss=null;cache=null;largeur(false);render();cv.focus()}
