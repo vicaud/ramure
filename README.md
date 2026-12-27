@@ -50,7 +50,7 @@ La même matière sous deux formes : la carte pour voir les liens, le document p
 Relire donne l’impression de savoir. Ramure vérifie.
 
 1. Colle ton cours, une seule fois par chapitre.
-2. Choisis une partie. Ramure prépare 3, 5 ou 8 questions sur l’essentiel : jamais une date à réciter, jamais une question hors du cours.
+2. Choisis une partie. Ramure prépare 3, 5 ou 8 questions de compréhension sur l’essentiel, toutes tirées de ton cours.
 3. Réponds avec tes mots. Si c’est incomplet, tu reçois un indice, pas la réponse.
 
 <img src="images/contradicteur.gif" alt="Ramure pose une question, signale une réponse incomplète, donne un indice, puis valide">
