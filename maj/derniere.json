@@ -1,16 +1,14 @@
 {
- "version": "2.2.0",
+ "version": "2.2.1",
  "date": "27 décembre 2026",
  "notes": [
-  "La touche à utiliser s’affiche quand tu passes la souris sur un +",
-  "Un rappel sous la case : Maj + Entrée pour aller à la ligne"
+  "Ctrl + Z sur une case créée par erreur l’efface et te ramène à la case précédente"
  ],
  "notes_en": [
-  "Hover over a + to see which key does the same thing",
-  "A reminder under the box: Shift + Enter for a new line"
+  "Ctrl + Z on a box created by mistake removes it and takes you back to the previous one"
  ],
  "electron": 45,
- "fichier": "ramure-2.2.0.json.gz",
- "taille": 314443,
- "sha256": "783a54be0d9b9693505dcd873f05a92d762f40e42c5e76701f1776292ef9b54e"
+ "fichier": "ramure-2.2.1.json.gz",
+ "taille": 314598,
+ "sha256": "3328bfb7cfa6a93c6ddaabd81607d23c459122cd73a453f739b1887d1165a4e4"
 }

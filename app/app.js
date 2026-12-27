@@ -46,7 +46,7 @@ const JS=JSON.stringify;JSON.stringify=(o,f,s)=>JS(o,f||clean,s);
 function push(s=snap()){undo.push({s,sel});if(undo.length>200)undo.shift();redo=[]}
 function change(fn){push();fn();done()}
 function done(){index();for(const i of multi)if(!get(i))multi.delete(i);if(sel&&!get(sel))sel=null;touch();render()}
-function swap(a,b){commit();if(!a.length)return;b.push({s:snap(),sel});const u=a.pop();{const[a0,t0]=JSON.parse(u.s);doc.roots=a0;if(t0)doc.txt=t0;else delete doc.txt}sel=u.sel;done();renderMaps()}
+function swap(a,b){commit();if(!a.length)return;b.push({s:snap(),sel});const u=a.pop();{const[a0,t0]=JSON.parse(u.s);doc.roots=a0;if(t0)doc.txt=t0;else delete doc.txt}sel=u.sel;multi.clear();done();renderMaps();reveal()}
 const inside=(n,a)=>{for(;n;n=n._p)if(n===a)return true;return false};
 function tidy(n,p){delete n.x;delete n.y;if(p._p){delete n.c;delete n.side}else{if(!n.c)n.c=nextColor(p);if(!n.side)n.side=nextSide(p)}}
 function nextColor(p){const u=PAL.map(c=>p.children.filter(k=>k.c===c).length);return PAL[u.indexOf(Math.min(...u))]}
@@ -173,7 +173,7 @@ function aideLigne(){const b=$('lig'),n=editing&&ligneVue<3&&get(editing.id);b.c
 function placeEd(){aideLigne();if(!editing)return;const n=get(editing.id);if(!n)return;const s=st(n),t=T();capOf(s);
   Object.assign(ed.style,{left:n._x*view.z+view.x+(n._ox-1.5)*view.z+'px',top:n._y*view.z+view.y+(s.py-s.up)*view.z+'px',width:Math.min(n._tw+3,s.m+3)+'px',height:n._l.length*s.l+4+'px',font:`${s.w} ${s.f}px/${s.l}px ${FONT}`,transform:`scale(${view.z})`,color:look(n).ink,textAlign:'center'})}
 function commit(){if(!editing)return;const e=editing,n=get(e.id);editing=null;ed.hidden=true;if(!n)return render();n.text=n.text.trim();if(n.f){n.f=rebase(e.was,n.text,n.f);if(plain(n.f))delete n.f}
-  if(!n.text&&e.isNew){sel=n._p?n._p.id:doc.roots.find(r=>r!==n)?.id||null;if(n._p||doc.roots.length>1)detach(n);undo.pop();return done()}
+  if(!n.text&&e.isNew){const d=undo.pop()?.sel;sel=d&&d!==n.id&&get(d)?d:n._p?n._p.id:doc.roots.find(r=>r!==n)?.id||null;if(n._p||doc.roots.length>1)detach(n);done();return reveal()}
   if(!e.isNew&&n.text!==e.was)push(e.old);done();if(!n._p)renderMaps()}
 ed.oninput=()=>{const n=get(editing.id);n.text=ed.value;render(true);reveal()};
 ed.onblur=()=>commit();
@@ -182,6 +182,7 @@ ed.onkeydown=e=>{e.stopPropagation();if(e.isComposing)return;
   if(e.key==='Enter'&&!e.shiftKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();commit();cv.focus();return}
   if(e.key==='Enter'&&e.shiftKey&&ligneVue<3){pref('ligne',++ligneVue);aideLigne()}
   const a=e.key==='Enter'&&e.shiftKey?null:actOf(e);
+  if(a?.id==='undo'&&editing.isNew&&!ed.value){e.preventDefault();commit();cv.focus();return}
   if(a&&['child','sib','sibBefore'].includes(a.id)){e.preventDefault();commit();a.f()}
   else if(e.key==='Escape'){e.preventDefault();const n=get(editing.id);n.text=editing.was;commit();cv.focus()}};
 function addChild(id=sel,side){commit();const p=get(id);if(!p)return addRoot();clicSon();push();p.collapsed=false;const n=N();if(side&&!p._p)n.side=side;insert(n,p);index();edit(n.id,{isNew:true})}

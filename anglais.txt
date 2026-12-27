@@ -410,3 +410,4 @@ Le clic de création des cases est joué en entier|The box creation click now pl
 à la ligne|new line
 La touche à utiliser s’affiche quand tu passes la souris sur un +|Hover over a + to see which key does the same thing
 Un rappel sous la case : Maj + Entrée pour aller à la ligne|A reminder under the box: Shift + Enter for a new line
+Ctrl + Z sur une case créée par erreur l’efface et te ramène à la case précédente|Ctrl + Z on a box created by mistake removes it and takes you back to the previous one

@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.2.1','27 December 2026',['Ctrl + Z on a box created by mistake removes it and takes you back to the previous one']],
 ['2.2.0','27 December 2026',['Hover over a + to see which key does the same thing','A reminder under the box: Shift + Enter for a new line']],
 ['2.1.1','27 December 2026',['The box creation click now plays in full']],
 ['2.1.0','27 December 2026',['Ramure is available in English and follows your Windows language','Questions are written in the language of your course','A click sound when you create a box, which you can turn off in Settings','Settings now has its own gear button, and exports have a share button']],

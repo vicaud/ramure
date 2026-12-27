@@ -37,7 +37,7 @@ Section
  CreateShortcut "$SMPROGRAMS\Ramure.lnk" "$INSTDIR\Ramure.exe"
  CreateShortcut "$DESKTOP\Ramure.lnk" "$INSTDIR\Ramure.exe"
  WriteRegStr HKCU "${K}" DisplayName Ramure
- WriteRegStr HKCU "${K}" DisplayVersion 2.2.0
+ WriteRegStr HKCU "${K}" DisplayVersion 2.2.1
  WriteRegStr HKCU "${K}" DisplayIcon "$INSTDIR\Ramure.exe"
  WriteRegStr HKCU "${K}" UninstallString '"$INSTDIR\Desinstaller.exe"'
 SectionEnd

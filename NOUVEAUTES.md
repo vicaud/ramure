@@ -1,5 +1,8 @@
 # What's new / Nouveautés
 
+## 2.2.1 (27 December 2026)
+- Ctrl + Z on a box created by mistake removes it and takes you back to the previous one. (Ctrl + Z efface une case créée par erreur et ramène à la précédente.)
+
 ## 2.2.0 (27 December 2026)
 - Hover over a + to see which key does the same thing. (La touche à utiliser s’affiche au survol d’un +.)
 - While you type, a reminder shows Shift + Enter for a new line. (Un rappel de Maj + Entrée s’affiche pendant la saisie.)
