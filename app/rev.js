@@ -36,7 +36,7 @@ function extrait(n){const p=partDe(n)||n,P=parties(),base=doc.cours||'';if(!base
 /* ---------- préparer les questions ---------- */
 const enCours={};
 function preparer(p,k){const key=doc.id+p.id;return enCours[key]||=(async()=>{const did=doc.id,l=sous(p).slice(0,40),cours=extrait(p);if(cours.length<200)throw Error('Le cours ne parle pas assez de cette partie pour poser de bonnes questions.');
-    const r=await store.ia('questions',{cours,partie:lab(p),cases:l.map(lab),deja:(doc.qs||[]).filter(q=>l.some(n=>n.id===q.case)).map(q=>q.q),n:k});
+    const r=await fond(store.ia('questions',{cours,partie:lab(p),cases:l.map(lab),deja:(doc.qs||[]).filter(q=>l.some(n=>n.id===q.case)).map(q=>q.q),n:k}));
     const d=did===doc.id?doc:docs.find(x=>x.id===did);if(!d)return;(d.qs||=[]).push(...r.questions.map(q=>({...q,id:uid(),part:p.id,case:l[q.case-1]?.id||p.id})));
     if(d===doc)touch();else{d.updated=Date.now();try{store.save(d.id,JSON.stringify(d),d._b);d._b=d.updated}catch{}}
   })().finally(()=>delete enCours[key])}
@@ -72,7 +72,7 @@ function question(){while(ss.i<ss.l.length&&(!qDe(ss.l[ss.i])||qDe(ss.l[ss.i]).o
 function centrer(n){if(!n||n._x===undefined)return;const z=Math.min(1.25,Math.max(.8,view.z)),k=z/view.z,x=W()/2,y=innerHeight/2;view.x=x-(x-view.x)*k;view.y=y-(y-view.y)*k;view.z=z;applyView();glide(W()/2-(n._x+n._w/2)*z,innerHeight*.4-(n._y+n._h/2)*z)}
 function noter(q,et,direct){const j=864e5;q.et=et;q.at=Date.now();if(et==='ok'){q.n=direct?(q.n||0)+1:0;q.du=q.at+[1,3,7,21][Math.min(3,q.n)]*j}else{q.n=0;q.du=q.at}touch();render()}
 async function valider(contre){const q=qDe(ss.q),moi=ss,rep=contre?ss.rep:$('rvrep').value.trim();if(!rep)return $('rvrep').focus();if(ss.wait)return;ss.wait=true;ss.rep=rep;$('rv').classList.add('lit');$('rv').querySelectorAll('button,textarea').forEach(b=>b.disabled=true);
-  try{const r=await store.ia(contre?'contester':'juger',{q:q.q,points:q.points,passage:q.passage,reponse:rep});if(ss!==moi||ss.q!==q.id)return;
+  try{const r=await fond(store.ia(contre?'contester':'juger',{q:q.q,points:q.points,passage:q.passage,reponse:rep}));if(ss!==moi||ss.q!==q.id)return;
     if(!contre)ss.essai++;const o={oui:2,partiel:1,non:0},pts=r.points.map((v,i)=>o[v]>=o[ss.acquis[i]]?v:ss.acquis[i]);const v=!r.erreur&&pts.every(x=>x==='oui')?'ok':pts.some(x=>x!=='non')?'part':'non';
     if(contre){ss.avis=true;ss.confirme=v!=='ok'}if(!r.erreur||contre)ss.acquis=pts;const i=pts.findIndex(x=>x!=='oui');
     ss.v={et:v,erreur:r.erreur,extrait:r.extrait,aide:i<0?'':q.indices[i]||'Relis bien la question.',flou:pts[i]==='partiel'};
@@ -80,7 +80,7 @@ async function valider(contre){const q=qDe(ss.q),moi=ss,rep=contre?ss.rep:$('rvr
   }catch(e){if(ss!==moi)return;ss.wait=false;ecran('question');$('rvrep').value=rep;return toast(phrase(e.message))}
   finally{moi.wait=false;$('rv').classList.remove('lit')}
   ecran('question')}
-async function expliquer(){const q=qDe(ss.q),moi=ss;ecran('attente','Je relis ton cours…');try{const r=await store.ia('expliquer',{q:q.q,points:q.points,passage:q.passage});if(ss!==moi)return;ss.exp=r.texte}catch{if(ss!==moi)return;ss.exp=q.points.join('. ')+'.'}
+async function expliquer(){const q=qDe(ss.q),moi=ss;ecran('attente','Je relis ton cours…');try{const r=await fond(store.ia('expliquer',{q:q.q,points:q.points,passage:q.passage}));if(ss!==moi)return;ss.exp=r.texte}catch{if(ss!==moi)return;ss.exp=q.points.join('. ')+'.'}
   const d=ss.res.get(q.id);ss.res.set(q.id,{et:d?.et||'non',n:ss.essai,exp:true});noter(q,d?.et||'non');if(!d?.exp)ss.l.push(q.id);cache=null;render();ecran('explication')}
 function suivante(){ss.i++;question()}
 function bilan(){if(!ss.res.size)return choisir();ss.q=null;cache=null;render();ecran('bilan');const p=get(ss.p);if(p)centrer(p)}

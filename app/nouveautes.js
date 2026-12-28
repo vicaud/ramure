@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.12.0','28 décembre 2026',['De nouveaux curseurs, dessinés pour Ramure : ils changent selon ce que tu fais','Paramètres : garder ceux de Ramure ou ceux de Windows']],
 ['2.11.1','28 décembre 2026',['Les deux : la souris change de forme entre la carte et le document, sans poignée']],
 ['2.11.0','28 décembre 2026',['Quand tu fermes Ramure, tout s’enregistre et se synchronise avant que la fenêtre se ferme','Sans connexion, tes cartes restent sur le PC et partent à la prochaine ouverture']],
 ['2.10.0','28 décembre 2026',['Les deux : glisse la séparation entre la carte et le document, jusqu’à ce que le document tienne pile','Ctrl + molette sur le document change sa taille, et la limite suit. Ctrl + 0 revient à la normale']],

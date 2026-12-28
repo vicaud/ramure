@@ -1,14 +1,16 @@
 {
- "version": "2.11.1",
+ "version": "2.12.0",
  "date": "28 décembre 2026",
  "notes": [
-  "Les deux : la souris change de forme entre la carte et le document, sans poignée"
+  "De nouveaux curseurs, dessinés pour Ramure : ils changent selon ce que tu fais",
+  "Paramètres : garder ceux de Ramure ou ceux de Windows"
  ],
  "notes_en": [
-  "Both: the mouse pointer changes between the map and the document, with no handle"
+  "New pointers, drawn for Ramure: they change with what you’re doing",
+  "Settings: keep Ramure’s pointers or use the Windows ones"
  ],
  "electron": 45,
- "fichier": "ramure-2.11.1.json.gz",
- "taille": 1167395,
- "sha256": "7e68ad1b6ae450207489d1754c6d2803c14ddb0896fac3a4842c7ef029a60fda"
+ "fichier": "ramure-2.12.0.json.gz",
+ "taille": 1173601,
+ "sha256": "0fb16df8beda4130006b4ed50e2ee85af1a0d8e59b17bd8f708f97cc1b776fa5"
 }

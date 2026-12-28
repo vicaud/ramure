@@ -504,3 +504,6 @@ Fermer sans attendre|Close without waiting
 Quand tu fermes Ramure, tout s’enregistre et se synchronise avant que la fenêtre se ferme|When you close Ramure, everything is saved and synced before the window closes
 Sans connexion, tes cartes restent sur le PC et partent à la prochaine ouverture|Offline, your maps stay on the PC and sync next time you open it
 Les deux : la souris change de forme entre la carte et le document, sans poignée|Both: the mouse pointer changes between the map and the document, with no handle
+Curseurs|Pointers
+De nouveaux curseurs, dessinés pour Ramure : ils changent selon ce que tu fais|New pointers, drawn for Ramure: they change with what you’re doing
+Paramètres : garder ceux de Ramure ou ceux de Windows|Settings: keep Ramure’s pointers or use the Windows ones

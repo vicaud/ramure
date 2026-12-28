@@ -1,5 +1,9 @@
 # What's new / Nouveautés
 
+## 2.12.0 (28 December 2026)
+- New pointers, drawn for Ramure: they change with what you’re doing. (De nouveaux curseurs, dessinés pour Ramure : ils changent selon ce que tu fais.)
+- Settings: keep Ramure’s pointers or use the Windows ones. (Paramètres : garder ceux de Ramure ou ceux de Windows.)
+
 ## 2.11.1 (28 December 2026)
 - Both: the mouse pointer changes between the map and the document, with no handle. (Les deux : la souris change de forme entre la carte et le document, sans poignée.)
 
