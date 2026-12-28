@@ -99,6 +99,12 @@ Pendant la question, la carte cache les cases qui donneraient la réponse. Aprè
 
 Il faut Windows 10 ou 11, 64 bits.
 
+### Sur iPhone
+
+1. Ouvre <https://ramure.habitsvic.workers.dev/app/> dans Safari.
+2. Touche Partager, puis « Sur l’écran d’accueil ».
+3. Ouvre Ramure depuis ton écran d’accueil et tape le code de ton compte : tes cartes arrivent, et restent là sans connexion.
+
 ## Questions
 
 **Est-ce vraiment gratuit ?**

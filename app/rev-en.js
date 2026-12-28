@@ -5,7 +5,7 @@
                et = 'ok' | 'part' | 'non' ; du = date à partir de laquelle la question revient
    Les deux restent hors de doc.roots : annuler une modification de la carte ne les touche pas. */
 let rvo=false,ss=null,cache=null,rvPart=null,rvAide='';
-const RVL=384,ACC='#C7603A',VERT='#5B7A1E',AMBRE='#C98A1B',COUL={ok:VERT,part:AMBRE,non:AMBRE};
+const RVL=tel?0:384,ACC='#C7603A',VERT='#5B7A1E',AMBRE='#C98A1B',COUL={ok:VERT,part:AMBRE,non:AMBRE};
 const lu=k=>{try{return localStorage['r_'+k]}catch{}};
 let rvN=[3,5,8].includes(+lu('rvn'))?+lu('rvn'):5,pastilles=lu('dots')!=='0';
 const verrou=()=>rvo&&!!ss?.q;
@@ -69,7 +69,7 @@ function question(){while(ss.i<ss.l.length&&(!qDe(ss.l[ss.i])||qDe(ss.l[ss.i]).o
   ss.q=q.id;ss.essai=0;ss.acquis=q.points.map(()=>'non');ss.rep='';ss.v=null;ss.avis=false;ss.exp=null;
   // la case interrogée cache ses sous-cases ; une case du bout cache aussi ses voisines
   let c=get(q.case);if(c&&!c.children.length&&c._p?._p)c=c._p;for(let p=c?._p;p;p=p._p)p.collapsed=false;cache=c?.id||null;render();centrer(c);ecran('question')}
-function centrer(n){if(!n||n._x===undefined)return;const z=Math.min(1.25,Math.max(.8,view.z)),k=z/view.z,x=W()/2,y=innerHeight/2;view.x=x-(x-view.x)*k;view.y=y-(y-view.y)*k;view.z=z;applyView();glide(W()/2-(n._x+n._w/2)*z,innerHeight*.4-(n._y+n._h/2)*z)}
+function centrer(n){if(!n||n._x===undefined)return;const z=Math.min(1.25,Math.max(.8,view.z)),k=z/view.z,x=W()/2,y=HE()/2;view.x=x-(x-view.x)*k;view.y=y-(y-view.y)*k;view.z=z;applyView();glide(W()/2-(n._x+n._w/2)*z,HE()*.4-(n._y+n._h/2)*z)}
 function noter(q,et,direct){const j=864e5;q.et=et;q.at=Date.now();if(et==='ok'){q.n=direct?(q.n||0)+1:0;q.du=q.at+[1,3,7,21][Math.min(3,q.n)]*j}else{q.n=0;q.du=q.at}touch();render()}
 async function valider(contre){const q=qDe(ss.q),moi=ss,rep=contre?ss.rep:$('rvrep').value.trim();if(!rep)return $('rvrep').focus();if(ss.wait)return;ss.wait=true;ss.rep=rep;$('rv').classList.add('lit');$('rv').querySelectorAll('button,textarea').forEach(b=>b.disabled=true);
   try{const r=await fond(store.ia(contre?'contester':'juger',{q:q.q,points:q.points,passage:q.passage,reponse:rep}));if(ss!==moi||ss.q!==q.id)return;

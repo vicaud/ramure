@@ -60,9 +60,18 @@ async function ia(op,b,env){
   let v;try{v=JSON.parse(s.match(/\{[\s\S]*\}/)[0])}catch{return{statut:502,error:'ia'}}
   const extrait=txt(v.extrait,200);return{points:points.map((_,i)=>['oui','partiel','non'].includes(v.points?.[i])?v.points[i]:'non'),erreur:v.erreur===true,extrait:v.erreur===true&&nu(rep).includes(nu(extrait))?extrait:''}}
 
+// ---------- la version iPhone ----------
+// ses fichiers sont ceux du dossier web/ du dépôt public ; le téléphone les garde ensuite pour lui
+const PAGES={'index.html':'text/html; charset=utf-8','en.html':'text/html; charset=utf-8','sw.js':'text/javascript; charset=utf-8','pdfjs.js':'text/javascript; charset=utf-8','manifest.webmanifest':'application/manifest+json','icone-180.png':'image/png','icone-512.png':'image/png'};
+async function page(f,v){if(!Object.hasOwn(PAGES,f))return new Response('introuvable',{status:404});const q=/^[0-9a-f]{16}$/.test(v||'')?'?v='+v:'';let r;
+  for(const b of['https://raw.githubusercontent.com/vicaud/ramure/main/web/','https://cdn.jsdelivr.net/gh/vicaud/ramure@main/web/']){try{r=await fetch(b+f+q,{cf:{cacheEverything:true,cacheTtlByStatus:{'200-299':q?86400:120,'400-599':0}}})}catch{r=null}if(r?.ok)break}
+  if(!r?.ok)return new Response('Ramure revient dans un instant.',{status:503,headers:{'content-type':'text/plain; charset=utf-8','retry-after':'30'}});
+  return new Response(r.body,{headers:{'content-type':PAGES[f],'cache-control':'no-cache','x-content-type-options':'nosniff','x-frame-options':'DENY','referrer-policy':'no-referrer'}})}
+
 export default{async fetch(req,env){try{
   const u=new URL(req.url),p=u.pathname,db=env.DB;
   if(p==='/')return new Response('Ramure');
+  if(p==='/app'||p==='/iphone')return Response.redirect(u.origin+'/app/',302);if(p.startsWith('/app/'))return page(p.slice(5)||'index.html',u.searchParams.get('v'));
   if(!p.startsWith('/v1/'))return json({error:'introuvable'},404);
   const m=/^Bearer ([0-9a-f]{32})\.([0-9a-f]{64})$/.exec(req.headers.get('authorization')||'');if(!m)return json({error:'code'},401);
   const id=m[1],auth=await sha(m[2]),acc=await db.prepare('SELECT auth,rev FROM accounts WHERE id=?').bind(id).first();

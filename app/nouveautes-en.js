@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.13.0','28 December 2026',['Ramure comes to iPhone, with the same maps and the same account','Font and style for a box: Serif, Sans, Rounded, Typewriter or Handwritten, in bold, italic or underlined','In the document, choose the font from the three-dot menu']],
 ['2.12.1','28 December 2026',['Document: a grey or black box on the map is no longer highlighted']],
 ['2.12.0','28 December 2026',['New pointers, drawn for Ramure: they change with what you’re doing','Settings: keep Ramure’s pointers or use the Windows ones']],
 ['2.11.1','28 December 2026',['Both: the mouse pointer changes between the map and the document, with no handle']],

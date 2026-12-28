@@ -101,6 +101,12 @@ While you answer, the map hides the boxes that would give it away. Afterwards, a
 
 Requires 64-bit Windows 10 or 11.
 
+### On iPhone
+
+1. Open <https://ramure.habitsvic.workers.dev/app/> in Safari.
+2. Tap Share, then "Add to Home Screen".
+3. Open Ramure from your Home Screen and type your account code: your maps arrive, and stay available offline.
+
 ## FAQ
 
 **Is it really free?**

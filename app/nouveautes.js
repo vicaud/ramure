@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.13.0','28 décembre 2026',['Ramure arrive sur iPhone, avec les mêmes cartes et le même compte','Police et style d’une case : Serif, Sans, Arrondie, Machine ou Manuscrite, en gras, italique ou souligné','Dans le document, la police se choisit dans le menu des trois points']],
 ['2.12.1','28 décembre 2026',['Document : une case grise ou noire dans la carte n’est plus surlignée']],
 ['2.12.0','28 décembre 2026',['De nouveaux curseurs, dessinés pour Ramure : ils changent selon ce que tu fais','Paramètres : garder ceux de Ramure ou ceux de Windows']],
 ['2.11.1','28 décembre 2026',['Les deux : la souris change de forme entre la carte et le document, sans poignée']],

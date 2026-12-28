@@ -1,4 +1,4 @@
-Carte modifiée sur un autre PC : les deux versions sont gardées|This map was changed on another PC: both versions are kept
+Carte modifiée sur un autre appareil : les deux versions sont gardées|This map was changed on another device: both versions are kept
 Enregistrement impossible :|Couldn’t save:
 Sans titre|Untitled
 Idée|Idea
@@ -143,9 +143,9 @@ Cette touche sert à écrire. Ajoutez Ctrl ou Alt.|This key is for typing. Add C
 » passe sur|” is now
 Synchronisé à|Synced at
 fr-FR|en-GB
-Ce compte n’existe plus. Vos cartes restent sur ce PC.|This account no longer exists. Your maps stay on this PC.
+Ce compte n’existe plus. Vos cartes restent sur cet appareil.|This account no longer exists. Your maps stay on this device.
 En attente :|Waiting:
-. Vos cartes sont sur ce PC.|. Your maps are on this PC.
+. Vos cartes sont sur cet appareil.|. Your maps are on this device.
 Synchronisation…|Syncing…
 Compte créé, vos cartes sont synchronisées.|Account created, your maps are synced.
 Impossible :|That didn’t work:
@@ -168,12 +168,12 @@ Chercher une mise à jour|Check for updates
 Compte|Account
 Code illisible|Unreadable code
 Copier|Copy
-Sur l’autre PC : Paramètres, « J’ai déjà un code ». Gardez ce code : lui seul ouvre vos cartes.|On your other PC: Settings, “I already have a code”. Keep this code safe: it’s the only thing that opens your maps.
+Sur l’autre appareil : Paramètres, « J’ai déjà un code ». Gardez ce code : lui seul ouvre vos cartes.|On your other device: Settings, “I already have a code”. Keep this code safe: it’s the only thing that opens your maps.
 Synchroniser|Sync
 Se déconnecter|Sign out
 Confirmer la suppression du compte|Confirm account deletion
 Supprimer le compte|Delete account
-Vos cartes sur tous vos PC, sans e-mail ni mot de passe.|Your maps on all your PCs, with no email or password.
+Vos cartes sur tous vos appareils, sans e-mail ni mot de passe.|Your maps on all your devices, with no email or password.
 Connexion|Sign in
 Code du compte|Account code
 Créer mon compte|Create my account
@@ -186,7 +186,7 @@ Dossier indisponible, reprise automatique :|Folder unavailable, will resume auto
 Ouvrir le dossier|Open the folder
 Utiliser plutôt OneDrive ou un dossier|Use OneDrive or a folder instead
 Code copié.|Code copied.
-Les cartes seront effacées du serveur, mais resteront sur vos PC.|Your maps will be erased from the server but will stay on your PCs.
+Les cartes seront effacées du serveur, mais resteront sur vos appareils.|Your maps will be erased from the server but will stay on your devices.
 Ajouter avant|Add before
 Ajouter après|Add after
 Nouvelle idée centrale à gauche|New central idea on the left
@@ -473,7 +473,6 @@ Google télécharge le document : Ramure l’ouvre dès qu’il arrive|Google is
 Rien n’est arrivé. Ouvre le fichier téléchargé avec Importer|Nothing arrived. Open the downloaded file with Import
 Colle le lien d’un Google Docs, d’un Google Slides ou d’un fichier de ton Drive.|Paste the link to a Google Doc, Google Slides or a file in your Drive.
 Lien du document|Document link
-Importer|Import
 Ouvrir mon Drive|Open my Drive
 Ce lien n’est pas un lien Google Drive|This isn’t a Google Drive link
 Fichier de ce PC…|File on this PC…
@@ -508,3 +507,50 @@ Curseurs|Pointers
 De nouveaux curseurs, dessinés pour Ramure : ils changent selon ce que tu fais|New pointers, drawn for Ramure: they change with what you’re doing
 Paramètres : garder ceux de Ramure ou ceux de Windows|Settings: keep Ramure’s pointers or use the Windows ones
 Document : une case grise ou noire dans la carte n’est plus surlignée|Document: a grey or black box on the map is no longer highlighted
+Souligné|Underlined
+Police et style|Font and style
+Police…|Font…
+Arrondie|Rounded
+Machine|Typewriter
+Manuscrite|Handwritten
+Déplacer vers le haut|Move up
+Déplacer vers le bas|Move down
+Même niveau|Same level
+Même liste|Same list
+Autre paragraphe|Another paragraph
+À côté|Beside
+En dessous|Below
+Au-dessus|Above
+Modifier|Edit
+Fonctions|Tools
+Que faire ensuite|What to do next
+Suivant|Next
+Retour|Back
+Partager le fichier|Share the file
+Le titre ne peut pas être supprimé|The title can’t be deleted
+Séparé|Separate
+Nouvelle|New
+Supprimer ?|Delete?
+Seulement les grandes parties|Main parts only
+Jusqu’au niveau|Down to level
+Création de l’image…|Creating the image…
+Enregistrement impossible : l’espace de Safari est plein ou bloqué|Couldn’t save: Safari’s storage is full or blocked
+Ramure sur ton iPhone|Ramure on your iPhone
+Deux gestes suffisent. Ensuite, Ramure s’ouvre comme une vraie app, même sans connexion.|Two taps are enough. Ramure then opens like a real app, even offline.
+Touche le bouton Partager de Safari. Il est parfois rangé derrière les trois points.|Tap Safari’s Share button. It is sometimes tucked behind the three dots.
+Choisis « Sur l’écran d’accueil », puis Ajouter.|Choose “Add to Home Screen”, then Add.
+Ouvre Ramure depuis ton écran d’accueil et tape ton code là-bas.|Open Ramure from your Home Screen and type your code there.
+Continuer dans le navigateur|Continue in the browser
+Retrouve tes cartes|Find your maps
+Sur ton PC : Ramure, Paramètres, Compte. Tape le même code ici, tes cartes arrivent toutes seules.|On your PC: Ramure, Settings, Account. Type the same code here and your maps arrive on their own.
+Connexion…|Connecting…
+Commencer sans compte|Start without an account
+Tes cartes sont là|Your maps are here
+Les mises à jour s’installent toutes seules.|Updates install on their own.
+Touche une case|Tap a box
+Puis une grosse touche|Then a big key
+Garde le doigt sur une case, puis glisse|Hold a box, then drag
+Ramure arrive sur iPhone, avec les mêmes cartes et le même compte|Ramure comes to iPhone, with the same maps and the same account
+Police et style d’une case : Serif, Sans, Arrondie, Machine ou Manuscrite, en gras, italique ou souligné|Font and style for a box: Serif, Sans, Rounded, Typewriter or Handwritten, in bold, italic or underlined
+Dans le document, la police se choisit dans le menu des trois points|In the document, choose the font from the three-dot menu
+Police|Font
