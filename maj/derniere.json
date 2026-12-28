@@ -1,16 +1,14 @@
 {
- "version": "2.12.0",
+ "version": "2.12.1",
  "date": "28 décembre 2026",
  "notes": [
-  "De nouveaux curseurs, dessinés pour Ramure : ils changent selon ce que tu fais",
-  "Paramètres : garder ceux de Ramure ou ceux de Windows"
+  "Document : une case grise ou noire dans la carte n’est plus surlignée"
  ],
  "notes_en": [
-  "New pointers, drawn for Ramure: they change with what you’re doing",
-  "Settings: keep Ramure’s pointers or use the Windows ones"
+  "Document: a grey or black box on the map is no longer highlighted"
  ],
  "electron": 45,
- "fichier": "ramure-2.12.0.json.gz",
- "taille": 1173601,
- "sha256": "0fb16df8beda4130006b4ed50e2ee85af1a0d8e59b17bd8f708f97cc1b776fa5"
+ "fichier": "ramure-2.12.1.json.gz",
+ "taille": 1173744,
+ "sha256": "480dc04490eb9eabbe0894084c906377abf8ef1515d2cec8ac99df9e69012721"
 }

@@ -1,5 +1,8 @@
 # What's new / Nouveautés
 
+## 2.12.1 (28 December 2026)
+- Document: a grey or black box on the map is no longer highlighted. (Document : une case grise ou noire dans la carte n’est plus surlignée.)
+
 ## 2.12.0 (28 December 2026)
 - New pointers, drawn for Ramure: they change with what you’re doing. (De nouveaux curseurs, dessinés pour Ramure : ils changent selon ce que tu fais.)
 - Settings: keep Ramure’s pointers or use the Windows ones. (Paramètres : garder ceux de Ramure ou ceux de Windows.)

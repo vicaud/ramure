@@ -67,7 +67,9 @@ function cset(o,k,t,f){const n=o.n;if(k==='n'){n.note=t;plain(f)?delete n.nf:n.n
 /* ---------- couleurs de la carte, en surlignage ----------
    Les titres reprennent la couleur de leur branche ; une case colorée à la main la garde à tous les niveaux.
    Le surlignage est peint sur un calque, derrière le texte, sans toucher au contenu. doc.dcol === false : coupé. */
-function teinteDoc(o){const n=o.n,f=n.fill&&okFill(n.fill)&&n.fill!=='none'?n.fill.slice(-7):null;if(f)return f;if(n.color)return n.color;if(!o.d||o.d>3||o.li)return null;const c=raw(n,true)||(!auto()&&baseCol!=='multi'?baseCol:null);return c&&c!==NOIR&&c!==GRIS?c:null}
+// un gris, un noir ou un blanc ne surligne pas
+const vive=c=>{const v=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return Math.max(...v)-Math.min(...v)>=24};
+function teinteDoc(o){const n=o.n,f=n.fill&&okFill(n.fill)&&n.fill!=='none'?n.fill.slice(-7):null;if(f)return vive(f)?f:null;if(n.color)return vive(n.color)?n.color:null;if(!o.d||o.d>3||o.li)return null;const c=raw(n,true)||(!auto()&&baseCol!=='multi'?baseCol:null);return c&&vive(c)?c:null}
 const fondDoc=(o,c)=>pastel(c,o.d);
 // couleur du texte d'un titre surligné : la même teinte, plus soutenue
 const encreDoc=o=>{const f=surligne(o);if(!f)return null;const c=teinteDoc(o);return teinte(c)?encre(c,f):null};

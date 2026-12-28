@@ -507,3 +507,4 @@ Les deux : la souris change de forme entre la carte et le document, sans poigné
 Curseurs|Pointers
 De nouveaux curseurs, dessinés pour Ramure : ils changent selon ce que tu fais|New pointers, drawn for Ramure: they change with what you’re doing
 Paramètres : garder ceux de Ramure ou ceux de Windows|Settings: keep Ramure’s pointers or use the Windows ones
+Document : une case grise ou noire dans la carte n’est plus surlignée|Document: a grey or black box on the map is no longer highlighted
