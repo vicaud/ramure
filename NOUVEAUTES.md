@@ -1,5 +1,10 @@
 # What's new / Nouveautés
 
+## 2.14.0 (29 December 2026)
+- Ramure now runs on Android and Linux, as well as Windows and iPhone. (Ramure existe maintenant sur Android et Linux, en plus de Windows et de l’iPhone.)
+- Everything works with no account and no internet: maps stay on the device. (Tout marche sans compte ni internet : les cartes restent sur l’appareil.)
+- Settings: save all your maps to a single file and restore them anywhere. (Paramètres : enregistrer toutes ses cartes dans un seul fichier et les reprendre ailleurs.)
+
 ## 2.13.0 (28 December 2026)
 - Ramure comes to iPhone, with the same maps and the same account: https://ramure.habitsvic.workers.dev/app/ (Ramure arrive sur iPhone, avec les mêmes cartes et le même compte.)
 - Font and style for a box: Serif, Sans, Rounded, Typewriter or Handwritten, in bold, italic or underlined. (Police et style d’une case.)

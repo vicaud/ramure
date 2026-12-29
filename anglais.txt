@@ -153,7 +153,7 @@ Multicolore|Multicolour
 Une couleur par branche|One colour per branch
 Couleur de base des branches|Default branch colour
 Apparence|Appearance
-Comme Windows|Same as Windows
+Comme le système|Same as the system
 Clair|Light
 Sombre|Dark
 Cadres autour des textes|Frames around text
@@ -475,7 +475,7 @@ Colle le lien d’un Google Docs, d’un Google Slides ou d’un fichier de ton 
 Lien du document|Document link
 Ouvrir mon Drive|Open my Drive
 Ce lien n’est pas un lien Google Drive|This isn’t a Google Drive link
-Fichier de ce PC…|File on this PC…
+Fichier de cet ordinateur…|File on this computer…
 PDF, Word, PowerPoint|PDF, Word, PowerPoint
 Google Docs ou Drive…|Google Docs or Drive…
 par lien|by link
@@ -556,3 +556,13 @@ Police|Font
 Chercher dans toutes mes cartes|Search all my maps
 Supprimé|Deleted
 Carte supprimée|Map deleted
+Système|System
+Sauvegarde|Backup
+Enregistrer toutes mes cartes|Save all my maps
+Reprendre une sauvegarde|Restore a backup
+Un seul fichier, à garder où tu veux : il passe d’un appareil à l’autre sans compte ni internet.|A single file to keep wherever you like: it moves between devices with no account and no internet.
+Tes cartes sont déjà toutes là|All your maps are already here
+Ramure existe maintenant sur Android et Linux, en plus de Windows et de l’iPhone|Ramure now runs on Android and Linux, as well as Windows and iPhone
+Tout marche sans compte ni internet : les cartes restent sur l’appareil|Everything works with no account and no internet: maps stay on the device
+Paramètres : enregistrer toutes ses cartes dans un seul fichier et les reprendre ailleurs|Settings: save all your maps to a single file and restore them anywhere
+29 décembre 2026|29 December 2026

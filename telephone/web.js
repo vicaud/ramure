@@ -4,7 +4,8 @@
 (()=>{
 /* ---------- petit système de fichiers ----------
    sync.js et compte.js travaillent sur des fichiers : on leur en donne, gardés en mémoire et recopiés dans IndexedDB */
-const fenetre=window.open.bind(window),F=new Map(),sale=new Set();let base=null,prevu=false;
+// l'application Android prête quelques fonctions du téléphone : partager, copier, la couleur des barres
+const natif=window.RamureNatif,fenetre=window.open.bind(window),F=new Map(),sale=new Set();let base=null,prevu=false;
 const ouvrir=()=>new Promise((ok,non)=>{const r=indexedDB.open('ramure',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>non(r.error)});
 const charger=()=>new Promise((ok,non)=>{const t=base.transaction('f').objectStore('f'),k=t.getAllKeys(),v=t.getAll();v.onsuccess=()=>{k.result.forEach((x,i)=>F.set(x,v.result[i]));ok()};v.onerror=()=>non(v.error)});
 // tout ce qui change dans un même geste est écrit d'un bloc
@@ -69,7 +70,7 @@ const api={VERSION:'/*VERSION*/',
   async compte(op,arg){let created=false;if(op==='create'){const c=compte.newCode();await compte.create(c);await sortir();cfg.compte=c;saveCfg();created=true;await lancer()}
     else if(op==='login'){const c=compte.norm(arg);if(!c)throw Error('ce code n’est pas complet ou contient une erreur');await compte.check(c);await sortir();cfg.compte=c;saveCfg();await lancer()}
     else if(op==='now')await lancer();else if(op==='logout'){await lancer();await sortir()}else if(op==='delete'){if(code())await compte.remove(code());await sortir()}return{...info(),created}},
-  lien(u){if(/^(https?:\/\/|mailto:)/i.test(u))fenetre(u,'_blank','noopener')},places:()=>[],theme(){},copy:async b=>navigator.clipboard.write([new ClipboardItem({'image/png':new Blob([b],{type:'image/png'})})]),
+  lien(u){if(/^(https?:\/\/|mailto:)/i.test(u))fenetre(u,'_blank','noopener')},places:()=>[],theme(d){natif?.theme(!!d)},copy:async b=>navigator.clipboard.write([new ClipboardItem({'image/png':new Blob([b],{type:'image/png'})})]),
   maj:async()=>({version:api.VERSION,etat:'a-jour',notes:[]}),onMaj(){},onFerme(){},quitter(){},onState:f=>suivi.etat.push(f),onChange:f=>suivi.change.push(f),maintenant:()=>plan(150),vider,
   langue(v){if(v===undefined)return localStorage.r_langue||'';v?localStorage.r_langue=v:delete localStorage.r_langue;location.replace(voulue()==='en'?'en.html':'index.html')}};
 const voulue=()=>{let l;try{l=localStorage.r_langue}catch{}return l||(/^fr/i.test(navigator.language)?'fr':'en')};
@@ -80,10 +81,10 @@ async function demarrer(){try{if(voulue()!==document.documentElement.lang&&!/[?&
   if(navigator.locks){const libre=await new Promise(ok=>navigator.locks.request('ramure',{ifAvailable:true},l=>{ok(!!l);if(l)return new Promise(()=>{})}));if(!libre){document.getElementById('attente').textContent=document.documentElement.lang==='en'?'Ramure is already open in another tab. Close it, then reload this page.':'Ramure est déjà ouvert dans un autre onglet. Ferme-le, puis recharge cette page.';return}}
   try{base=await ouvrir();await charger();navigator.storage?.persist?.()}catch(e){console.warn(e);base=null}
   try{cfg={...cfg,...JSON.parse(F.get('reglages.json')||'{}')}}catch{}
-  window.api=api;const s=document.createElement('script');s.textContent=document.getElementById('code').textContent;document.body.append(s);document.getElementById('attente').remove();
+  window.api=api;const s=document.createElement('script');s.textContent=document.getElementById('code').textContent;document.body.append(s);document.getElementById('attente').remove();if(window.TEL?.pret)natif?.pret();
   plan(300);setInterval(()=>{if(!document.hidden)plan(0)},25000);addEventListener('online',()=>plan(300));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)return plan(150);window.toutEnregistrer?.();vider();clearTimeout(timer);lancer()});addEventListener('pagehide',()=>{window.toutEnregistrer?.();vider()});
-  if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{let cache_=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){cache_=Date.now();return}r.update().catch(()=>{});
+  if(!natif&&'serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{let cache_=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){cache_=Date.now();return}r.update().catch(()=>{});
       // une nouvelle version est là : elle s'ouvre au retour d'une vraie absence, jamais pendant qu'on écrit
       if(api.neuve&&Date.now()-cache_>6e5&&!window.TEL?.occupe())location.reload()})}).catch(()=>{});
   navigator.serviceWorker?.addEventListener('controllerchange',()=>{if(api.controle)api.neuve=true;api.controle=true});api.controle=!!navigator.serviceWorker?.controller}

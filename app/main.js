@@ -109,7 +109,7 @@ ipcMain.handle('pdf',async(_e,{svg,html,suite,name,to})=>{try{
 app.whenReady().then(()=>{
   if(maj){setTimeout(maj.chercher,6000);setInterval(maj.chercher,216e5)}
   loadCfg();run();sonde();setInterval(()=>{if(!cfg.compte||win?.isFocused()||Date.now()-last>120000)run()},25000);
-  win=new BrowserWindow({width:1280,height:820,minWidth:640,minHeight:440,show:false,title:'Ramure',
+  win=new BrowserWindow({width:1280,height:820,minWidth:640,minHeight:440,show:false,title:'Ramure',...(process.platform==='linux'?{icon:path.join(__dirname,'icon.png')}:{}),
     backgroundColor:nativeTheme.shouldUseDarkColors?'#18191b':'#fbfbfa',autoHideMenuBar:true,
     titleBarStyle:'hidden',titleBarOverlay:{color:'#00000000',symbolColor:'#6d6f73',height:44},
     webPreferences:{preload:path.join(__dirname,'preload.js'),contextIsolation:true,sandbox:true,spellcheck:false}});

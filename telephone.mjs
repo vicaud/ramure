@@ -15,4 +15,7 @@ const P={};for(const l of['fr','en']){const s=l==='en'?'-en':'',js=f=>fs.existsS
 <script type="text/plain" id="code">${code}</script><script>${web}</script></body></html>`}
 const E=createHash('sha256').update(P.fr('')+P.en('')+W('sw.js')+W('manifest.webmanifest')+A('pdfjs.js')).digest('hex').slice(0,16);
 const put=(f,x)=>fs.writeFileSync(path.join(out,f),x);put('index.html',P.fr(E));put('en.html',P.en(E));put('sw.js',W('sw.js').replace('/*EMPREINTE*/',E));put('manifest.webmanifest',W('manifest.webmanifest'));put('pdfjs.js',A('pdfjs.js'));for(const i of['icone-180.png','icone-512.png'])fs.copyFileSync('telephone/'+i,path.join(out,i));
+// l'annonce que lit l'application Android ; son numéro ne monte que si une page a changé
+const F={};for(const f of['index.html','en.html','pdfjs.js','icone-180.png'])F[f]=createHash('sha256').update(fs.readFileSync(path.join(out,f))).digest('hex');let av={n:0};try{av=JSON.parse(fs.readFileSync(path.join(out,'android.json'),'utf8'))}catch{}
+if(JSON.stringify(av.fichiers)!==JSON.stringify(F))put('android.json',JSON.stringify({n:Math.floor(Date.now()/1000),version:v,fichiers:F},null,1)+'\n');
 console.log(v,E,fs.statSync(path.join(out,'index.html')).size,'octets');

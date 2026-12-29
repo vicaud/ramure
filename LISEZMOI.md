@@ -99,6 +99,22 @@ Pendant la question, la carte cache les cases qui donneraient la réponse. Aprè
 
 Il faut Windows 10 ou 11, 64 bits.
 
+### Sur Linux
+
+- Toutes distributions : télécharge [Ramure.AppImage](https://github.com/vicaud/ramure/releases/latest/download/Ramure.AppImage), rends-le exécutable (`chmod +x Ramure.AppImage`), puis ouvre-le.
+- Debian, Ubuntu, Mint : télécharge [Ramure.deb](https://github.com/vicaud/ramure/releases/latest/download/Ramure.deb), puis `sudo apt install ./Ramure.deb`.
+
+### Sur Android
+
+1. Télécharge [Ramure.apk](https://github.com/vicaud/ramure/releases/latest/download/Ramure.apk) sur ton téléphone et ouvre-le.
+2. Android demande l’autorisation d’installer une application hors du Play Store : accepte-la pour ton navigateur.
+
+Il faut Android 8 ou plus. Les pages sont dans l’application : elle marche sans internet dès la première ouverture.
+
+### Sans aucun serveur
+
+Sur Windows, Linux et Android, Ramure n’a besoin ni de compte ni d’internet. Pour passer tes cartes sur un autre appareil : Paramètres, « Enregistrer toutes mes cartes », puis « Reprendre une sauvegarde » sur l’autre. Seuls le compte, facultatif, et les questions de révision utilisent un serveur.
+
 ### Sur iPhone
 
 1. Ouvre <https://ramure.habitsvic.workers.dev/app/> dans Safari.

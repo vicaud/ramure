@@ -7,6 +7,8 @@
   "maj": "node traduire.mjs && node publier.mjs && node telephone.mjs",
   "paquet": "node pack.mjs",
   "installateur": "node pack.mjs && makensis -V2 setup.nsi",
+  "linux": "node linux.mjs",
+  "android": "bash android.sh",
   "anglais": "node traduire.mjs"
  },
  "devDependencies": {

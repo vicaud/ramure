@@ -17,7 +17,11 @@ const rvH=()=>Math.round(HT()*.6);
 const bas=()=>rvo?Math.max(rvH()+clv):editing||ecrit||surPave()?Math.max(K,clv):clv;
 window.TEL.h=()=>HT()-bas();window.TEL.occupe=()=>!!editing||ecrit||rvo||saisie();
 function poser_(){const s=racineCSS.style,on=surPave(),b=document.body.classList;s.setProperty('--ht',HT()+'px');s.setProperty('--h',K+'px');s.setProperty('--b',(vue==='doc'&&saisie()&&!ecrit?clv:bas())+'px');s.setProperty('--k2',clv+'px');s.setProperty('--rv',Math.min(rvH(),HT()-clv-70)+'px');pav.classList.toggle('on',on);pav.inert=!on;b.toggle('pose',on||!!editing||ecrit);b.toggle('clavier',clv>0||!!editing||ecrit);const d=vue==='doc',t=d?'Sommaire':'Tout voir';if(btout.textContent!==t)btout.textContent=t;btout.classList.toggle('non',d&&(on||saisie()||dl.filter(auSom).length<4))}
-function mesure(){if(!vv)return;const k=Math.max(0,Math.round(HT()-vv.height*vv.scale)),av=clv;clv=k>120?k:0;if(clv>180&&clv<HT()*.65&&(editing||ecrit)&&clv!==K){K=clv;pref('clav',K)}if(av!==clv){poser_();if(editing)reveal();else if(ecrit)voirBloc();else if(!clv)pave()}if(scrollY||document.body.scrollTop)scrollTo(0,0)}
+let natifK=0;window.TEL.clavier=n=>{natifK=n;mesure()};
+// retour d'Android : ferme ce qui est ouvert, une chose à la fois
+window.TEL.retour=()=>{if($('part').classList.contains('on'))$('part').classList.remove('on');else if(!pop.hidden)closePop();else if(!$('help').hidden){$('help').hidden=true;poser_()}else if(!$('set').hidden){$('set').hidden=true;poser_()}else if(rond.classList.contains('on'))deplie(false);else if(bib.classList.contains('on'))biblio(false);else if($('cherche').classList.contains('on'))search(false);else if(rvo)fermerRev();else if(editing)commit();else if(ecrit)finDoc();else if(surPave())style?(style='',pave()):OUT.ranger();else return false;return true};
+function mesure(){if(!vv)return;const k=window.RamureNatif?natifK:Math.max(0,Math.round(HT()-vv.height*vv.scale)),av=clv;clv=k>120?k:0;if(clv>180&&clv<HT()*.65&&(editing||ecrit)&&clv!==K){K=clv;pref('clav',K)}if(av!==clv){// Android peut ranger son clavier sans quitter la case : on termine alors l'écriture
+    if(av&&!clv&&/Android/.test(navigator.userAgent)&&saisie())return document.activeElement.blur();poser_();if(editing)reveal();else if(ecrit)voirBloc();else if(!clv)pave()}if(scrollY||document.body.scrollTop)scrollTo(0,0)}
 vv?.addEventListener('resize',mesure);vv?.addEventListener('scroll',()=>{if(saisie())scrollTo(0,0)});cv.addEventListener('scroll',()=>{cv.scrollTop=cv.scrollLeft=0});
 let ht0=HT(),larg0=innerWidth;addEventListener('resize',()=>{if(HT()===ht0&&innerWidth===larg0)return;const tourne=innerWidth!==larg0;ht0=HT();larg0=innerWidth;if(tourne)K=Math.round(Math.min(340,HT()*.45));poser_();if(vue==='carte'&&!editing)get(sel)?reveal():fit()});
 
@@ -58,7 +62,8 @@ let vide=0;
 cv.onclick=()=>{const q=g;if(!q||q.bouge||P.size)return;g=null;if(verrou())return;const was=sel,enc=!!editing;if(enc)commit();if(q.a&&!enc){const d=q.a.dataset;if(d.task&&get(d.task))return task(d.task);if(d.note&&get(d.note))return note(d.note);if(d.fold&&get(d.fold)){fold(d.fold);sel=d.fold;render();return}}
   const n=get(q.id);if(!n){if(enc)return;const t=Date.now(),deux=t-vide<330;vide=t;if(deux)return voir();select(null);return}if(!enc&&was===n.id&&!rvo)return edit(n.id,{end:true});select(n.id)};
 for(const t of['gesturestart','gesturechange'])addEventListener(t,e=>e.preventDefault(),{passive:false});
-ed.setAttribute('enterkeyhint','done');ed.setAttribute('autocapitalize','sentences');
+// certains claviers Android n'envoient pas la touche Entrée, seulement le saut de ligne
+ed.addEventListener('beforeinput',e=>{if(e.inputType==='insertLineBreak'||e.inputType==='insertParagraph'){e.preventDefault();commit()}});ed.setAttribute('enterkeyhint','done');ed.setAttribute('autocapitalize','sentences');
 edit=(f=>(id,o={})=>{const n=get(id);f(id,o);if(n)poser_()})(edit);commit=(f=>()=>{const e=!!editing;f();if(e)pave()})(commit);
 
 /* ---------- ajouter une case ---------- */
@@ -194,10 +199,11 @@ addEventListener('focusin',()=>poser_());addEventListener('focusout',()=>setTime
 const nomF=()=>nameOf(doc).replace(/[\\/:*?"<>|]/g,' ').trim().slice(0,80)||'Carte';
 async function partager(b,nom){const f=new File([b],nom,{type:b.type||'application/octet-stream'}),boite_=$('part'),envoi=()=>navigator.share({files:[f]});
   $('toast').classList.remove('show');const simple=()=>{const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=nom;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)};
+  if(window.RamureNatif){const r=new FileReader();r.onload=()=>{if(!RamureNatif.partager(r.result.slice(r.result.indexOf(',')+1),nom,f.type))toast('Export impossible')};return r.readAsDataURL(b)}
   if(!navigator.canShare?.({files:[f]}))return simple();
   // le fichier est prêt : un dernier toucher ouvre la feuille, Safari l'exige quand la préparation a duré
   boite_.querySelector('b').textContent=nom;boite_.classList.add('on');const fermer=()=>boite_.classList.remove('on');boite_.onclick=e=>{if(e.target===boite_||e.target.closest('[data-x]'))fermer()};boite_.querySelector('.go').onclick=async()=>{try{await envoi();fermer()}catch(e){if(e.name!=='AbortError'){fermer();simple()}}}}
-down=(data,type,ext)=>partager(data instanceof Blob?data:new Blob([data],{type}),nomF()+'.'+ext);
+down=(data,type,ext,nom)=>partager(data instanceof Blob?data:new Blob([data],{type}),(nom||nomF())+'.'+ext);
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 // les polices d'un SVG n'arrivent qu'au second dessin dans Safari
 async function imageDe(svg,max){const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await i.decode().catch(()=>new Promise((r,x)=>{i.onload=r;i.onerror=x}));const k=Math.min(3,max/Math.max(i.width,i.height),Math.sqrt(15e6/(i.width*i.height))),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const x=c.getContext('2d');x.drawImage(i,0,0,c.width,c.height);await pause(350);x.clearRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return{c,w:i.width,h:i.height}}
@@ -231,7 +237,7 @@ store.panne=()=>toast('Enregistrement impossible : l’espace de Safari est plei
 
 /* ---------- premier lancement ---------- */
 {const s=document.createElement('div');s.style.cssText='position:fixed;height:env(safe-area-inset-top);visibility:hidden';document.body.append(s);racineCSS.style.setProperty('--sat',s.offsetHeight+'px');s.remove()}
-const installee=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+const installee=window.RamureNatif||matchMedia('(display-mode:standalone)').matches||navigator.standalone;
 // premier lancement : seulement le code, le reste attend
 function connexion(){const c=$('help').firstElementChild;rec=null;$('help').hidden=false;c.innerHTML='<h2>Retrouve tes cartes</h2><p>Sur ton PC : Ramure, Paramètres, Compte. Tape le même code ici, tes cartes arrivent toutes seules.</p><form class="cnx"><input placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="24" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-label="Code du compte"><p class="st" role="status"></p><button class="go">Connexion</button><button type="button" class="go2">Commencer sans compte</button></form>';
   const f=c.querySelector('form'),i=f.querySelector('input'),st_=f.querySelector('.st'),go=f.querySelector('.go'),fin=()=>{i.blur();$('help').hidden=true;poser_()};f.querySelector('.go2').onclick=fin;
@@ -240,3 +246,4 @@ function connexion(){const c=$('help').firstElementChild;rec=null;$('help').hidd
   f.onsubmit=async e=>{e.preventDefault();if(go.disabled)return;go.disabled=true;st_.textContent='Connexion…';await pause(60);try{S=await store.compte('login',i.value);fin();toast('Tes cartes sont là')}catch(x){st_.textContent=phrase(x.message)}go.disabled=false}}
 async function accueil(){poser_();if(!pref('accueil')){pref('accueil','1');const s=await store.sync();if(!s.compte)connexion()}}
 if(!installee&&!pref('ici')){const e=pousse('installe',`<img src="icone-180.png" alt=""><h1>Ramure sur ton iPhone</h1><p>Deux gestes suffisent. Ensuite, Ramure s’ouvre comme une vraie app, même sans connexion.</p><ol><li><svg viewBox="0 0 24 24">${I.share}</svg><span>Touche le bouton Partager de Safari. Il est parfois rangé derrière les trois points.</span></li><li><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/></svg><span>Choisis « Sur l’écran d’accueil », puis Ajouter.</span></li><li><svg viewBox="0 0 24 24"><rect x="6" y="2.500" width="12" height="19" rx="3"/><path d="M10.500 5h3"/></svg><span>Ouvre Ramure depuis ton écran d’accueil et tape ton code là-bas.</span></li></ol><button>Continuer dans le navigateur</button>`);e.querySelector('button').onclick=()=>{pref('ici','1');e.remove();accueil()}}else setTimeout(accueil,700);
+window.TEL.pret=true;if(window.RamureNatif)window.TEL.clavier(RamureNatif.hauteur());

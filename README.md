@@ -101,6 +101,22 @@ While you answer, the map hides the boxes that would give it away. Afterwards, a
 
 Requires 64-bit Windows 10 or 11.
 
+### On Linux
+
+- Any distribution: download [Ramure.AppImage](https://github.com/vicaud/ramure/releases/latest/download/Ramure.AppImage), make it executable (`chmod +x Ramure.AppImage`), then open it.
+- Debian, Ubuntu, Mint: download [Ramure.deb](https://github.com/vicaud/ramure/releases/latest/download/Ramure.deb), then `sudo apt install ./Ramure.deb`.
+
+### On Android
+
+1. Download [Ramure.apk](https://github.com/vicaud/ramure/releases/latest/download/Ramure.apk) on your phone and open it.
+2. Android asks for permission to install an app from outside the Play Store: accept it for your browser.
+
+Requires Android 8 or later. The pages ship inside the app, so it works without internet from the first launch.
+
+### Without any server
+
+On Windows, Linux and Android, Ramure needs no account and no internet. To move your maps to another device, use Settings, "Save all my maps", then "Restore a backup" on the other one. Only the optional account and the study questions use a server.
+
 ### On iPhone
 
 1. Open <https://ramure.habitsvic.workers.dev/app/> in Safari.

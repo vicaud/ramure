@@ -4,3 +4,9 @@ dl/
 *.exe
 *.ramure
 node_modules
+*.AppImage
+*.deb
+*.jks
+mdp.txt
+/Ramure.apk
+/android/essai/
