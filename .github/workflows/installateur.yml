@@ -5,7 +5,7 @@ on:
   push:
     tags: ['v*']
     branches: [main]
-    paths: ['app/package.json', 'livraison/**', 'linux.mjs', '.github/workflows/installateur.yml']
+    paths: ['app/package.json', 'TELECHARGER.md', 'livraison/**', 'linux.mjs', '.github/workflows/installateur.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -32,7 +32,9 @@ jobs:
           V=v$(node -p "require('./app/package.json').version")
           cp livraison/Ramure.apk .
           sha256sum Ramure-Installation.exe Ramure.AppImage Ramure.deb Ramure.apk | tee empreintes.txt
-          gh release create "$V" Ramure-Installation.exe Ramure.AppImage Ramure.deb Ramure.apk empreintes.txt --target "$GITHUB_SHA" --title "Ramure ${V#v}" --notes-file NOUVEAUTES.md || gh release upload "$V" Ramure-Installation.exe Ramure.AppImage Ramure.deb Ramure.apk empreintes.txt --clobber
+          # chaque version commence par « comment la télécharger », puis dit ce qui change
+          { cat TELECHARGER.md; echo; echo "# Nouveautés / What's new"; echo; awk '/^## /{n++} n==1' NOUVEAUTES.md; } > notes.md
+          gh release create "$V" Ramure-Installation.exe Ramure.AppImage Ramure.deb Ramure.apk empreintes.txt --target "$GITHUB_SHA" --title "Ramure ${V#v}" --notes-file notes.md || { gh release upload "$V" Ramure-Installation.exe Ramure.AppImage Ramure.deb Ramure.apk empreintes.txt --clobber && gh release edit "$V" --notes-file notes.md --latest; }
   android:
     runs-on: ubuntu-latest
     steps:

@@ -6,6 +6,6 @@
 4. Lancer `npm run maj` : le dossier `maj/` reçoit le paquet et son annonce, et `web/` la version iPhone (`telephone.mjs`).
 5. Envoyer le tout sur `main`. Chaque Ramure ouvert le trouve en quelques heures, ou tout de suite avec « Chercher une mise à jour ».
 
-L’installateur ne change que si la version d’Electron change : ajouter alors l’étiquette `v3.0.0` (par exemple), et GitHub le fabrique.
+GitHub fabrique alors tout seul les fichiers Windows, Linux et Android de la nouvelle version, avec en tête le tableau de `TELECHARGER.md`. Si un appareil s’ajoute, le mettre dans `TELECHARGER.md`, `README.md` et `LISEZMOI.md`.
 
 Une mise à jour qui ne s’ouvre pas deux fois de suite est écartée toute seule, et la version de l’installateur revient.

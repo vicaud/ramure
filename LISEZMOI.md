@@ -5,7 +5,7 @@
 <h3 align="center">La prise de notes, révolutionnée : vois tout ton cours, puis prouve que tu l’as compris.</h3>
 
 <p align="center">
-<a href="https://github.com/vicaud/ramure/releases/latest"><b>Télécharger pour Windows</b></a> &nbsp;·&nbsp;
+<a href="#télécharger"><b>Télécharger</b></a> &nbsp;·&nbsp;
 <a href="#en-30-secondes">Voir la vidéo</a> &nbsp;·&nbsp;
 <a href="#réviser">Réviser</a> &nbsp;·&nbsp;
 <a href="#questions">Questions</a>
@@ -16,6 +16,18 @@ Un cours est un réseau d’idées. Un cahier l’aplatit en lignes. **Ramure lu
 Et surtout, Ramure ne s’arrête pas à la prise de notes. Il lit ton cours, te pose les questions qui comptent, et ne valide pas une réponse floue.
 
 C’est gratuit, sans publicité, et il n’y a rien d’autre à installer.
+
+## Télécharger
+
+| Ton appareil | À télécharger | Ensuite |
+|---|---|---|
+| **Windows** 10 ou 11 | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Ramure-Installation.exe)** | Ouvre le fichier. Si un écran bleu apparaît : « Informations complémentaires », puis « Exécuter quand même ». |
+| **iPhone, iPad** | **[Ouvrir dans Safari](https://ramure.habitsvic.workers.dev/app/)** | Touche Partager, puis « Sur l’écran d’accueil ». Ouvre Ramure depuis ton écran d’accueil. |
+| **Android** 8 ou plus | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Ramure.apk)** | Ouvre le fichier sur ton téléphone et accepte l’installation. |
+| **Linux** (Ubuntu, Debian, Mint) | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Ramure.deb)** | Ouvre le fichier et choisis Installer. |
+| **Linux** (les autres) | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Ramure.AppImage)** | Clic droit, Propriétés, autorise l’exécution, puis ouvre le fichier. |
+
+Gratuit, et sans compte obligatoire. Pour retrouver les mêmes cartes partout, crée un compte dans les Paramètres et tape son code sur tes autres appareils.
 
 ## En 30 secondes
 
@@ -71,7 +83,7 @@ Pendant la question, la carte cache les cases qui donneraient la réponse. Aprè
 | **Niveaux** | plier tout un chapitre à la profondeur voulue |
 | **Coloration intelligente** | une couleur par grande partie, reprise en surlignage dans le document |
 | **Collage intelligent** | colle un cours depuis Word, Google Docs, Notion ou une page web : titres, listes, cases à cocher et tableaux sont gardés |
-| **Import** | PDF, Word, PowerPoint, OpenDocument, Google Docs et Drive, avec leur mise en page. Les fichiers sont lus sur ton PC |
+| **Import** | PDF, Word, PowerPoint, OpenDocument, Google Docs et Drive, avec leur mise en page. Les fichiers sont lus sur ton appareil |
 | **Numérotation** | I. A. 1. automatique, tapée à la main ou masquée |
 | **Mise en forme** | couleurs, fonds, tailles libres, gras, surlignage, liens |
 | **Contenu** | notes, tâches, tableaux |
@@ -91,52 +103,25 @@ Pendant la question, la carte cache les cases qui donneraient la réponse. Aprè
 <img src="images/sombre.png" alt="La même application en mode sombre">
 </details>
 
-## Installer
-
-1. Télécharge `Ramure-Installation.exe` dans la [dernière version](https://github.com/vicaud/ramure/releases/latest).
-2. Ouvre-le. Si Windows affiche un écran bleu, choisis « Informations complémentaires », puis « Exécuter quand même » : l’application n’a pas de signature payante.
-3. Ensuite, Ramure se met à jour tout seul.
-
-Il faut Windows 10 ou 11, 64 bits.
-
-### Sur Linux
-
-- Toutes distributions : télécharge [Ramure.AppImage](https://github.com/vicaud/ramure/releases/latest/download/Ramure.AppImage), rends-le exécutable (`chmod +x Ramure.AppImage`), puis ouvre-le.
-- Debian, Ubuntu, Mint : télécharge [Ramure.deb](https://github.com/vicaud/ramure/releases/latest/download/Ramure.deb), puis `sudo apt install ./Ramure.deb`.
-
-### Sur Android
-
-1. Télécharge [Ramure.apk](https://github.com/vicaud/ramure/releases/latest/download/Ramure.apk) sur ton téléphone et ouvre-le.
-2. Android demande l’autorisation d’installer une application hors du Play Store : accepte-la pour ton navigateur.
-
-Il faut Android 8 ou plus. Les pages sont dans l’application : elle marche sans internet dès la première ouverture.
-
-### Sans aucun serveur
-
-Sur Windows, Linux et Android, Ramure n’a besoin ni de compte ni d’internet. Pour passer tes cartes sur un autre appareil : Paramètres, « Enregistrer toutes mes cartes », puis « Reprendre une sauvegarde » sur l’autre. Seuls le compte, facultatif, et les questions de révision utilisent un serveur.
-
-### Sur iPhone
-
-1. Ouvre <https://ramure.habitsvic.workers.dev/app/> dans Safari.
-2. Touche Partager, puis « Sur l’écran d’accueil ».
-3. Ouvre Ramure depuis ton écran d’accueil et tape le code de ton compte : tes cartes arrivent, et restent là sans connexion.
-
 ## Questions
 
 **Est-ce vraiment gratuit ?**
 Oui. Les questions utilisent l’offre gratuite de Cloudflare, partagée entre tout le monde. Si la limite du jour est atteinte, elles reviennent dans la nuit. Tout le reste marche sans limite.
 
 **Où sont mes cartes ?**
-Sur ton PC, dans `Documents\Ramure`. Avec un compte, elles sont aussi chiffrées sur ton ordinateur avant d’être envoyées : le serveur ne peut pas les lire.
+Sur ton appareil. Sur un ordinateur, elles sont dans `Documents/Ramure`. Avec un compte, elles sont aussi chiffrées avant d’être envoyées : le serveur ne peut pas les lire.
 
 **Et pendant une révision ?**
 Le passage étudié et ta réponse sont envoyés en clair à l’IA, le temps de la question. Le serveur de Ramure ne les enregistre pas.
 
 **Et si je perds mon code ?**
-Il ne peut pas être retrouvé. Il reste affiché dans les Paramètres d’un PC déjà connecté.
+Il ne peut pas être retrouvé. Il reste affiché dans les Paramètres d’un appareil déjà connecté.
 
 **Faut-il Internet ?**
-Seulement pour réviser, synchroniser et mettre à jour.
+Seulement pour réviser, synchroniser et mettre à jour. Sans compte, les Paramètres peuvent enregistrer toutes tes cartes dans un seul fichier, à reprendre sur un autre appareil.
+
+**Et sur Mac ?**
+Il n’y a pas encore d’application pour Mac.
 
 ## Pour les curieux
 

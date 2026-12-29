@@ -5,7 +5,7 @@
 <h3 align="center">Note-taking, reinvented: see your whole course, then prove you understand it.</h3>
 
 <p align="center">
-<a href="https://github.com/vicaud/ramure/releases/latest"><b>Download for Windows</b></a> &nbsp;·&nbsp;
+<a href="#download"><b>Download</b></a> &nbsp;·&nbsp;
 <a href="#in-30-seconds">Watch the demo</a> &nbsp;·&nbsp;
 <a href="#study">Study</a> &nbsp;·&nbsp;
 <a href="#faq">FAQ</a>
@@ -17,7 +17,19 @@ It doesn't stop at taking notes, either. Ramure reads your course, asks you the 
 
 It's free, has no ads, and needs nothing else installed.
 
-Ramure speaks English and French, and follows your Windows language.
+Ramure speaks English and French, and follows your device's language.
+
+## Download
+
+| Your device | Download | Then |
+|---|---|---|
+| **Windows** 10 or 11 | **[Download](https://github.com/vicaud/ramure/releases/latest/download/Ramure-Installation.exe)** | Open the file. If a blue screen appears: "More info", then "Run anyway". |
+| **iPhone, iPad** | **[Open in Safari](https://ramure.habitsvic.workers.dev/app/)** | Tap Share, then "Add to Home Screen". Open Ramure from your Home Screen. |
+| **Android** 8 or later | **[Download](https://github.com/vicaud/ramure/releases/latest/download/Ramure.apk)** | Open the file on your phone and accept the installation. |
+| **Linux** (Ubuntu, Debian, Mint) | **[Download](https://github.com/vicaud/ramure/releases/latest/download/Ramure.deb)** | Open the file and choose Install. |
+| **Linux** (any other) | **[Download](https://github.com/vicaud/ramure/releases/latest/download/Ramure.AppImage)** | Right-click, Properties, allow it to run, then open the file. |
+
+Free, no account needed. To find the same maps on all your devices, create an account in Settings and type its code on the others.
 
 ## In 30 seconds
 
@@ -73,7 +85,7 @@ While you answer, the map hides the boxes that would give it away. Afterwards, a
 | **Levels** | fold a whole chapter to the depth you want |
 | **Smart colours** | one colour per main section, also used to highlight headings in the document |
 | **Smart paste** | paste a course from Word, Google Docs, Notion or a web page: headings, lists, checkboxes and tables are kept |
-| **Import** | PDF, Word, PowerPoint, OpenDocument, Google Docs and Drive, with their layout. Files are read on your PC |
+| **Import** | PDF, Word, PowerPoint, OpenDocument, Google Docs and Drive, with their layout. Files are read on your device |
 | **Numbering** | automatic I. A. 1., typed by hand, or hidden |
 | **Formatting** | colours, fills, any text size, bold, highlights, links |
 | **Content** | notes, tasks, tables |
@@ -81,7 +93,7 @@ While you answer, the map hides the boxes that would give it away. Afterwards, a
 | **Export** | PDF, PNG, SVG, Word, Markdown, OPML, plain text |
 | **Import** | Markdown, plain text, OPML |
 | **History** | go back to an earlier version of a map |
-| **Several PCs** | one personal code, no email or password |
+| **Several devices** | one personal code, no email or password |
 | **Shortcuts** | all customisable |
 | **Sound** | a soft click when you create a box, on or off |
 | **Languages** | English and French |
@@ -93,36 +105,6 @@ While you answer, the map hides the boxes that would give it away. Afterwards, a
 <img src="images/sombre-en.png" alt="The same app in dark mode">
 </details>
 
-## Install
-
-1. Download `Ramure-Installation.exe` from the [latest release](https://github.com/vicaud/ramure/releases/latest).
-2. Open it. If Windows shows a blue warning, choose "More info", then "Run anyway". The app doesn't have a paid signature.
-3. From then on, Ramure keeps itself up to date.
-
-Requires 64-bit Windows 10 or 11.
-
-### On Linux
-
-- Any distribution: download [Ramure.AppImage](https://github.com/vicaud/ramure/releases/latest/download/Ramure.AppImage), make it executable (`chmod +x Ramure.AppImage`), then open it.
-- Debian, Ubuntu, Mint: download [Ramure.deb](https://github.com/vicaud/ramure/releases/latest/download/Ramure.deb), then `sudo apt install ./Ramure.deb`.
-
-### On Android
-
-1. Download [Ramure.apk](https://github.com/vicaud/ramure/releases/latest/download/Ramure.apk) on your phone and open it.
-2. Android asks for permission to install an app from outside the Play Store: accept it for your browser.
-
-Requires Android 8 or later. The pages ship inside the app, so it works without internet from the first launch.
-
-### Without any server
-
-On Windows, Linux and Android, Ramure needs no account and no internet. To move your maps to another device, use Settings, "Save all my maps", then "Restore a backup" on the other one. Only the optional account and the study questions use a server.
-
-### On iPhone
-
-1. Open <https://ramure.habitsvic.workers.dev/app/> in Safari.
-2. Tap Share, then "Add to Home Screen".
-3. Open Ramure from your Home Screen and type your account code: your maps arrive, and stay available offline.
-
 ## FAQ
 
 **Is it really free?**
@@ -132,16 +114,19 @@ Yes. The questions run on Cloudflare's free tier, which all users share. If the 
 The app is in English and French. Questions are written in the language of your course, as long as it's one of those two.
 
 **Where are my maps?**
-On your PC, in `Documents\Ramure`. If you create an account, they are also encrypted on your computer before being uploaded, so the server can't read them.
+On your device. On a computer, they are in `Documents/Ramure`. If you create an account, they are also encrypted before being uploaded, so the server can't read them.
 
 **What about during a study session?**
 The passage you're studying and your answer are sent to the AI, which has to be able to read them. Ramure's server doesn't store them.
 
 **What if I lose my code?**
-It can't be recovered. It stays visible in Settings on any PC that is still signed in.
+It can't be recovered. It stays visible in Settings on any device that is still signed in.
 
 **Do I need the internet?**
-Only to study, sync and update.
+Only to study, sync and update. Without an account, Settings can save all your maps to one file, to restore on another device.
+
+**What about Mac?**
+There is no Mac app yet.
 
 ## For the curious
 
