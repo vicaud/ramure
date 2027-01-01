@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['3.2.1','1er janvier 2027',['Au démarrage, tu peux refuser d’ajouter ton cours et l’écrire directement dans l’app']],
 ['3.2.0','1er janvier 2027',['Un vrai démarrage : quelques questions, une première case à retourner, puis ton plan','La version gratuite contient 100 cases ; un essai de 7 jours les rend illimitées, sans carte bancaire','Si tu avais déjà des cartes, tu gardes l’accès complet']],
 ['3.1.0','1er janvier 2027',['Le nuage sourit un peu plus bas, et sa bouche suit son regard']],
 ['3.0.0','1er janvier 2027',['Ramure devient Mapi, en bleu ciel, avec une nouvelle icône','Un petit nuage t’accompagne : il lit, il dort, il saute, et il pleut quand la connexion coupe','Ton cours pousse sous tes yeux : la carte naît du centre, partie par partie','Pendant que l’IA prépare, on voit les cases qu’elle lit','Quand tu as compris, les cases cachées se retournent','Au premier lancement, trois questions règlent la durée des séances et le rythme des rappels','Tout bouge avec le même ressort, et les vibrations suivent tes gestes','L’app mobile est toujours claire ; le mode sombre reste sur PC']],

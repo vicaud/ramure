@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['3.2.1','1 January 2027',['At the start, you can choose not to add your course and write it in the app instead']],
 ['3.2.0','1 January 2027',['A proper start: a few questions, a first box to flip, then your plan','The free version holds 100 boxes; a 7-day trial makes them unlimited, with no bank card','If you already had maps, you keep full access']],
 ['3.1.0','1 January 2027',['The cloud’s smile sits a little lower and follows its eyes']],
 ['3.0.0','1 January 2027',['Ramure becomes Mapi, in sky blue, with a new icon','A little cloud keeps you company: it reads, sleeps, jumps, and rains when the connection drops','Your course grows before your eyes: the map spreads from the centre, section by section','While the AI prepares, you see the boxes it is reading','When you’ve understood, the hidden boxes flip over','On first launch, three questions set session length and reminder rhythm','Everything moves with the same spring, and vibrations follow your gestures','The mobile app is always light; dark mode stays on the computer']],

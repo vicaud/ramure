@@ -1,5 +1,8 @@
 # What's new / Nouveautés
 
+## 3.2.1 (1 January 2027)
+- At the start, you can choose not to add your course and write it in the app instead. (Au démarrage, tu peux refuser d’ajouter ton cours et l’écrire directement dans l’app.)
+
 ## 3.2.0 (1 January 2027)
 - A proper start: a few questions, a first box to flip, then your plan. (Un vrai démarrage : quelques questions, une première case à retourner, puis ton plan.)
 - The free version holds 100 boxes; a 7-day trial makes them unlimited, with no bank card. (La version gratuite contient 100 cases ; un essai de 7 jours les rend illimitées, sans carte bancaire.)
