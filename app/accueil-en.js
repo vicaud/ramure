@@ -12,11 +12,18 @@ function bienvenue(pas=1){const c=$('help').firstElementChild,fin=()=>{$('help')
     async carte(){const t=c.querySelector('textarea').value.trim();if(t.length<200)return toast('This text is too short: paste at least a full paragraph');fin();const av=doc;await importer([{name:(lg==='en'?'My course':'Mon cours')+'.txt',buf:new TextEncoder().encode(t).buffer}]);if(doc!==av){doc.cours=t.slice(0,4e5);touch();apresCours()}}})[b.dataset.b]())}
 // la carte apparaît d'abord, entière ; la révision s'ouvre juste après
 function apresCours(){if(doc.roots.flatMap(sous).length>20)for(const r of doc.roots)for(const n of r.children)n.collapsed=n.children.length>0;touch();setVue('carte');render(true);fit();const t=deployer();setTimeout(()=>{if(!rvo&&!editing)reviser()},t+500)}
-function exemple(){const x=EXEMPLES[lg],d=adopt(parse(x.carte),x.titre);docs.push(d);d._ex=1;const l=d.roots.flatMap(sous),par=t=>l.find(n=>n.text.startsWith(t)),p=par(x.partie);
+function exemple(){if(plein())return;const x=EXEMPLES[lg],d=adopt(parse(x.carte),x.titre);docs.push(d);d._ex=1;const l=d.roots.flatMap(sous),par=t=>l.find(n=>n.text.startsWith(t)),p=par(x.partie);
   d.qs=x.qs.map(q=>({id:uid(),q:q.q,type:q.type,points:q.points,indices:q.indices,passage:q.passage,part:p.id,case:par(q.case).id}));delete d._ex;d.roots.forEach(replier);open(d);touch();saveNow();setVue('carte');const t=deployer();setTimeout(()=>{if(!rvo)reviser(p.id)},t+400)}
 
 /* ---------- quand ça ne passe pas ---------- */
 function souci(t,m){const c=$('help').firstElementChild,fin=()=>{$('help').hidden=true;if(tel)poser_()};rec=null;$('toast').classList.remove('show');$('help').hidden=false;c.innerHTML=`<div class="bv sc">${mapi('pluie',190)}<h2>${t}</h2><p>${esc(m)}</p><button class="go" data-b="coller">Paste the text instead</button><button class="go2" data-b="fin">Close</button></div>`;c.querySelector('[data-b=coller]').onclick=()=>bienvenue(2);c.querySelector('[data-b=fin]').onclick=fin}
+
+/* ---------- la version gratuite ----------
+   100 cartes. Celles qui existent déjà restent toujours ouvertes, modifiables et synchronisées. */
+const MAX_=100,nbCartes=()=>docs.filter(d=>!d._w).length;
+function plein(){if(nbCartes()<MAX_)return false;const c=$('help').firstElementChild;rec=null;$('toast').classList.remove('show');if(tel)biblio(false);$('help').hidden=false;
+  c.innerHTML=`<div class="bv sc">${mapi('carte',200)}<h2>You have your ${MAX_} free maps</h2><p>They all stay yours. To create a new one, delete one you no longer need.</p><button class="go" data-b="voir">See my maps</button><button class="go2" data-b="fin">Close</button></div>`;
+  const fin=()=>{$('help').hidden=true;if(tel)poser_()};c.querySelector('[data-b=voir]').onclick=()=>{fin();tel?biblio(true):side(true)};c.querySelector('[data-b=fin]').onclick=fin;return true}
 
 /* ---------- trois questions ----------
    elles restent sur l'appareil et règlent vraiment la suite : la longueur des séances et le rythme des rappels */

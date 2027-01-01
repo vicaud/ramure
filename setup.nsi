@@ -39,7 +39,7 @@ Section
  CreateShortcut "$SMPROGRAMS\Mapi.lnk" "$INSTDIR\Ramure.exe"
  CreateShortcut "$DESKTOP\Mapi.lnk" "$INSTDIR\Ramure.exe"
  WriteRegStr HKCU "${K}" DisplayName Mapi
- WriteRegStr HKCU "${K}" DisplayVersion 3.0.0
+ WriteRegStr HKCU "${K}" DisplayVersion 3.1.0
  WriteRegStr HKCU "${K}" DisplayIcon "$INSTDIR\Ramure.exe"
  WriteRegStr HKCU "${K}" UninstallString '"$INSTDIR\Desinstaller.exe"'
 SectionEnd

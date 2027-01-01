@@ -644,3 +644,9 @@ Ta carte est gardée.|Your map is kept.
 D’accord|OK
 Un petit nuage t’accompagne : il lit, il dort, il saute, et il pleut quand la connexion coupe|A little cloud keeps you company: it reads, sleeps, jumps, and rains when the connection drops
 L’app mobile est toujours claire ; le mode sombre reste sur PC|The mobile app is always light; dark mode stays on the computer
+Le nuage sourit un peu plus bas, et sa bouche suit son regard|The cloud’s smile sits a little lower and follows its eyes
+La version gratuite contient 100 cartes ; celles que tu as déjà restent toutes ouvertes|The free version holds 100 maps; the ones you already have all stay open
+Tu as tes|You have your
+cartes gratuites|free maps
+Elles restent toutes à toi. Pour en ajouter une, supprime une carte dont tu n’as plus besoin.|They all stay yours. To create a new one, delete one you no longer need.
+Voir mes cartes|See my maps

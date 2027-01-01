@@ -15,7 +15,7 @@ Un cours est un réseau d’idées. Un cahier l’aplatit en lignes. **Mapi lui 
 
 Et surtout, Mapi ne s’arrête pas à la prise de notes. Il lit ton cours, te pose les questions qui comptent, et ne valide pas une réponse floue.
 
-C’est gratuit, sans publicité, et il n’y a rien d’autre à installer.
+C’est gratuit jusqu’à 100 cartes, sans publicité, et il n’y a rien d’autre à installer.
 
 ## Télécharger
 
@@ -106,7 +106,7 @@ Pendant la question, la carte cache les cases qui donneraient la réponse. Aprè
 ## Questions
 
 **Est-ce vraiment gratuit ?**
-Oui. Les questions utilisent l’offre gratuite de Cloudflare, partagée entre tout le monde. Si la limite du jour est atteinte, elles reviennent dans la nuit. Tout le reste marche sans limite.
+Oui. Les questions utilisent l’offre gratuite de Cloudflare, partagée entre tout le monde. Si la limite du jour est atteinte, elles reviennent dans la nuit. La version gratuite contient 100 cartes.
 
 **Où sont mes cartes ?**
 Sur ton appareil. Sur un ordinateur, elles sont dans `Documents/Ramure`. Avec un compte, elles sont aussi chiffrées avant d’être envoyées : le serveur ne peut pas les lire.

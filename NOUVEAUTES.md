@@ -1,5 +1,9 @@
 # What's new / Nouveautés
 
+## 3.1.0 (1 January 2027)
+- The cloud’s smile sits a little lower and follows its eyes. (Le nuage sourit un peu plus bas, et sa bouche suit son regard.)
+- The free version holds 100 maps; the ones you already have all stay open. (La version gratuite contient 100 cartes ; celles que tu as déjà restent toutes ouvertes.)
+
 ## 3.0.0 (1 January 2027)
 - Ramure becomes Mapi, in sky blue, with a new icon. (Ramure devient Mapi, en bleu ciel, avec une nouvelle icône.)
 - A little cloud keeps you company: it reads, sleeps, jumps, and rains when the connection drops. (Un petit nuage t’accompagne : il lit, il dort, il saute, et il pleut quand la connexion coupe.)

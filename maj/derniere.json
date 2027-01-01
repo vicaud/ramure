@@ -1,28 +1,16 @@
 {
- "version": "3.0.0",
+ "version": "3.1.0",
  "date": "1er janvier 2027",
  "notes": [
-  "Ramure devient Mapi, en bleu ciel, avec une nouvelle icône",
-  "Un petit nuage t’accompagne : il lit, il dort, il saute, et il pleut quand la connexion coupe",
-  "Ton cours pousse sous tes yeux : la carte naît du centre, partie par partie",
-  "Pendant que l’IA prépare, on voit les cases qu’elle lit",
-  "Quand tu as compris, les cases cachées se retournent",
-  "Au premier lancement, trois questions règlent la durée des séances et le rythme des rappels",
-  "Tout bouge avec le même ressort, et les vibrations suivent tes gestes",
-  "L’app mobile est toujours claire ; le mode sombre reste sur PC"
+  "Le nuage sourit un peu plus bas, et sa bouche suit son regard",
+  "La version gratuite contient 100 cartes ; celles que tu as déjà restent toutes ouvertes"
  ],
  "notes_en": [
-  "Ramure becomes Mapi, in sky blue, with a new icon",
-  "A little cloud keeps you company: it reads, sleeps, jumps, and rains when the connection drops",
-  "Your course grows before your eyes: the map spreads from the centre, section by section",
-  "While the AI prepares, you see the boxes it is reading",
-  "When you’ve understood, the hidden boxes flip over",
-  "On first launch, three questions set session length and reminder rhythm",
-  "Everything moves with the same spring, and vibrations follow your gestures",
-  "The mobile app is always light; dark mode stays on the computer"
+  "The cloud’s smile sits a little lower and follows its eyes",
+  "The free version holds 100 maps; the ones you already have all stay open"
  ],
  "electron": 45,
- "fichier": "ramure-3.0.0.json.gz",
- "taille": 1212564,
- "sha256": "8e89838b180b3a547f8dfa102dd4ee245ef5604429cf243114d5115e560f39aa"
+ "fichier": "ramure-3.1.0.json.gz",
+ "taille": 1213240,
+ "sha256": "ae906886ab9c9197ca042d07ffda34889048ffe49ff9e8a299df76b2c62ade00"
 }
