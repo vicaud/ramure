@@ -483,7 +483,6 @@ Google Docs, Slides et Drive : colle le lien, Mapi s’occupe du reste|Google Do
 Tu peux aussi déposer un fichier directement dans la fenêtre|You can also drop a file straight onto the window
 Rien ne quitte ton PC : les fichiers sont lus par l’app elle-même|Nothing leaves your PC: files are read by the app itself
 Dépose ton document ici|Drop your document here
-PDF, Word, PowerPoint, texte ou lien Google Docs|PDF, Word, PowerPoint, text or a Google Docs link
 Un dossier ne peut pas être importé, dépose ses fichiers|A folder can’t be imported, drop its files instead
 Glisser un fichier affiche une zone de dépôt, et tu peux glisser un lien Google Docs depuis ton navigateur|Dragging a file shows a drop area, and you can drag a Google Docs link from your browser
 Couleurs : le texte prend la teinte de sa partie, sur un fond pastel assorti, dans la carte et le document|Colours: text takes its section’s hue, on a matching pastel background, on the map and in the document
@@ -568,15 +567,7 @@ case|box
 Ton cours devient une carte.|Your course becomes a map.
 Puis elle t’interroge.|Then it quizzes you.
 Ajoute un chapitre. Mapi en fait une carte, te pose les questions qui comptent et te montre ce qui reste flou.|Add a chapter. Mapi turns it into a map, asks the questions that matter and shows you what’s still unclear.
-Essayer avec un exemple|Try an example
 Partir d’une carte vide|Start with an empty map
-Un chapitre suffit pour commencer.|One chapter is enough to start.
-Choisir un fichier|Choose a file
-PDF, Word, PowerPoint, texte|PDF, Word, PowerPoint, text
-Colle ton cours ici|Paste your course here
-Faire ma carte|Make my map
-ou|or
-Ce texte est trop court : colle au moins un paragraphe entier|This text is too short: paste at least a full paragraph
 questions à revoir|questions to review
 1 question à revoir|1 question to review
 Prêt pour la première question ?|Ready for your first question?
@@ -686,11 +677,6 @@ Prépa|Maths and science
 Scientifique, commerce, littéraire|Engineering, physics, economics
 Autre chose|Something else
 Fac, BTS, lycée, concours|Any course, any exam
-Combien de pages à retenir ce semestre ?|How many pages to learn this term?
-Moins de 100|Fewer than 100
-Entre 100 et 500|Between 100 and 500
-Plus de 500|More than 500
-J’ai arrêté de compter|I stopped counting
 Quel organe fabrique l’insuline ?|Which organ makes insulin?
 Le pancréas|The pancreas
 Comment appelle-t-on l’ensemble des décisions rendues par les tribunaux ?|What do we call the body of decisions handed down by courts?
@@ -702,12 +688,125 @@ Essaie tout de suite|Try it right now
 Trouve la réponse dans ta tête, puis touche la case.|Find the answer in your head, then tap the box.
 Montrer la réponse|Show the answer
 Tu as cherché avant de voir. C’est ça qui fait retenir.|You searched before you saw. That’s what makes it stick.
-Des centaines de pages, un chapitre à la fois|Hundreds of pages, one chapter at a time
 Un chapitre à la fois|One chapter at a time
 questions par séance, les plus fragiles d’abord|questions per session, weakest first
 Un vrai démarrage : quelques questions, une première case à retourner, puis ton plan|A proper start: a few questions, a first box to flip, then your plan
 La version gratuite contient 100 cases ; un essai de 7 jours les rend illimitées, sans carte bancaire|The free version holds 100 boxes; a 7-day trial makes them unlimited, with no bank card
 Si tu avais déjà des cartes, tu gardes l’accès complet|If you already had maps, you keep full access
-Non, je préfère l’écrire dans l’app|No, I’d rather write it in the app
 Commence par le titre de ton cours|Start with the title of your course
 Au démarrage, tu peux refuser d’ajouter ton cours et l’écrire directement dans l’app|At the start, you can choose not to add your course and write it in the app instead
+Ce fichier est trop lourd. Garde seulement le son, ou coupe-le en deux.|This file is too big. Keep only the sound, or cut it in two.
+Je n’arrive pas à lire le son de ce fichier. Essaie en MP3, M4A ou MP4.|I can’t read the sound in this file. Try MP3, M4A or MP4.
+Cet enregistrement dure|This recording lasts
+minutes. Mapi en écoute|minutes. Mapi listens to
+au maximum : coupe-le en deux.|at most: cut it in two.
+Je n’entends aucune voix dans ce fichier.|I can’t hear any voice in this file.
+Je n’entends presque aucune parole dans ce fichier.|I can hardly hear any speech in this file.
+Cette image ne s’ouvre pas. Essaie en JPG ou en PNG.|This image won’t open. Try JPG or PNG.
+Ce site ne laisse pas Mapi lire ses vidéos. Enregistre la vidéo ou son audio, puis ajoute le fichier ici.|This site doesn’t let Mapi read its videos. Save the video or its audio, then add the file here.
+Cette page ne montre presque pas de texte. Copie ce qu’elle dit, puis colle-le ici.|This page shows almost no text. Copy what it says, then paste it here.
+fichiers|files
+Ce type de fichier ne contient pas de texte que je sais lire.|This type of file has no text I can read.
+Ce fichier ne contient presque pas de texte.|This file has almost no text.
+J’écoute…|Listening…
+Je lis…|Reading…
+J’arrête…|Stopping…
+1 case|1 box
+Je réunis ce que je sais…|Gathering what I know…
+Je cherche l’ordre le plus logique…|Finding the most logical order…
+Arrêté|Stopped
+L’IA a besoin de l’application.|The AI needs the app.
+L’IA n’a pas répondu. Réessaie dans un instant.|The AI didn’t answer. Try again in a moment.
+L’IA ne répond pas : j’ai gardé le plan de ton cours|The AI isn’t answering: I kept your course outline
+Ça n’a pas marché|That didn’t work
+J’ai gardé les cases qui tiennent dans ta formule gratuite|I kept the boxes that fit in your free plan
+Ta carte est presque complète|Your map is almost complete
+Ta carte est prête|Your map is ready
+cases,|boxes,
+parties|parts
+. Faite avec ce que sait l’IA : vérifie l’important.|. Made from what the AI knows: check what matters.
+. Lu : les 6 premières pages.|. Read: the first 6 pages.
+M’interroger dessus|Quiz me on it
+Réorganiser|Reorganise
+Regarder la carte|Look at the map
+Donne-moi ton cours|Give me your course
+De quoi partir ?|What should I start from?
+J’en fais une carte bien rangée, sous tes yeux.|I’ll turn it into a tidy map, right before your eyes.
+PDF, Word, PowerPoint…|PDF, Word, PowerPoint…
+Audio ou vidéo|Audio or video
+Réunion, cours filmé|Meeting, filmed class
+Photos|Photos
+Feuille, tableau|Paper, whiteboard
+Ou colle un texte, un lien, ou écris juste un sujet|Or paste some text, a link, or just type a topic
+Texte, lien ou sujet|Text, link or topic
+Longueur de la carte|Map length
+L’essentiel|Essentials
+Normale|Normal
+Détaillée|Detailed
+Créer ma carte|Create my map
+Ce que tu donnes est lu par une IA, puis oublié.|What you give is read by an AI, then forgotten.
+Un code de compte est créé pour toi, sans adresse mail.|An account code is created for you, no email needed.
+Importer en gardant le plan du fichier|Import and keep the file’s outline
+Ranger|Tidy up
+Plus logique|More logical
+Range la carte de la façon la plus logique.|Tidy the map in the most logical way.
+Raccourcir|Shorten
+Aller à l’essentiel|Keep the essentials
+Raccourcis : des textes plus courts, et fusionne ce qui se répète.|Shorten: shorter texts, and merge what repeats.
+Détailler|Expand
+Expliquer plus|Explain more
+Ajoute, sous les idées trop courtes, une case qui les explique avec des connaissances générales sûres.|Add, under ideas that are too short, a box explaining them with reliable general knowledge.
+Corriger|Correct
+Fautes et titres flous|Typos and vague titles
+Ne déplace aucune case. Corrige les fautes d’orthographe et remplace les titres flous.|Don’t move any box. Fix spelling mistakes and replace vague titles.
+Cette branche|This branch
+Toute la carte|The whole map
+Que veux-tu changer dans cette carte ?|What do you want to change in this map?
+Ou dis-le avec tes mots : « mets les dates ensemble », « traduis en anglais »…|Or say it in your own words: “group the dates”, “translate into French”…
+Ce que tu veux changer|What you want to change
+Changer de vue|Change the view
+Cette carte est trop grande pour être réorganisée d’un coup : choisis une branche|This map is too big to reorganise at once: pick a branch
+Je relis ta carte…|Rereading your map…
+Je range…|Tidying up…
+L’IA n’a rien trouvé à changer|The AI found nothing to change
+case déplacée|box moved
+cases déplacées|boxes moved
+nouvelles|new
+nouvelle|new
+réécrite|rewritten
+réécrites|rewritten
+retirée|removed
+retirées|removed
+C’est rangé|All tidy
+Garder|Keep
+Créer avec l’IA|Create with AI
+Réorganiser la carte avec l’IA|Reorganise the map with AI
+Document, photo, audio, vidéo ou lien Google Docs|Document, photo, audio, video or Google Docs link
+Réorganiser cette branche|Reorganise this branch
+Frise|Timeline
+Arbre|Tree
+Ma carte|My map
+Ton code est rangé dans les Paramètres.|Your code is stored in Settings.
+Comment afficher ta carte ?|How should your map look?
+Mapi choisit|Mapi chooses
+La forme qui va le mieux à ton contenu|The shape that best suits your content
+Carte mentale|Mind map
+Les idées partent du centre|Ideas start from the centre
+Facile à lire de haut en bas|Easy to read top to bottom
+Pour ce qui se suit|For things that follow on
+Colonnes|Columns
+Pour comparer|To compare
+Du général au détail|From general to detailed
+Tu pourras changer la disposition quand tu veux avec ce bouton|You can change the layout any time with this button
+Changer la disposition|Change the layout
+Je n’ai rien sous la main|I have nothing at hand
+Je préfère l’écrire dans l’app|I’d rather write it in the app
+L’IA fait ta carte à partir d’un sujet, d’un texte, d’un lien, d’un document, de photos, d’un audio ou d’une vidéo|The AI makes your map from a topic, a text, a link, a document, photos, audio or video
+La carte se dessine sous tes yeux, case par case, et le nuage la pose|The map draws itself before your eyes, box by box, with the cloud laying it out
+Avant de commencer, tu choisis la forme de ta carte, ou tu laisses Mapi choisir|Before it starts, you choose the shape of your map, or let Mapi choose
+Réorganiser, le bouton étoile : ranger, raccourcir, détailler, corriger, ou ce que tu demandes avec tes mots|Reorganise, the star button: tidy, shorten, expand, correct, or whatever you ask in your own words
+Deux nouvelles vues : la frise et l’arbre|Two new views: timeline and tree
+Tu peux aussi importer des livres EPUB, des Excel, des RTF, de vieux Word, des PDF scannés et des sous-titres|You can also import EPUB books, Excel, RTF, old Word files, scanned PDFs and subtitles
+Un départ plus simple : un seul bouton, et des réponses dessinées|A simpler start: a single button, and illustrated answers
+Les boutons ont du relief et s’enfoncent quand on les touche|Buttons have depth and sink in when you press them
+2 janvier 2027|2 January 2027

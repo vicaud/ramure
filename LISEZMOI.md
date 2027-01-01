@@ -35,6 +35,16 @@ Gratuit, et sans compte obligatoire. Pour retrouver les mêmes cartes partout, c
 
 <sub>[Ouvrir la vidéo en haute qualité](images/mapi.mp4)</sub>
 
+## Pars de ce que tu as
+
+Un sujet, un texte, un lien, un PDF, un Word, une photo de tes notes, l’audio d’une réunion, la vidéo d’un cours. Mapi trouve l’ordre le plus logique et dessine la carte sous tes yeux. Tu choisis la forme : carte mentale, arbre, frise, colonnes.
+
+<img width="300" src="images/creer-ia.webp" alt="Un sujet tapé, puis la carte se dessine case par case">
+
+Une carte en désordre ? Le bouton ✦ **Réorganiser** la range, la raccourcit, la détaille ou la corrige. Tu peux toujours annuler.
+
+<sub>Un audio peut durer 30 minutes sur téléphone et 60 sur ordinateur. Ce que tu donnes est lu par une IA, puis oublié.</sub>
+
 ## Un chapitre entier, avec tout le détail
 
 Des titres courts pour se repérer. Des cases développées quand on entre dans le sujet. Ici, trois chapitres rédigés, 124 cases et près de 1 900 mots sur le même écran.

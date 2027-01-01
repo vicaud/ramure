@@ -66,7 +66,7 @@ const api={VERSION:'/*VERSION*/',
   save(id,json,b){if(!okId(id))throw Error('id');const cur=sync.read(D,id);let copie=false;if(cur&&!cur.bad&&b&&cur.u!==b){sync.put(D,sync.fork(cur));copie=true}garde(id,cur);sync.noTomb(D,id);sync.write(D,id+'.ramure',json);plan(1200);return copie},
   trash(id){if(!okId(id))throw Error('id');sync.setTomb(D,id,Date.now());jeter(`${D}/${id}.ramure`);plan(300)},
   versions(id){const n=x=>1+(x.children||[]).reduce((a,c)=>a+n(c),0);return vlist(id).map(t=>{try{return{t,n:api.version(id,t).roots.reduce((a,r)=>a+n(r),0)}}catch{return null}}).filter(Boolean)},version:(id,t)=>JSON.parse(F.get(`versions/${id}/${t}`)),
-  sync:async()=>info(),ia:async(op,b)=>{if(!code())throw Error('il faut un compte Mapi');return compte.ia(code(),op,b)},
+  sync:async()=>info(),ia:async(op,b)=>{if(!code())throw Error('il faut un compte Mapi');return compte.ia(code(),op,b)},async iaFlux(op,b,dit){if(!code())throw Error('il faut un compte Mapi');const a=api.coupe=new AbortController();await compte.flux(code(),op,b,dit,a.signal)},iaStop(){api.coupe?.abort()},
   async compte(op,arg){let created=false;if(op==='create'){const c=compte.newCode();await compte.create(c);await sortir();cfg.compte=c;saveCfg();created=true;await lancer()}
     else if(op==='login'){const c=compte.norm(arg);if(!c)throw Error('ce code n’est pas complet ou contient une erreur');await compte.check(c);await sortir();cfg.compte=c;saveCfg();await lancer()}
     else if(op==='now')await lancer();else if(op==='logout'){await lancer();await sortir()}else if(op==='delete'){if(code())await compte.remove(code());await sortir()}return{...info(),created}},

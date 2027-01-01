@@ -37,6 +37,16 @@ Free, no account needed. To find the same maps on all your devices, create an ac
 
 <sub>[Open the full-quality video](images/mapi-en.mp4)</sub>
 
+## Start from whatever you have
+
+A topic, a text, a link, a PDF, a Word file, a photo of your notes, the audio of a meeting, the video of a class. Mapi finds the most logical order and draws the map before your eyes. You choose the shape: mind map, tree, timeline, columns.
+
+<img width="300" src="images/creer-ia.webp" alt="A topic is typed, then the map draws itself box by box">
+
+Messy map? The ✦ **Reorganise** button tidies, shortens, expands or corrects it. You can always undo.
+
+<sub>Audio can last 30 minutes on a phone and 60 on a computer. What you give is read by an AI, then forgotten.</sub>
+
 ## A whole chapter, in full detail
 
 Short titles to find your way. Longer boxes once you get into the subject. Here are three complete maps on one screen: 99 boxes and more than 1,200 words.

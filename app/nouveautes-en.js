@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['3.3.0','2 January 2027',['The AI makes your map from a topic, a text, a link, a document, photos, audio or video','The map draws itself before your eyes, box by box, with the cloud laying it out','Before it starts, you choose the shape of your map, or let Mapi choose','Reorganise, the star button: tidy, shorten, expand, correct, or whatever you ask in your own words','Two new views: timeline and tree','You can also import EPUB books, Excel, RTF, old Word files, scanned PDFs and subtitles','A simpler start: a single button, and illustrated answers','Buttons have depth and sink in when you press them']],
 ['3.2.1','1 January 2027',['At the start, you can choose not to add your course and write it in the app instead']],
 ['3.2.0','1 January 2027',['A proper start: a few questions, a first box to flip, then your plan','The free version holds 100 boxes; a 7-day trial makes them unlimited, with no bank card','If you already had maps, you keep full access']],
 ['3.1.0','1 January 2027',['The cloud’s smile sits a little lower and follows its eyes']],

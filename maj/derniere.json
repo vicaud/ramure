@@ -1,14 +1,28 @@
 {
- "version": "3.2.1",
- "date": "1er janvier 2027",
+ "version": "3.3.0",
+ "date": "2 janvier 2027",
  "notes": [
-  "Au démarrage, tu peux refuser d’ajouter ton cours et l’écrire directement dans l’app"
+  "L’IA fait ta carte à partir d’un sujet, d’un texte, d’un lien, d’un document, de photos, d’un audio ou d’une vidéo",
+  "La carte se dessine sous tes yeux, case par case, et le nuage la pose",
+  "Avant de commencer, tu choisis la forme de ta carte, ou tu laisses Mapi choisir",
+  "Réorganiser, le bouton étoile : ranger, raccourcir, détailler, corriger, ou ce que tu demandes avec tes mots",
+  "Deux nouvelles vues : la frise et l’arbre",
+  "Tu peux aussi importer des livres EPUB, des Excel, des RTF, de vieux Word, des PDF scannés et des sous-titres",
+  "Un départ plus simple : un seul bouton, et des réponses dessinées",
+  "Les boutons ont du relief et s’enfoncent quand on les touche"
  ],
  "notes_en": [
-  "At the start, you can choose not to add your course and write it in the app instead"
+  "The AI makes your map from a topic, a text, a link, a document, photos, audio or video",
+  "The map draws itself before your eyes, box by box, with the cloud laying it out",
+  "Before it starts, you choose the shape of your map, or let Mapi choose",
+  "Reorganise, the star button: tidy, shorten, expand, correct, or whatever you ask in your own words",
+  "Two new views: timeline and tree",
+  "You can also import EPUB books, Excel, RTF, old Word files, scanned PDFs and subtitles",
+  "A simpler start: a single button, and illustrated answers",
+  "Buttons have depth and sink in when you press them"
  ],
  "electron": 45,
- "fichier": "ramure-3.2.1.json.gz",
- "taille": 1218296,
- "sha256": "49f7ad6a27c4372bc9b79cd9ec8ab7c0908aa565a8cea07f8008b286574b2881"
+ "fichier": "ramure-3.3.0.json.gz",
+ "taille": 1277515,
+ "sha256": "2308552e4db2c645474cc4a806ed562ff11798cb1b001e586cc3f61b90193154"
 }

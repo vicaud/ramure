@@ -1,5 +1,15 @@
 # What's new / Nouveautés
 
+## 3.3.0 (2 January 2027)
+- The AI makes your map from a topic, a text, a link, a document, photos, audio or video. (L’IA fait ta carte à partir d’un sujet, d’un texte, d’un lien, d’un document, de photos, d’un audio ou d’une vidéo.)
+- The map draws itself before your eyes, box by box, with the cloud laying it out. (La carte se dessine sous tes yeux, case par case, et le nuage la pose.)
+- Before it starts, you choose the shape of your map, or let Mapi choose. (Avant de commencer, tu choisis la forme de ta carte, ou tu laisses Mapi choisir.)
+- Reorganise, the star button: tidy, shorten, expand, correct, or whatever you ask in your own words. (Réorganiser, le bouton étoile : ranger, raccourcir, détailler, corriger, ou ce que tu demandes avec tes mots.)
+- Two new views: timeline and tree. (Deux nouvelles vues : la frise et l’arbre.)
+- You can also import EPUB books, Excel, RTF, old Word files, scanned PDFs and subtitles. (Tu peux aussi importer des livres EPUB, des Excel, des RTF, de vieux Word, des PDF scannés et des sous-titres.)
+- A simpler start: a single button, and illustrated answers. (Un départ plus simple : un seul bouton, et des réponses dessinées.)
+- Buttons have depth and sink in when you press them. (Les boutons ont du relief et s’enfoncent quand on les touche.)
+
 ## 3.2.1 (1 January 2027)
 - At the start, you can choose not to add your course and write it in the app instead. (Au démarrage, tu peux refuser d’ajouter ton cours et l’écrire directement dans l’app.)
 

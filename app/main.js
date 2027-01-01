@@ -11,6 +11,8 @@ const langue=()=>cfg.langue||(/^fr/i.test(app.getPreferredSystemLanguages()[0]||
 const B=global.RAMURE,maj=B?require('./maj.js')(B,(u,o)=>net.fetch(u,o),()=>{if(win&&!win.isDestroyed())win.webContents.send('maj')},()=>langue()):null;
 const rep=f=>async(_e,...a)=>{try{return{ok:true,v:await f(...a)}}catch(e){return{ok:false,error:T(e.message||e)}}};
 ipcMain.handle('maj',rep(async o=>{if(!maj)return{version:require('./package.json').version,etat:'a-jour'};if(o==='chercher')await maj.chercher();else if(o==='installer')maj.installer();else if(o==='pret')B.confirme();return maj.info()}));
+let iaCtl=null;ipcMain.on('ia-stop',()=>iaCtl?.abort());
+ipcMain.handle('ia-flux',async(e,n,op,b)=>{const a=iaCtl=new AbortController();try{const c=code();if(!c)throw Error('il faut un compte Mapi');await compte.flux(c,op,b,s=>{if(!e.sender.isDestroyed())e.sender.send('ia-bout',n,s)},a.signal);return{ok:true}}catch(x){return{ok:false,error:T(x.message||x)}}finally{if(iaCtl===a)iaCtl=null}});
 ipcMain.handle('ia',rep((op,b)=>{const c=code();if(!c)throw Error('il faut un compte Mapi');return compte.ia(c,op,b)}));
 const dir=()=>{const d=path.join(app.getPath('documents'),'Ramure');fs.mkdirSync(d,{recursive:true});return d};
 const file=i=>path.join(dir(),i+'.ramure');
@@ -74,7 +76,7 @@ function clouds(){const h=os.homedir(),o=[{id:'drive',name:'Google Drive',dir:fi
 on('places',()=>clouds().map(({id,name,dir})=>({id,name,ready:!!dir})));
 
 // ---------- importer ----------
-const LUS=/\.(docx|docm|pdf|pptx|odt|html?|csv|md|txt|opml|ramure)$/i,TROP=120e6;
+const LUS=/\.(docx|docm|pdf|pptx|odt|html?|csv|md|txt|opml|ramure|epub|xlsx|rtf|doc|ppt|srt|vtt|png|jpe?g|webp|mp3|m4a|wav|ogg|mp4|mov|webm)$/i,TROP=120e6;
 const lit=f=>{if(fs.statSync(f).size>TROP)throw Error('ce fichier est trop lourd');return{name:path.basename(f),data:fs.readFileSync(f)}};
 // depuis un dossier Drive, OneDrive… ; un .gdoc n'est qu'un raccourci vers Google
 ipcMain.handle('choisir',rep(async id=>{const k=clouds().find(x=>x.id===id);if(!k?.dir)throw Error('emplacement introuvable');const r=await dialog.showOpenDialog(win,{title:T('Importer'),defaultPath:k.dir,properties:['openFile','multiSelections'],filters:[{name:T('Documents'),extensions:['docx','docm','pdf','pptx','odt','html','htm','csv','md','txt','opml','ramure','gdoc','gslides']}]});if(r.canceled)return[];

@@ -7,9 +7,9 @@
 <header>
   <button id="bMaps" title="Mes cartes (Ctrl+M)"></button><span id="title"></span><div id="vues" role="group" aria-label="Affichage"><button data-v="carte">Carte</button><button data-v="doc">Document</button><button data-v="deux">Les deux</button></div><span class="grow"></span>
   <input id="q" placeholder="Rechercher" hidden aria-label="Rechercher">
-  <button id="bMaj" hidden></button><button id="bRev" title="Réviser (Ctrl+R)"></button><button id="bFind" title="Rechercher (Ctrl+F)"></button><button id="bCol" title="Coloration intelligente"></button><button id="bMode" title="Disposition (Ctrl+L)"></button><button id="bTheme"></button><button id="bMore" title="Partager et exporter"></button><button id="bSet" title="Paramètres"></button>
+  <button id="bMaj" hidden></button><button id="bIA" title="Réorganiser la carte avec l’IA"></button><button id="bRev" title="Réviser (Ctrl+R)"></button><button id="bFind" title="Rechercher (Ctrl+F)"></button><button id="bCol" title="Coloration intelligente"></button><button id="bMode" title="Disposition (Ctrl+L)"></button><button id="bTheme"></button><button id="bMore" title="Partager et exporter"></button><button id="bSet" title="Paramètres"></button>
 </header>
-<aside id="side" inert><div class="shead"><span>Mes cartes</span><button id="bImp" title="Importer un document"></button><button id="bNew" title="Nouvelle carte (Ctrl+N)"></button></div><div id="maps"></div></aside>
+<aside id="side" inert><div class="shead"><span>Mes cartes</span><button id="bImp" title="Importer un document"></button><button id="bNew" title="Nouvelle carte (Ctrl+N)"></button></div><div id="maps"></div><button id="bCreer" class="go"></button></aside>
 <div id="bar" class="float"></div>
 <div id="zoom"><button id="bnum" title="Numéros dans la carte">Numéros</button><button id="blev" title="Niveaux affichés">Niveaux</button><button id="zo" title="Réduire">−</button><button id="zv" title="Ajuster à l'écran (Ctrl+0)">100 %</button><button id="zi" title="Agrandir">+</button></div>
 <svg id="mini" hidden role="img" aria-label="Aperçu de la carte"><g></g><rect rx="4"/></svg>
@@ -27,6 +27,6 @@
 <div id="help" hidden><div class="card"></div></div>
 <div id="set" hidden role="dialog" aria-label="Paramètres"><div class="card2"></div></div>
 <div id="fin" role="status"><div><em></em><b></b><span></span><button>Fermer sans attendre</button></div></div>
-<div id="depot" aria-hidden="true"><div><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.800 12 15.300l4.500-4.500M5 19.500h14"/></svg><b>Dépose ton document ici</b><span>PDF, Word, PowerPoint, texte ou lien Google Docs</span></div></div>
+<div id="depot" aria-hidden="true"><div><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.800 12 15.300l4.500-4.500M5 19.500h14"/></svg><b>Dépose ton document ici</b><span>Document, photo, audio, vidéo ou lien Google Docs</span></div></div>
 <div id="toast" role="status"></div>
-<script src="nouveautes.js"></script><script src="font.js"></script><script src="curseurs.js"></script><script src="doc.js"></script><script src="coller.js"></script><script src="importer.js"></script><script src="son.js"></script><script src="rev.js"></script><script src="exemple.js"></script><script src="accueil.js"></script><script src="app.js"></script><script src="mouvement.js"></script><script src="nuage.js"></script></body></html>
+<script src="nouveautes.js"></script><script src="font.js"></script><script src="curseurs.js"></script><script src="doc.js"></script><script src="coller.js"></script><script src="importer.js"></script><script src="son.js"></script><script src="rev.js"></script><script src="exemple.js"></script><script src="accueil.js"></script><script src="app.js"></script><script src="mouvement.js"></script><script src="nuage.js"></script><script src="creer.js"></script></body></html>

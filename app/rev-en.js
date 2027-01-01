@@ -74,7 +74,7 @@ function question(){while(ss.i<ss.l.length&&(!qDe(ss.l[ss.i])||qDe(ss.l[ss.i]).o
   // la case interrogée cache ses sous-cases ; une case du bout cache aussi ses voisines
   let c=get(q.case);if(c&&!c.children.length&&c._p?._p)c=c._p;for(let p=c;p;p=p._p)p.collapsed=false;cache=c?.id||null;vuC=null;render();centrer(c);ecran('question')}
 function centrer(n){if(!n||n._x===undefined)return;const z=Math.min(1.25,Math.max(.8,view.z)),k=z/view.z,x=W()/2,y=HE()/2;view.x=x-(x-view.x)*k;view.y=y-(y-view.y)*k;view.z=z;applyView();glide(W()/2-(n._x+n._w/2)*z,HE()*.4-(n._y+n._h/2)*z)}
-function noter(q,et,direct){const j=864e5;q.et=et;q.at=Date.now();if(et==='ok'){q.n=direct?(q.n||0)+1:0;q.du=q.at+({jours:[1,1,1,2],mois:[1,2,4,8]}[pref('rythme')]||[1,3,7,21])[Math.min(3,q.n)]*j}else{q.n=0;q.du=q.at}touch();render()}
+function noter(q,et,direct){const j=864e5;q.et=et;q.at=Date.now();if(et==='ok'){q.n=direct?(q.n||0)+1:0;q.du=q.at+({jours:[1,1,1,2],proche:[1,1,1,2],mois:[1,2,4,8]}[pref('rythme')]||[1,3,7,21])[Math.min(3,q.n)]*j}else{q.n=0;q.du=q.at}touch();render()}
 async function valider(contre){const q=qDe(ss.q),moi=ss,rep=contre?ss.rep:$('rvrep').value.trim();if(!rep)return $('rvrep').focus();if(ss.wait)return;ss.wait=true;ss.err='';ss.rep=rep;$('rv').classList.add('lit');$('rv').querySelectorAll('button,textarea').forEach(b=>b.disabled=true);
   try{const r=await fond(store.ia(contre?'contester':'juger',{q:q.q,points:q.points,passage:q.passage,reponse:rep}));if(ss!==moi||ss.q!==q.id)return;
     if(!contre)ss.essai++;const o={oui:2,partiel:1,non:0},pts=r.points.map((v,i)=>o[v]>=o[ss.acquis[i]]?v:ss.acquis[i]);const v=!r.erreur&&pts.every(x=>x==='oui')?'ok':pts.some(x=>x!=='non')?'part':'non';
