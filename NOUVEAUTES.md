@@ -1,5 +1,11 @@
 # What's new / Nouveautés
 
+## 2.15.0 (1 January 2027)
+- First launch: add your course, Ramure turns it into a map and asks the first question. (Premier lancement : ajoute ton cours, Ramure en fait une carte et te pose la première question.)
+- An example chapter with its questions ready, to try it straight away. (Un chapitre d’exemple, avec ses questions déjà prêtes, pour essayer tout de suite.)
+- Your code is created in one tap when you start studying. (Le code se crée d’un seul geste au moment de réviser.)
+- A small number on Study shows which questions are due. (Un petit nombre sur Réviser montre les questions dont c’est le moment.)
+
 ## 2.14.0 (29 December 2026)
 - Ramure now runs on Android and Linux, as well as Windows and iPhone. (Ramure existe maintenant sur Android et Linux, en plus de Windows et de l’iPhone.)
 - Everything works with no account and no internet: maps stay on the device. (Tout marche sans compte ni internet : les cartes restent sur l’appareil.)

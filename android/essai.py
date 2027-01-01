@@ -19,9 +19,9 @@ def touche(t):
     J.append('ABSENT '+t);return False
 A('install','-r','Ramure.apk');A('logcat','-c');A('shell','svc','wifi','disable');A('shell','svc','data','disable');time.sleep(3)
 A('shell','am','start','-W','-n','app.ramure/.Ecran');time.sleep(12);cap('ouverture')
-touche('Start without an account') or touche('Commencer sans compte');cap('carte')
-l=re.search(r'\d+x(\d+)',A('shell','wm','size'))
-if touche('My maps') or touche('Mes cartes'):cap('mes-cartes');touche('New map') or touche('Nouvelle carte');time.sleep(2);cap('clavier');A('shell','input','text','Hors%sligne');time.sleep(1);cap('ecrit');A('shell','input','keyevent','66');time.sleep(2);cap('touches')
+if touche('Start with an empty map') or touche('Partir d’une carte vide'):time.sleep(2);cap('clavier');A('shell','input','text','Hors%sligne');time.sleep(1);cap('ecrit');A('shell','input','keyevent','66');time.sleep(2);cap('touches')
+if touche('My maps') or touche('Mes cartes'):cap('mes-cartes');A('shell','input','keyevent','4');time.sleep(1)
+touche('Hors ligne')
 if touche('Below') or touche('En dessous'):A('shell','input','text','Dessous');time.sleep(1);cap('dessous');A('shell','input','keyevent','4');time.sleep(2);cap('retour-clavier')
 touche('Document');cap('document');A('shell','am','force-stop','app.ramure');time.sleep(1);A('shell','am','start','-W','-n','app.ramure/.Ecran');time.sleep(8);cap('relance')
 A('shell','svc','wifi','enable');A('shell','svc','data','enable')

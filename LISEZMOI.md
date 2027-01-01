@@ -2,7 +2,7 @@
 
 <p align="center"><img src="images/banniere.png" alt="Ramure : une carte mentale remplie de texte, avec des branches de couleur"></p>
 
-<h3 align="center">La prise de notes, révolutionnée : vois tout ton cours, puis prouve que tu l’as compris.</h3>
+<h3 align="center">Ton cours devient une carte. Puis elle t’interroge.</h3>
 
 <p align="center">
 <a href="#télécharger"><b>Télécharger</b></a> &nbsp;·&nbsp;

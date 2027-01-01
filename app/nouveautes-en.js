@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['2.15.0','1 January 2027',['First launch: add your course, Ramure turns it into a map and asks the first question','An example chapter with its questions ready, to try it straight away','Your code is created in one tap when you start studying','A small number on Study shows which questions are due']],
 ['2.14.0','29 December 2026',['Ramure now runs on Android and Linux, as well as Windows and iPhone','Everything works with no account and no internet: maps stay on the device','Settings: save all your maps to a single file and restore them anywhere']],
 ['2.13.0','28 December 2026',['Ramure comes to iPhone, with the same maps and the same account','Font and style for a box: Serif, Sans, Rounded, Typewriter or Handwritten, in bold, italic or underlined','In the document, choose the font from the three-dot menu']],
 ['2.12.1','28 December 2026',['Document: a grey or black box on the map is no longer highlighted']],

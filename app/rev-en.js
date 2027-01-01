@@ -17,7 +17,7 @@ const partDe=n=>{const p=new Set(parties());for(;n;n=n._p)if(p.has(n))return n;r
 const chaqueQ=()=>(doc.qs||[]).filter(q=>!q.off);
 const questions=p=>chaqueQ().filter(q=>{const c=get(q.case);return c?inside(c,p):q.part===p.id});
 let etat_=new Map();
-function etatsRev(){etat_=new Map();if(!doc?.qs)return;for(const q of chaqueQ())if(q.et&&get(q.case)){const v=etat_.get(q.case);etat_.set(q.case,q.et==='ok'&&v!=='part'?'ok':'part')}}
+function etatsRev(){etat_=new Map();if(!doc?.qs)return majNombre();for(const q of chaqueQ())if(q.et&&get(q.case)){const v=etat_.get(q.case);etat_.set(q.case,q.et==='ok'&&v!=='part'?'ok':'part')}majNombre()}
 const pastille=n=>pastilles&&etat_.get(n.id);
 
 /* ---------- le passage du cours qui va avec la partie ---------- */
@@ -54,8 +54,10 @@ function fermerRev(){if(!rvo)return;ss=null;cache=null;largeur(false);render();c
 async function reviser(cible){if(rvo&&!cible){return fermerRev()}commit();closePop();side(false);if(vue!=='carte')setVue('carte');const n=cible&&get(cible);sel=null;multi.clear();ss=null;cache=null;largeur(true);
   rvPart=(n||get(rvPart)&&partDe(get(rvPart))||parties()[0])?.id||null;render();ecran('attente','One moment…');
   if(!web)try{S=await store.sync()}catch{}if(!rvo)return;
-  if(!web&&!S?.compte)return ecran('compte');if(!parties().length&&!n)return ecran('vide');
+  if(!web&&!S?.compte){rvCible=cible||null;return ecran('compte')}if(!parties().length&&!n)return ecran('vide');
   if(!extrait(n||parties()[0])&&!doc.cours)return ecran('cours');if(n)return lancer(n,3);choisir()}
+// le code se crée ici même, d'un seul geste, puis la révision reprend où elle allait
+let rvCible=null;async function creerCode(){ecran('attente','Getting everything ready…');try{if(saveT)saveNow();S=await store.compte('create');toast('Your code is in Settings')}catch(e){return ecran('compte',phrase(e.message))}const c=rvCible;rvCible=null;if(!rvo)return;ecran('attente','One moment…');const n=c&&get(c);rvPart=(n||parties()[0])?.id||null;if(!parties().length&&!n)return ecran('vide');if(!extrait(n||parties()[0])&&!doc.cours)return ecran('cours');n?lancer(n,3):choisir()}
 // l'écran de choix prépare déjà les questions de la partie choisie
 let avance=0;
 function choisir(){ss=null;cache=null;render();ecran('choix');clearTimeout(avance);const p=get(rvPart);avance=setTimeout(()=>{if(rvo&&!ss&&p&&get(p.id)===p&&extrait(p)&&manque(p,rvN))preparer(p,rvN).catch(()=>{})},1500)}
@@ -90,7 +92,7 @@ const pt=c=>`<i class="pt" style="${c?`background:${c}`:'box-shadow:inset 0 0 0 
 const TYPE={exemple:'Find an example',relier:'Connect two ideas',corriger:'Correct the mistake',expliquer:'Explain'};
 function ecran(e,x=''){const b=$('rv').firstElementChild,tete=(t,f='×')=>`<div class="rh"><span>${t}</span><button data-r="${f==='×'?'fermer':'arreter'}" ${f==='×'?'aria-label="Close" title="Close"':''}>${f}</button></div>`;let h='';b.dataset.e=e;
   if(e==='attente')h=tete(ss?.q?'Study':'Study')+`<div class="rw" role="status"><span class="pls"></span><p>${x}</p></div>`;
-  else if(e==='compte')h=tete('Study')+`<h2>You need a Ramure account</h2><p>It’s free, with no email or password. It lets us share the AI fairly between everyone.</p><button class="go" data-r="param">Open Settings</button>`;
+  else if(e==='compte')h=tete('Study')+`<h2>Ready for your first question?</h2><p>To check your answers, the passage you’re studying and your reply go to an AI. Ramure doesn’t keep them.</p><p>Ramure also creates your personal code: no email, no password. It encrypts your maps and finds them on your other devices.</p>${x?`<p class="al">${esc(x)}</p>`:''}<button class="go" data-r="creer">Let’s go</button><button class="go2" data-r="param">I already have a code</button>`;
   else if(e==='vide')h=tete('Study')+`<h2>This map is still empty</h2><p>Add the main sections of your course, then come back here.</p>`;
   else if(e==='cours')h=tete('Study')+`<h2>${doc.cours?'Your course':'Add your course'}</h2><p>Paste the whole chapter, just once. Every question will come from this text.</p><textarea id="rvcours" placeholder="Paste your course here" aria-label="Course text">${esc(doc.cours||'')}</textarea><div class="rl"><button data-r="fichier">Import a file</button><span>Word, text or Markdown</span></div><button class="go" data-r="garder">Save</button><p class="pied">Your course is kept with your map. While you study, only the passage you’re working on and your answers are sent to Cloudflare’s AI.</p>`;
   else if(e==='choix'){const P=parties();if(!P.some(p=>p.id===rvPart))rvPart=P.includes(partDe(get(rvPart)))?partDe(get(rvPart)).id:P[0]?.id;
@@ -105,7 +107,7 @@ function ecran(e,x=''){const b=$('rv').firstElementChild,tete=(t,f='×')=>`<div 
   b.innerHTML=h;b.scrollTop=0;b.querySelectorAll('button').forEach(k=>k.onclick=()=>geste(k.dataset));
   const t=b.querySelector('textarea');if(t){if(t.id==='rvrep')t.onkeydown=k=>{if(k.key==='Enter'&&!k.shiftKey&&!k.isComposing){k.preventDefault();k.stopPropagation();valider()}};t.focus({preventScroll:true})}else b.querySelector('.go')?.focus({preventScroll:true,focusVisible:false})}
 function geste({r,p,n,c}){if(p){rvPart=p;choisir();return centrer(get(p))}if(n){rvN=+n;pref('rvn',n);return choisir()}if(c)return centrer(get(c));
-  if(r==='fermer')fermerRev();else if(r==='arreter')bilan();else if(r==='param'){fermerRev();settings()}else if(r==='cours')ecran('cours');else if(r==='fichier')coursFichier();
+  if(r==='fermer')fermerRev();else if(r==='arreter')bilan();else if(r==='creer')creerCode();else if(r==='param'){fermerRev();tel?connexion():settings().then(()=>{typing=true;drawSet()})}else if(r==='cours')ecran('cours');else if(r==='fichier')coursFichier();
   else if(r==='garder'){const t=$('rvcours').value.trim();if(t&&t.length<300)return toast('This text is too short to ask good questions');if(t.length>4e5)return toast('This text is too long: keep a single chapter');t?doc.cours=t:delete doc.cours;touch();if(!parties().length)return ecran('vide');choisir()}
   else if(r==='debut'){const q=get(rvPart);if(!q)return;if(!extrait(q))return ecran('cours');lancer(q)}else if(r==='valider')valider();else if(r==='contester')valider(true);else if(r==='expliquer')expliquer();
   else if(r==='tard'){const id=ss.l.splice(ss.i,1)[0];if(ss.i<ss.l.length)ss.l.push(id);question()}else if(r==='inutile'){const q=qDe(ss.q);q.off=1;ss.res.delete(q.id);touch();const x=get(ss.p)&&questions(get(ss.p)).find(q=>!q.et&&!ss.l.includes(q.id));if(x)ss.l.push(x.id);question()}

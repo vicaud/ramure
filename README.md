@@ -2,7 +2,7 @@
 
 <p align="center"><img src="images/banniere-en.png" alt="Ramure: a mind map full of text, with coloured branches"></p>
 
-<h3 align="center">Note-taking, reinvented: see your whole course, then prove you understand it.</h3>
+<h3 align="center">Your course becomes a map. Then it quizzes you.</h3>
 
 <p align="center">
 <a href="#download"><b>Download</b></a> &nbsp;·&nbsp;

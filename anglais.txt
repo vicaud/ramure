@@ -292,9 +292,6 @@ Corrige l’erreur|Correct the mistake
 Explique|Explain
 Fermer|Close
 Révision|Study
-Il faut un compte Ramure|You need a Ramure account
-Il est gratuit, sans e-mail ni mot de passe. Il sert à partager équitablement l’IA entre tout le monde.|It’s free, with no email or password. It lets us share the AI fairly between everyone.
-Ouvrir les paramètres|Open Settings
 Cette carte est encore vide|This map is still empty
 Ajoute les grandes parties de ton cours, puis reviens ici.|Add the main sections of your course, then come back here.
 Ton cours|Your course
@@ -568,3 +565,29 @@ Paramètres : enregistrer toutes ses cartes dans un seul fichier et les reprendr
 29 décembre 2026|29 December 2026
 cases|boxes
 case|box
+Ton cours devient une carte.|Your course becomes a map.
+Puis elle t’interroge.|Then it quizzes you.
+Ajoute un chapitre. Ramure en fait une carte, te pose les questions qui comptent et te montre ce qui reste flou.|Add a chapter. Ramure turns it into a map, asks the questions that matter and shows you what’s still unclear.
+Ajouter mon cours|Add my course
+Essayer avec un exemple|Try an example
+Partir d’une carte vide|Start with an empty map
+Un chapitre suffit pour commencer.|One chapter is enough to start.
+Choisir un fichier|Choose a file
+PDF, Word, PowerPoint, texte|PDF, Word, PowerPoint, text
+Colle ton cours ici|Paste your course here
+Faire ma carte|Make my map
+ou|or
+Ce texte est trop court : colle au moins un paragraphe entier|This text is too short: paste at least a full paragraph
+questions à revoir|questions to review
+1 question à revoir|1 question to review
+Prêt pour la première question ?|Ready for your first question?
+Pour te corriger, le passage étudié et ta réponse partent à une IA. Ramure ne les garde pas.|To check your answers, the passage you’re studying and your reply go to an AI. Ramure doesn’t keep them.
+Ramure crée aussi ton code personnel, sans adresse mail ni mot de passe. Il chiffre tes cartes et les retrouve sur tes autres appareils.|Ramure also creates your personal code: no email, no password. It encrypts your maps and finds them on your other devices.
+C’est parti|Let’s go
+Je prépare tout…|Getting everything ready…
+Ton code est rangé dans les Paramètres|Your code is in Settings
+Premier lancement : ajoute ton cours, Ramure en fait une carte et te pose la première question|First launch: add your course, Ramure turns it into a map and asks the first question
+Un chapitre d’exemple, avec ses questions déjà prêtes, pour essayer tout de suite|An example chapter with its questions ready, to try it straight away
+Le code se crée d’un seul geste au moment de réviser|Your code is created in one tap when you start studying
+Un petit nombre sur Réviser montre les questions dont c’est le moment|A small number on Study shows which questions are due
+1er janvier 2027|1 January 2027
