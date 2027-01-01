@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.ramure">
   <uses-permission android:name="android.permission.INTERNET"/>
-  <uses-permission android:name="android.permission.VIBRATE"/>
-  <application android:label="Ramure" android:icon="@mipmap/icone" android:theme="@style/Ramure" android:allowBackup="true" android:hardwareAccelerated="true">
+  <application android:label="Mapi" android:icon="@mipmap/icone" android:theme="@style/Ramure" android:allowBackup="true" android:hardwareAccelerated="true">
     <activity android:name=".Ecran" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize|stateHidden" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|fontScale|locale|layoutDirection">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
     </activity>

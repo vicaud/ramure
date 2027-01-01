@@ -1,19 +1,19 @@
 <p align="right"><a href="README.md">English</a> · <b>Français</b></p>
 
-<p align="center"><img src="images/banniere.png" alt="Ramure : une carte mentale remplie de texte, avec des branches de couleur"></p>
+<p align="center"><img src="images/banniere.png" alt="Mapi : une carte mentale remplie de texte, avec des branches de couleur"></p>
 
 <h3 align="center">Ton cours devient une carte. Puis elle t’interroge.</h3>
 
 <p align="center">
 <a href="#télécharger"><b>Télécharger</b></a> &nbsp;·&nbsp;
-<a href="#en-30-secondes">Voir la vidéo</a> &nbsp;·&nbsp;
+<a href="#en-13-secondes">Voir la vidéo</a> &nbsp;·&nbsp;
 <a href="#réviser">Réviser</a> &nbsp;·&nbsp;
 <a href="#questions">Questions</a>
 </p>
 
-Un cours est un réseau d’idées. Un cahier l’aplatit en lignes. **Ramure lui rend sa forme** : les grandes parties d’un côté, le détail au bout des branches, et tout le chapitre visible d’un seul regard.
+Un cours est un réseau d’idées. Un cahier l’aplatit en lignes. **Mapi lui rend sa forme** : les grandes parties d’un côté, le détail au bout des branches, et tout le chapitre visible d’un seul regard.
 
-Et surtout, Ramure ne s’arrête pas à la prise de notes. Il lit ton cours, te pose les questions qui comptent, et ne valide pas une réponse floue.
+Et surtout, Mapi ne s’arrête pas à la prise de notes. Il lit ton cours, te pose les questions qui comptent, et ne valide pas une réponse floue.
 
 C’est gratuit, sans publicité, et il n’y a rien d’autre à installer.
 
@@ -21,19 +21,19 @@ C’est gratuit, sans publicité, et il n’y a rien d’autre à installer.
 
 | Ton appareil | À télécharger | Ensuite |
 |---|---|---|
-| **Windows** 10 ou 11 | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Ramure-Installation.exe)** | Ouvre le fichier. Si un écran bleu apparaît : « Informations complémentaires », puis « Exécuter quand même ». |
-| **iPhone, iPad** | **[Ouvrir dans Safari](https://ramure.habitsvic.workers.dev/app/)** | Touche Partager, puis « Sur l’écran d’accueil ». Ouvre Ramure depuis ton écran d’accueil. |
-| **Android** 8 ou plus | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Ramure.apk)** | Ouvre le fichier sur ton téléphone et accepte l’installation. |
-| **Linux** (Ubuntu, Debian, Mint) | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Ramure.deb)** | Ouvre le fichier et choisis Installer. |
-| **Linux** (les autres) | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Ramure.AppImage)** | Clic droit, Propriétés, autorise l’exécution, puis ouvre le fichier. |
+| **Windows** 10 ou 11 | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Mapi-Installation.exe)** | Ouvre le fichier. Si un écran bleu apparaît : « Informations complémentaires », puis « Exécuter quand même ». |
+| **iPhone, iPad** | **[Ouvrir dans Safari](https://ramure.habitsvic.workers.dev/app/)** | Touche Partager, puis « Sur l’écran d’accueil ». Ouvre Mapi depuis ton écran d’accueil. |
+| **Android** 8 ou plus | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Mapi.apk)** | Ouvre le fichier sur ton téléphone et accepte l’installation. |
+| **Linux** (Ubuntu, Debian, Mint) | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Mapi.deb)** | Ouvre le fichier et choisis Installer. |
+| **Linux** (les autres) | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Mapi.AppImage)** | Clic droit, Propriétés, autorise l’exécution, puis ouvre le fichier. |
 
 Gratuit, et sans compte obligatoire. Pour retrouver les mêmes cartes partout, crée un compte dans les Paramètres et tape son code sur tes autres appareils.
 
-## En 30 secondes
+## En 13 secondes
 
-<a href="images/ramure.mp4"><img src="images/ramure.webp" alt="Démonstration : créer des cases, voir tout le chapitre, passer en document, répondre à une question"></a>
+<a href="images/mapi.mp4"><img width="300" src="images/mapi.webp" alt="Démonstration : un cours devient une carte, la carte pose une question, les cases cachées se retournent"></a>
 
-<sub>[Ouvrir la vidéo en haute qualité](images/ramure.mp4)</sub>
+<sub>[Ouvrir la vidéo en haute qualité](images/mapi.mp4)</sub>
 
 ## Un chapitre entier, avec tout le détail
 
@@ -61,13 +61,13 @@ La même matière sous deux formes : la carte pour voir les liens, le document p
 
 ## Réviser
 
-Relire donne l’impression de savoir. Ramure vérifie.
+Relire donne l’impression de savoir. Mapi vérifie.
 
 1. Colle ton cours, une seule fois par chapitre.
-2. Choisis une partie. Ramure prépare 3, 5 ou 8 questions de compréhension sur l’essentiel, toutes tirées de ton cours.
+2. Choisis une partie. Mapi prépare 3, 5 ou 8 questions de compréhension sur l’essentiel, toutes tirées de ton cours.
 3. Réponds avec tes mots. Si c’est incomplet, tu reçois un indice, pas la réponse.
 
-<img src="images/contradicteur.gif" alt="Ramure pose une question, signale une réponse incomplète, donne un indice, puis valide">
+<img src="images/contradicteur.gif" alt="Mapi pose une question, signale une réponse incomplète, donne un indice, puis valide">
 
 <img src="images/reviser.png" alt="Les quatre étapes : une question, un indice, la réponse comprise, le bilan">
 
@@ -98,7 +98,7 @@ Pendant la question, la carte cache les cases qui donneraient la réponse. Aprè
 | **Mises à jour** | téléchargées en arrière-plan, installées quand tu le décides |
 
 <details>
-<summary><b>Et la nuit, à quoi ça ressemble ?</b></summary>
+<summary><b>Et la nuit, sur PC, à quoi ça ressemble ?</b></summary>
 <br>
 <img src="images/sombre.png" alt="La même application en mode sombre">
 </details>
@@ -112,7 +112,7 @@ Oui. Les questions utilisent l’offre gratuite de Cloudflare, partagée entre t
 Sur ton appareil. Sur un ordinateur, elles sont dans `Documents/Ramure`. Avec un compte, elles sont aussi chiffrées avant d’être envoyées : le serveur ne peut pas les lire.
 
 **Et pendant une révision ?**
-Le passage étudié et ta réponse sont envoyés en clair à l’IA, le temps de la question. Le serveur de Ramure ne les enregistre pas.
+Le passage étudié et ta réponse sont envoyés en clair à l’IA, le temps de la question. Le serveur de Mapi ne les enregistre pas.
 
 **Et si je perds mon code ?**
 Il ne peut pas être retrouvé. Il reste affiché dans les Paramètres d’un appareil déjà connecté.
@@ -129,7 +129,7 @@ Il n’y a pas encore d’application pour Mac.
 app/       l’application (Electron, JavaScript sans framework)
 serveur/   comptes chiffrés et questions (Cloudflare Workers, D1, Workers AI)
 maj/       la dernière mise à jour, lue par l’application
-exemples/  les cartes montrées ici, à importer dans Ramure
+exemples/  les cartes montrées ici, à importer dans Mapi
 tests/     synchronisation, comptes, révision
 ```
 

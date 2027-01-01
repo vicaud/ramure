@@ -1,7 +1,7 @@
 Unicode true
 !include MUI2.nsh
-Name "Ramure"
-OutFile "Ramure-Installation.exe"
+Name "Mapi"
+OutFile "Mapi-Installation.exe"
 InstallDir "$LOCALAPPDATA\Programs\Ramure"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
@@ -15,8 +15,8 @@ BrandingText " "
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE English
 !insertmacro MUI_LANGUAGE French
-LangString FERMER ${LANG_ENGLISH} "Close Ramure before continuing."
-LangString FERMER ${LANG_FRENCH} "Fermez Ramure avant de continuer."
+LangString FERMER ${LANG_ENGLISH} "Close Mapi before continuing."
+LangString FERMER ${LANG_FRENCH} "Ferme Mapi avant de continuer."
 !define K "Software\Microsoft\Windows\CurrentVersion\Uninstall\Ramure"
 Function .onInit
  retry:
@@ -34,17 +34,19 @@ Section
  SetOutPath $INSTDIR
  File /r "out/Ramure-win32-x64/*"
  WriteUninstaller "$INSTDIR\Desinstaller.exe"
- CreateShortcut "$SMPROGRAMS\Ramure.lnk" "$INSTDIR\Ramure.exe"
- CreateShortcut "$DESKTOP\Ramure.lnk" "$INSTDIR\Ramure.exe"
- WriteRegStr HKCU "${K}" DisplayName Ramure
- WriteRegStr HKCU "${K}" DisplayVersion 2.16.0
+ Delete "$SMPROGRAMS\Ramure.lnk"
+ Delete "$DESKTOP\Ramure.lnk"
+ CreateShortcut "$SMPROGRAMS\Mapi.lnk" "$INSTDIR\Ramure.exe"
+ CreateShortcut "$DESKTOP\Mapi.lnk" "$INSTDIR\Ramure.exe"
+ WriteRegStr HKCU "${K}" DisplayName Mapi
+ WriteRegStr HKCU "${K}" DisplayVersion 3.0.0
  WriteRegStr HKCU "${K}" DisplayIcon "$INSTDIR\Ramure.exe"
  WriteRegStr HKCU "${K}" UninstallString '"$INSTDIR\Desinstaller.exe"'
 SectionEnd
 Section Uninstall
  IfFileExists "$INSTDIR\Ramure.exe" 0 +2
  RMDir /r "$INSTDIR"
- Delete "$SMPROGRAMS\Ramure.lnk"
- Delete "$DESKTOP\Ramure.lnk"
+ Delete "$SMPROGRAMS\Mapi.lnk"
+ Delete "$DESKTOP\Mapi.lnk"
  DeleteRegKey HKCU "${K}"
 SectionEnd

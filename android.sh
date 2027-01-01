@@ -1,5 +1,5 @@
 #!/bin/bash
-# Fabrique Ramure.apk : bash android.sh cle.jks mot-de-passe. Il faut aapt, dalvik-exchange, zipalign, apksigner et un JDK.
+# Fabrique Mapi.apk : bash android.sh cle.jks mot-de-passe. Il faut aapt, dalvik-exchange, zipalign, apksigner et un JDK.
 # La clé signe toutes les versions : sans elle, une nouvelle version ne peut plus remplacer l'ancienne.
 set -e
 cd "$(dirname "$0")"; J=${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}; O=out/android; V=$(node -p "require('./app/package.json').version")
@@ -8,4 +8,4 @@ aapt package -f -m -J $O/gen -M android/AndroidManifest.xml -S android/res -I $J
 javac -nowarn -Xlint:-options -source 8 -target 8 -bootclasspath $J -d $O/classes $(find android/src $O/gen -name '*.java') 2>&1 | grep -v "^Picked\|^Note" || true
 dalvik-exchange --dex --min-sdk-version=26 --output=$O/classes.dex $O/classes
 (cd $O && aapt add a.apk classes.dex >/dev/null); zipalign -f 4 $O/a.apk $O/b.apk
-apksigner sign --ks "$1" --ks-pass "pass:$2" --out Ramure.apk $O/b.apk; rm -f Ramure.apk.idsig; apksigner verify --verbose Ramure.apk | grep -i "^verif"; ls -l Ramure.apk
+apksigner sign --ks "$1" --ks-pass "pass:$2" --out Mapi.apk $O/b.apk; rm -f Mapi.apk.idsig; apksigner verify --verbose Mapi.apk | grep -i "^verif"; ls -l Mapi.apk

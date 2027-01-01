@@ -32,19 +32,19 @@ Image PNG|PNG image
 Copier l’image|Copy image
 Image SVG|SVG image
 Texte simple|Plain text
-Fichier Ramure|Ramure file
+Fichier Mapi|Mapi file
 Création du PDF…|Creating the PDF…
 Export impossible :|Couldn’t export:
 Export impossible|Couldn’t export
 Vertical compact|Compact vertical
 Vers la droite|Left to right
-Mettre à jour Ramure|Update Ramure
+Mettre à jour Mapi|Update Mapi
 Recherche…|Checking…
 La version|Version
 est prête.|is ready.
 demande un nouvel installateur.|needs a new installer.
 Impossible de vérifier pour l’instant.|Couldn’t check right now.
-Ramure est à jour.|Ramure is up to date.
+Mapi est à jour.|Mapi is up to date.
 Redémarrer et mettre à jour|Restart and update
 Télécharger l’installateur|Download the installer
 Plus tard|Later
@@ -204,7 +204,7 @@ Carte trop grande pour une image PNG|This map is too large for a PNG image
 Mode clair|Light mode
 Mode sombre|Dark mode
 Lecture des cartes impossible :|Couldn’t read your maps:
-Bienvenue dans Ramure|Welcome to Ramure
+Bienvenue dans Mapi|Welcome to Mapi
 Créer|Create
 Entrée : dessous|Enter: below
 Tab : à côté|Tab: beside
@@ -353,15 +353,15 @@ Ce texte est trop court pour poser de bonnes questions|This text is too short to
 Ce texte est trop long : garde un seul chapitre|This text is too long: keep a single chapter
 Relis bien la question.|Read the question again carefully.
 27 décembre 2026|27 December 2026
-Réviser : Ramure t’interroge sur ton cours et corrige tes réponses|Study: Ramure quizzes you on your course and marks your answers
+Réviser : Mapi t’interroge sur ton cours et corrige tes réponses|Study: Mapi quizzes you on your course and marks your answers
 Les questions viennent uniquement du cours que tu as ajouté|Every question comes from the course you added
 Des pastilles montrent sur la carte ce qui est compris et ce qui est à revoir|Dots on the map show what you’ve understood and what needs review
 Mises à jour automatiques|Automatic updates
 Cartes mentales verticales, compactes ou horizontales|Vertical, compact or horizontal mind maps
 Vue Document reliée à la carte, avec tableaux, liens et historique|Document view linked to the map, with tables, links and history
-Compte Ramure : les mêmes cartes sur tous tes PC|Ramure account: the same maps on all your PCs
+Compte Mapi : les mêmes cartes sur tous tes PC|Mapi account: the same maps on all your PCs
 Exports PDF, image, Word et Markdown|PDF, image, Word and Markdown export
-Ramure existe en anglais et prend la langue de Windows|Ramure is available in English and follows your Windows language
+Mapi existe en anglais et prend la langue de Windows|Mapi is available in English and follows your Windows language
 Les questions s’écrivent dans la langue de ton cours|Questions are written in the language of your course
 Les deux|Both
 Niveaux|Levels
@@ -466,7 +466,7 @@ Ce fichier ne contient pas de texte|This file contains no text
 Lecture de|Reading
 cartes importées|maps imported
 Ouverture du document…|Opening the document…
-Google télécharge le document : Ramure l’ouvre dès qu’il arrive|Google is downloading the document: Ramure will open it as soon as it arrives
+Google télécharge le document : Mapi l’ouvre dès qu’il arrive|Google is downloading the document: Mapi will open it as soon as it arrives
 Rien n’est arrivé. Ouvre le fichier téléchargé avec Importer|Nothing arrived. Open the downloaded file with Import
 Colle le lien d’un Google Docs, d’un Google Slides ou d’un fichier de ton Drive.|Paste the link to a Google Doc, Google Slides or a file in your Drive.
 Lien du document|Document link
@@ -479,7 +479,7 @@ par lien|by link
 dossier|folder
 Importer un document|Import a document
 Importe tes PDF, Word, PowerPoint et OpenDocument : titres, listes, tableaux et cases à cocher sont gardés|Import your PDF, Word, PowerPoint and OpenDocument files: headings, lists, tables and checkboxes are kept
-Google Docs, Slides et Drive : colle le lien, Ramure s’occupe du reste|Google Docs, Slides and Drive: paste the link, Ramure does the rest
+Google Docs, Slides et Drive : colle le lien, Mapi s’occupe du reste|Google Docs, Slides and Drive: paste the link, Mapi does the rest
 Tu peux aussi déposer un fichier directement dans la fenêtre|You can also drop a file straight onto the window
 Rien ne quitte ton PC : les fichiers sont lus par l’app elle-même|Nothing leaves your PC: files are read by the app itself
 Dépose ton document ici|Drop your document here
@@ -494,15 +494,15 @@ Les deux : glisse la séparation entre la carte et le document, jusqu’à ce qu
 Ctrl + molette sur le document change sa taille, et la limite suit. Ctrl + 0 revient à la normale|Ctrl + wheel on the document changes its size, and the limit follows. Ctrl + 0 resets it
 Pas de connexion|No connection
 Synchronisation de tes cartes…|Syncing your maps…
-Tout est enregistré sur ce PC et partira à la prochaine ouverture.|Everything is saved on this PC and will sync next time you open Ramure.
-Ramure se ferme juste après.|Ramure will close right after.
+Tout est enregistré sur ce PC et partira à la prochaine ouverture.|Everything is saved on this PC and will sync next time you open Mapi.
+Mapi se ferme juste après.|Mapi will close right after.
 Fermer sans attendre|Close without waiting
-Quand tu fermes Ramure, tout s’enregistre et se synchronise avant que la fenêtre se ferme|When you close Ramure, everything is saved and synced before the window closes
+Quand tu fermes Mapi, tout s’enregistre et se synchronise avant que la fenêtre se ferme|When you close Mapi, everything is saved and synced before the window closes
 Sans connexion, tes cartes restent sur le PC et partent à la prochaine ouverture|Offline, your maps stay on the PC and sync next time you open it
 Les deux : la souris change de forme entre la carte et le document, sans poignée|Both: the mouse pointer changes between the map and the document, with no handle
 Curseurs|Pointers
-De nouveaux curseurs, dessinés pour Ramure : ils changent selon ce que tu fais|New pointers, drawn for Ramure: they change with what you’re doing
-Paramètres : garder ceux de Ramure ou ceux de Windows|Settings: keep Ramure’s pointers or use the Windows ones
+De nouveaux curseurs, dessinés pour Mapi : ils changent selon ce que tu fais|New pointers, drawn for Mapi: they change with what you’re doing
+Paramètres : garder ceux de Mapi ou ceux de Windows|Settings: keep Mapi’s pointers or use the Windows ones
 Document : une case grise ou noire dans la carte n’est plus surlignée|Document: a grey or black box on the map is no longer highlighted
 Souligné|Underlined
 Police et style|Font and style
@@ -531,14 +531,14 @@ Seulement les grandes parties|Main parts only
 Jusqu’au niveau|Down to level
 Création de l’image…|Creating the image…
 Enregistrement impossible : l’espace de Safari est plein ou bloqué|Couldn’t save: Safari’s storage is full or blocked
-Ramure sur ton iPhone|Ramure on your iPhone
-Deux gestes suffisent. Ensuite, Ramure s’ouvre comme une vraie app, même sans connexion.|Two taps are enough. Ramure then opens like a real app, even offline.
+Mapi sur ton iPhone|Mapi on your iPhone
+Deux gestes suffisent. Ensuite, Mapi s’ouvre comme une vraie app, même sans connexion.|Two taps are enough. Mapi then opens like a real app, even offline.
 Touche le bouton Partager de Safari. Il est parfois rangé derrière les trois points.|Tap Safari’s Share button. It is sometimes tucked behind the three dots.
 Choisis « Sur l’écran d’accueil », puis Ajouter.|Choose “Add to Home Screen”, then Add.
-Ouvre Ramure depuis ton écran d’accueil et tape ton code là-bas.|Open Ramure from your Home Screen and type your code there.
+Ouvre Mapi depuis ton écran d’accueil et tape ton code là-bas.|Open Mapi from your Home Screen and type your code there.
 Continuer dans le navigateur|Continue in the browser
 Retrouve tes cartes|Find your maps
-Sur ton PC : Ramure, Paramètres, Compte. Tape le même code ici, tes cartes arrivent toutes seules.|On your PC: Ramure, Settings, Account. Type the same code here and your maps arrive on their own.
+Sur ton PC : Mapi, Paramètres, Compte. Tape le même code ici, tes cartes arrivent toutes seules.|On your PC: Mapi, Settings, Account. Type the same code here and your maps arrive on their own.
 Connexion…|Connecting…
 Commencer sans compte|Start without an account
 Tes cartes sont là|Your maps are here
@@ -546,7 +546,7 @@ Les mises à jour s’installent toutes seules.|Updates install on their own.
 Touche une case|Tap a box
 Puis une grosse touche|Then a big key
 Garde le doigt sur une case, puis glisse|Hold a box, then drag
-Ramure arrive sur iPhone, avec les mêmes cartes et le même compte|Ramure comes to iPhone, with the same maps and the same account
+Mapi arrive sur iPhone, avec les mêmes cartes et le même compte|Mapi comes to iPhone, with the same maps and the same account
 Police et style d’une case : Serif, Sans, Arrondie, Machine ou Manuscrite, en gras, italique ou souligné|Font and style for a box: Serif, Sans, Rounded, Typewriter or Handwritten, in bold, italic or underlined
 Dans le document, la police se choisit dans le menu des trois points|In the document, choose the font from the three-dot menu
 Police|Font
@@ -559,7 +559,7 @@ Enregistrer toutes mes cartes|Save all my maps
 Reprendre une sauvegarde|Restore a backup
 Un seul fichier, à garder où tu veux : il passe d’un appareil à l’autre sans compte ni internet.|A single file to keep wherever you like: it moves between devices with no account and no internet.
 Tes cartes sont déjà toutes là|All your maps are already here
-Ramure existe maintenant sur Android et Linux, en plus de Windows et de l’iPhone|Ramure now runs on Android and Linux, as well as Windows and iPhone
+Mapi existe maintenant sur Android et Linux, en plus de Windows et de l’iPhone|Mapi now runs on Android and Linux, as well as Windows and iPhone
 Tout marche sans compte ni internet : les cartes restent sur l’appareil|Everything works with no account and no internet: maps stay on the device
 Paramètres : enregistrer toutes ses cartes dans un seul fichier et les reprendre ailleurs|Settings: save all your maps to a single file and restore them anywhere
 29 décembre 2026|29 December 2026
@@ -567,7 +567,7 @@ cases|boxes
 case|box
 Ton cours devient une carte.|Your course becomes a map.
 Puis elle t’interroge.|Then it quizzes you.
-Ajoute un chapitre. Ramure en fait une carte, te pose les questions qui comptent et te montre ce qui reste flou.|Add a chapter. Ramure turns it into a map, asks the questions that matter and shows you what’s still unclear.
+Ajoute un chapitre. Mapi en fait une carte, te pose les questions qui comptent et te montre ce qui reste flou.|Add a chapter. Mapi turns it into a map, asks the questions that matter and shows you what’s still unclear.
 Ajouter mon cours|Add my course
 Essayer avec un exemple|Try an example
 Partir d’une carte vide|Start with an empty map
@@ -581,12 +581,12 @@ Ce texte est trop court : colle au moins un paragraphe entier|This text is too s
 questions à revoir|questions to review
 1 question à revoir|1 question to review
 Prêt pour la première question ?|Ready for your first question?
-Pour te corriger, le passage étudié et ta réponse partent à une IA. Ramure ne les garde pas.|To check your answers, the passage you’re studying and your reply go to an AI. Ramure doesn’t keep them.
-Ramure crée aussi ton code personnel, sans adresse mail ni mot de passe. Il chiffre tes cartes et les retrouve sur tes autres appareils.|Ramure also creates your personal code: no email, no password. It encrypts your maps and finds them on your other devices.
+Pour te corriger, le passage étudié et ta réponse partent à une IA. Mapi ne les garde pas.|To check your answers, the passage you’re studying and your reply go to an AI. Mapi doesn’t keep them.
+Mapi crée aussi ton code personnel, sans adresse mail ni mot de passe. Il chiffre tes cartes et les retrouve sur tes autres appareils.|Mapi also creates your personal code: no email, no password. It encrypts your maps and finds them on your other devices.
 C’est parti|Let’s go
 Je prépare tout…|Getting everything ready…
 Ton code est rangé dans les Paramètres|Your code is in Settings
-Premier lancement : ajoute ton cours, Ramure en fait une carte et te pose la première question|First launch: add your course, Ramure turns it into a map and asks the first question
+Premier lancement : ajoute ton cours, Mapi en fait une carte et te pose la première question|First launch: add your course, Mapi turns it into a map and asks the first question
 Un chapitre d’exemple, avec ses questions déjà prêtes, pour essayer tout de suite|An example chapter with its questions ready, to try it straight away
 Le code se crée d’un seul geste au moment de réviser|Your code is created in one tap when you start studying
 Un petit nombre sur Réviser montre les questions dont c’est le moment|A small number on Study shows which questions are due
@@ -602,3 +602,45 @@ Ta réponse est gardée.|Your answer is kept.
 Cette question reviendra à la fin|This question will come back at the end
 Question retirée|Question removed
 Réessayer|Try again
+Vibrations|Vibrations
+Qu’est-ce qui te bloque le plus ?|What gets in your way most?
+J’oublie tout après avoir relu|I forget everything after rereading
+C’est normal|That’s normal
+Relire rend le texte familier, et on croit le savoir. Chercher la réponse de mémoire fait bien mieux retenir. C’est ce que Mapi te fait faire.|Rereading makes the text familiar, so you think you know it. Finding the answer from memory makes it stick far better. That’s what Mapi has you do.
+Mes cours sont trop longs|My courses are too long
+On ne retient pas une pile de pages|Nobody remembers a pile of pages
+On retient une structure, puis les détails s’y accrochent. Mapi te montre d’abord les grandes parties, et tu ouvres le reste une branche à la fois.|You remember a structure, and the details hang on to it. Mapi shows you the main sections first, and you open the rest one branch at a time.
+Je ne sais pas si j’ai compris|I can’t tell if I’ve understood
+Seul, c’est difficile à voir|It’s hard to see on your own
+On se rend compte qu’une idée est floue au moment de l’expliquer. Mapi te demande de le faire en deux phrases, puis te dit ce qui manque.|You notice an idea is fuzzy when you try to explain it. Mapi asks you to do that in two sentences, then tells you what’s missing.
+Je repousse toujours|I keep putting it off
+Le plus dur, c’est de commencer|Starting is the hardest part
+Alors on commence petit : une partie, trois questions, quelques minutes. Tu peux t’arrêter quand tu veux, tout est gardé.|So we start small: one section, three questions, a few minutes. You can stop whenever you like, everything is kept.
+C’est pour quand ?|When is it for?
+Dans quelques jours|In a few days
+Rappels dès le lendemain|Reminders from the next day
+Ce mois-ci|This month
+Rappels à 1, 2, 4 et 8 jours|Reminders after 1, 2, 4 and 8 days
+Plus tard dans l’année|Later this year
+Rappels à 1, 3, 7 et 21 jours|Reminders after 1, 3, 7 and 21 days
+Tu préfères des séances de…|How long should a session be?
+questions par séance|questions per session
+Ton plan est prêt|Your plan is ready
+Ce qui est fragile passe toujours en premier|Weak spots always come first
+Passer|Skip
+Ramure devient Mapi, en bleu ciel, avec une nouvelle icône|Ramure becomes Mapi, in sky blue, with a new icon
+Ton cours pousse sous tes yeux : la carte naît du centre, partie par partie|Your course grows before your eyes: the map spreads from the centre, section by section
+Pendant que l’IA prépare, on voit les cases qu’elle lit|While the AI prepares, you see the boxes it is reading
+Quand tu as compris, les cases cachées se retournent|When you’ve understood, the hidden boxes flip over
+Au premier lancement, trois questions règlent la durée des séances et le rythme des rappels|On first launch, three questions set session length and reminder rhythm
+Tout bouge avec le même ressort, et les vibrations suivent tes gestes|Everything moves with the same spring, and vibrations follow your gestures
+Aucune carte ne parle de ça|No map mentions that
+Ce fichier ne passe pas|This file didn’t work
+Coller le texte à la place|Paste the text instead
+C’est tout pour aujourd’hui|That’s all for today
+Les questions gratuites reviennent à|Free questions come back at
+Ta réponse et ta carte sont gardées.|Your answer and your map are kept.
+Ta carte est gardée.|Your map is kept.
+D’accord|OK
+Un petit nuage t’accompagne : il lit, il dort, il saute, et il pleut quand la connexion coupe|A little cloud keeps you company: it reads, sleeps, jumps, and rains when the connection drops
+L’app mobile est toujours claire ; le mode sombre reste sur PC|The mobile app is always light; dark mode stays on the computer

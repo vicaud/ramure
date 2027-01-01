@@ -1,5 +1,15 @@
 # What's new / Nouveautés
 
+## 3.0.0 (1 January 2027)
+- Ramure becomes Mapi, in sky blue, with a new icon. (Ramure devient Mapi, en bleu ciel, avec une nouvelle icône.)
+- A little cloud keeps you company: it reads, sleeps, jumps, and rains when the connection drops. (Un petit nuage t’accompagne : il lit, il dort, il saute, et il pleut quand la connexion coupe.)
+- Your course grows before your eyes: the map spreads from the centre, section by section. (Ton cours pousse sous tes yeux : la carte naît du centre, partie par partie.)
+- While the AI prepares, you see the boxes it is reading. (Pendant que l’IA prépare, on voit les cases qu’elle lit.)
+- When you’ve understood, the hidden boxes flip over. (Quand tu as compris, les cases cachées se retournent.)
+- On first launch, three questions set session length and reminder rhythm. (Au premier lancement, trois questions règlent la durée des séances et le rythme des rappels.)
+- Everything moves with the same spring, and vibrations follow your gestures. (Tout bouge avec le même ressort, et les vibrations suivent tes gestes.)
+- The mobile app is always light; dark mode stays on the computer. (L’app mobile est toujours claire ; le mode sombre reste sur PC.)
+
 ## 2.16.0 (1 January 2027)
 - After adding a course, the map opens on its main sections, readable even on a phone. (Après l’ajout d’un cours, la carte s’ouvre sur ses grandes parties, lisible même sur téléphone.)
 - Study: a line shows your progress, and a tick appears once it’s understood. (Réviser : une ligne montre l’avancée, une coche apparaît quand c’est compris.)

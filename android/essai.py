@@ -17,8 +17,10 @@ def touche(t):
             a,b,c,d=map(int,re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',m[-1]).groups());A('shell','input','tap',str((a+c)//2),str((b+d)//2));time.sleep(2);J.append('touché '+t);return True
         time.sleep(2)
     J.append('ABSENT '+t);return False
-A('install','-r','Ramure.apk');A('logcat','-c');A('shell','svc','wifi','disable');A('shell','svc','data','disable');time.sleep(3)
-A('shell','am','start','-W','-n','app.ramure/.Ecran');time.sleep(12);cap('ouverture')
+A('install','-r','Mapi.apk');A('logcat','-c');A('shell','svc','wifi','disable');A('shell','svc','data','disable');time.sleep(3)
+A('shell','am','start','-W','-n','app.ramure/.Ecran');time.sleep(12)
+if 'responding' in vu():touche('Wait');time.sleep(3)
+cap('ouverture')
 if touche('Start with an empty map') or touche('Partir d’une carte vide'):time.sleep(2);cap('clavier');A('shell','input','text','Hors%sligne');time.sleep(1);cap('ecrit');A('shell','input','keyevent','66');time.sleep(2);cap('touches')
 if touche('My maps') or touche('Mes cartes'):cap('mes-cartes');A('shell','input','keyevent','4');time.sleep(1)
 touche('Hors ligne')

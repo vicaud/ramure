@@ -11,6 +11,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Base64;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
@@ -47,7 +48,7 @@ public class Ecran extends Activity {
     cadre = new FrameLayout(this);
     vue = new WebView(this);
     cadre.addView(vue, new FrameLayout.LayoutParams(-1, -1));
-    sombre = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+    sombre = false; // l'application est toujours claire
     couleurs();
     setContentView(cadre);
     // le clavier passe par-dessus la page, qui apprend seulement sa hauteur : les touches prennent sa place exacte
@@ -155,9 +156,21 @@ public class Ecran extends Activity {
       runOnUiThread(new Runnable() { @Override public void run() { if (sombre != d) { sombre = d; couleurs(); } } });
     }
     @JavascriptInterface public void pret() { maj.pret(); }
+    /** Les vibrations du téléphone lui-même : elles suivent le réglage de l'utilisateur. */
+    @JavascriptInterface public void vibrer(final String q) {
+      runOnUiThread(new Runnable() { @Override public void run() {
+        if (vue == null) return;
+        boolean r = Build.VERSION.SDK_INT >= 30;
+        int k = "reussi".equals(q) ? (r ? 16 : HapticFeedbackConstants.LONG_PRESS)
+              : "rate".equals(q) ? (r ? 17 : HapticFeedbackConstants.LONG_PRESS)
+              : "valider".equals(q) ? HapticFeedbackConstants.CONTEXT_CLICK
+              : "prendre".equals(q) ? HapticFeedbackConstants.LONG_PRESS : HapticFeedbackConstants.KEYBOARD_TAP;
+        vue.performHapticFeedback(k);
+      } });
+    }
     @JavascriptInterface public int hauteur() { return clavier; }
     @JavascriptInterface public void copier(final String t) {
-      runOnUiThread(new Runnable() { @Override public void run() { ((ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Ramure", t)); } });
+      runOnUiThread(new Runnable() { @Override public void run() { ((ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Mapi", t)); } });
     }
     @JavascriptInterface public boolean partager(String b64, String nom, String mime) {
       try {

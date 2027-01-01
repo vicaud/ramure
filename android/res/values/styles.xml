@@ -1,3 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources><color name="fond">#fbfbfa</color><color name="icone">#D26E48</color>
+<resources><color name="fond">#fbfbfa</color><color name="icone">#84CDF8</color>
 <style name="Ramure" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/fond</item><item name="android:statusBarColor">@color/fond</item><item name="android:navigationBarColor">@color/fond</item></style></resources>
