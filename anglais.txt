@@ -568,7 +568,6 @@ case|box
 Ton cours devient une carte.|Your course becomes a map.
 Puis elle t’interroge.|Then it quizzes you.
 Ajoute un chapitre. Mapi en fait une carte, te pose les questions qui comptent et te montre ce qui reste flou.|Add a chapter. Mapi turns it into a map, asks the questions that matter and shows you what’s still unclear.
-Ajouter mon cours|Add my course
 Essayer avec un exemple|Try an example
 Partir d’une carte vide|Start with an empty map
 Un chapitre suffit pour commencer.|One chapter is enough to start.
@@ -624,9 +623,7 @@ Rappels à 1, 2, 4 et 8 jours|Reminders after 1, 2, 4 and 8 days
 Plus tard dans l’année|Later this year
 Rappels à 1, 3, 7 et 21 jours|Reminders after 1, 3, 7 and 21 days
 Tu préfères des séances de…|How long should a session be?
-questions par séance|questions per session
 Ton plan est prêt|Your plan is ready
-Ce qui est fragile passe toujours en premier|Weak spots always come first
 Passer|Skip
 Ramure devient Mapi, en bleu ciel, avec une nouvelle icône|Ramure becomes Mapi, in sky blue, with a new icon
 Ton cours pousse sous tes yeux : la carte naît du centre, partie par partie|Your course grows before your eyes: the map spreads from the centre, section by section
@@ -645,8 +642,69 @@ D’accord|OK
 Un petit nuage t’accompagne : il lit, il dort, il saute, et il pleut quand la connexion coupe|A little cloud keeps you company: it reads, sleeps, jumps, and rains when the connection drops
 L’app mobile est toujours claire ; le mode sombre reste sur PC|The mobile app is always light; dark mode stays on the computer
 Le nuage sourit un peu plus bas, et sa bouche suit son regard|The cloud’s smile sits a little lower and follows its eyes
-La version gratuite contient 100 cartes ; celles que tu as déjà restent toutes ouvertes|The free version holds 100 maps; the ones you already have all stay open
-Tu as tes|You have your
-cartes gratuites|free maps
-Elles restent toutes à toi. Pour en ajouter une, supprime une carte dont tu n’as plus besoin.|They all stay yours. To create a new one, delete one you no longer need.
-Voir mes cartes|See my maps
+Comment se passe ton essai|How your trial works
+Aucun paiement aujourd’hui, aucune carte bancaire|No payment today, no bank card
+Ton cours fait|Your course has
+La version gratuite en contient|The free version holds
+en tout. Essaie sans limite pendant 7 jours.|in total. Try it without limits for 7 days.
+Tu as utilisé tes|You’ve used your
+cases gratuites|free boxes
+Elles restent à toi. Continue sans limite pendant 7 jours.|They stay yours. Carry on without limits for 7 days.
+Aujourd’hui|Today
+Cases illimitées, sur tous tes cours.|Unlimited boxes, for all your courses.
+Dans 5 jours|In 5 days
+Mapi te prévient que l’essai se termine bientôt.|Mapi lets you know the trial is ending soon.
+Dans 7 jours|In 7 days
+Tu choisis : t’abonner, ou revenir à|You choose: subscribe, or go back to
+cases. Rien n’est débité tout seul.|boxes. Nothing is charged automatically.
+Commencer mes 7 jours gratuits|Start my 7 free days
+Ensuite 29,99 € par an, soit 2,50 € par mois,|Then €29.99 a year (€2.50 a month),
+ou 4,99 € par mois|or €4.99 month to month
+Ton essai de 7 jours a commencé|Your 7-day trial has started
+Ton essai se termine dans|Your trial ends in
+jours|days
+jour|day
+Ton essai se termine demain|Your trial ends tomorrow
+Ton essai est terminé|Your trial is over
+Ensuite, tu choisis : t’abonner, ou revenir à|Then you choose: subscribe, or go back to
+cases.|boxes.
+Les abonnements ne sont pas encore ouverts. Ton accès reste complet en attendant.|Subscriptions aren’t open yet. You keep full access in the meantime.
+Formule|Plan
+Essai gratuit, encore|Free trial,
+. Aucune carte bancaire enregistrée.| left. No bank card on file.
+Essai terminé. Ton accès reste complet tant que les abonnements ne sont pas ouverts.|Trial over. You keep full access until subscriptions open.
+Accès complet, offert aux premiers utilisateurs.|Full access, offered to early users.
+Gratuite :|Free:
+cases sur|boxes out of
+Essayer sans limite pendant 7 jours|Try without limits for 7 days
+Tu étudies quoi ?|What are you studying?
+Santé|Health
+Médecine, pharmacie, soins infirmiers|Medicine, pharmacy, nursing
+Droit|Law
+Licence, master, concours|Bachelor’s, master’s, bar exam
+Prépa|Maths and science
+Scientifique, commerce, littéraire|Engineering, physics, economics
+Autre chose|Something else
+Fac, BTS, lycée, concours|Any course, any exam
+Combien de pages à retenir ce semestre ?|How many pages to learn this term?
+Moins de 100|Fewer than 100
+Entre 100 et 500|Between 100 and 500
+Plus de 500|More than 500
+J’ai arrêté de compter|I stopped counting
+Quel organe fabrique l’insuline ?|Which organ makes insulin?
+Le pancréas|The pancreas
+Comment appelle-t-on l’ensemble des décisions rendues par les tribunaux ?|What do we call the body of decisions handed down by courts?
+La jurisprudence|Case law
+Quelle est la dérivée de ln x ?|What is the derivative of ln x?
+Quelle est la capitale de l’Australie ?|What is the capital of Australia?
+Montre-moi|Show me
+Essaie tout de suite|Try it right now
+Trouve la réponse dans ta tête, puis touche la case.|Find the answer in your head, then tap the box.
+Montrer la réponse|Show the answer
+Tu as cherché avant de voir. C’est ça qui fait retenir.|You searched before you saw. That’s what makes it stick.
+Des centaines de pages, un chapitre à la fois|Hundreds of pages, one chapter at a time
+Un chapitre à la fois|One chapter at a time
+questions par séance, les plus fragiles d’abord|questions per session, weakest first
+Un vrai démarrage : quelques questions, une première case à retourner, puis ton plan|A proper start: a few questions, a first box to flip, then your plan
+La version gratuite contient 100 cases ; un essai de 7 jours les rend illimitées, sans carte bancaire|The free version holds 100 boxes; a 7-day trial makes them unlimited, with no bank card
+Si tu avais déjà des cartes, tu gardes l’accès complet|If you already had maps, you keep full access

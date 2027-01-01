@@ -15,7 +15,7 @@ A course is a web of ideas. A notebook flattens it into lines. **Mapi gives it b
 
 It doesn't stop at taking notes, either. Mapi reads your course, asks you the questions that matter, and won't accept a vague answer.
 
-It's free for up to 100 maps, has no ads, and needs nothing else installed.
+It's free for up to 100 boxes, has no ads, and needs nothing else installed.
 
 Mapi speaks English and French, and follows your device's language.
 
@@ -108,7 +108,7 @@ While you answer, the map hides the boxes that would give it away. Afterwards, a
 ## FAQ
 
 **Is it really free?**
-Yes. The questions run on Cloudflare's free tier, which all users share. If the daily limit is reached, they come back at midnight UTC. The free version holds 100 maps.
+Up to 100 boxes, yes. Beyond that, a 7-day trial removes the limit, with no bank card. Subscriptions (€4.99 a month or €29.99 a year) aren't open yet, and until they are, nobody is cut off. The questions run on Cloudflare's free tier, which all users share. If the daily limit is reached, they come back at midnight UTC.
 
 **Which languages does it speak?**
 The app is in English and French. Questions are written in the language of your course, as long as it's one of those two.

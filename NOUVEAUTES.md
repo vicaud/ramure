@@ -1,8 +1,12 @@
 # What's new / Nouveautés
 
+## 3.2.0 (1 January 2027)
+- A proper start: a few questions, a first box to flip, then your plan. (Un vrai démarrage : quelques questions, une première case à retourner, puis ton plan.)
+- The free version holds 100 boxes; a 7-day trial makes them unlimited, with no bank card. (La version gratuite contient 100 cases ; un essai de 7 jours les rend illimitées, sans carte bancaire.)
+- If you already had maps, you keep full access. (Si tu avais déjà des cartes, tu gardes l’accès complet.)
+
 ## 3.1.0 (1 January 2027)
 - The cloud’s smile sits a little lower and follows its eyes. (Le nuage sourit un peu plus bas, et sa bouche suit son regard.)
-- The free version holds 100 maps; the ones you already have all stay open. (La version gratuite contient 100 cartes ; celles que tu as déjà restent toutes ouvertes.)
 
 ## 3.0.0 (1 January 2027)
 - Ramure becomes Mapi, in sky blue, with a new icon. (Ramure devient Mapi, en bleu ciel, avec une nouvelle icône.)

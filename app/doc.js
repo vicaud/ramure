@@ -135,7 +135,7 @@ function caret(id,k,a,id2,k2,z){const b=blk(id,k);if(!b)return;const c=id2?blk(i
 function readBlk(b){const w=document.createTreeWalker(b,4),f=[];let n,t='';while(n=w.nextNode()){const a={L:''};for(let e=n.parentElement;e!==b;e=e.parentElement){const k=UNT[e.tagName],d=e.dataset;if(k)a.L+=k;else if(e.tagName==='MARK'&&!d.g)a.L+='h';for(const q of['c','z','g','l'])if(d[q]&&!a[q])a[q]=d[q]}t+=n.data;f.push([n.length,ms(a)])}return{t,f:rjoin(f)}}
 
 /* ---------- opérations ---------- */
-function dedit(fn){push();dt.id=null;const g=groups(),c=fn();renum(g);done();if(c)caret(...c);dbar()}
+function dedit(fn){push();dt.id=null;const g=groups(),c=fn();renum(g);done();if(c&&dq.get(c[0]))caret(...c);dbar()}
 const drop=(n,to)=>{const l=n._p.children;l.splice(l.indexOf(n),1);if(n.tb&&to)to.tb=[...to.tb||[],...n.tb];if(n.note&&to)to.note=to.note?to.note+'\n'+n.note:n.note};
 function ins(s,t,f){const c=cget(s.a.o,s.a.k);cset(s.a.o,s.a.k,c.t.slice(0,s.a.off)+t+c.t.slice(s.z.off),rjoin(rcut(c.f,0,s.a.off),f||(t?[[t.length,(rcut(c.f,Math.max(0,s.a.off-1),Math.max(1,s.a.off))[0]||[0,''])[1]]]:[]),rcut(c.f,s.z.off,c.t.length)));return[s.a.id,s.a.k,s.a.off+t.length]}
 // efface d'un bloc à l'autre ; les sous-parties non sélectionnées remontent à la place de leur titre
@@ -145,7 +145,7 @@ function wipe(s){const all=bls(),i=all.indexOf(s.a.b),j=all.indexOf(s.z.b),A=cge
   return[s.a.id,s.a.k,s.a.off]}
 function up1(n){const p=n._p,g=p?._p;if(!g)return false;drop(n);insert(n,g,g.children.indexOf(p)+1);n._p=g;return true}
 function down1(n){const l=n._p?.children,i=l?l.indexOf(n):0;if(i<1)return false;const q=l[i-1];drop(n);q.collapsed=false;insert(n,q);n._p=q;return true}
-function enter(s){const o=s.a.o,n=o.n,c=cget(o,s.a.k),off=s.a.off,fresh=(t='',f=[])=>{const x=N(t);if(t&&!plain(f))x.f=f;return x};
+function enter(s){if(!permis())return;const o=s.a.o,n=o.n,c=cget(o,s.a.k),off=s.a.off,fresh=(t='',f=[])=>{const x=N(t);if(t&&!plain(f))x.f=f;return x};
   if(s.a.k==='n'){if(s.empty&&off===c.t.length&&(!c.t||c.t.endsWith('\n'))){const t=c.t.replace(/\n+$/,'');if(t)cset(o,'n',t,rcut(c.f,0,t.length));else{delete n.note;delete n.nf}dnew=null;const x=fresh();n.children.length||!n._p?insert(x,n,0):insert(x,n._p,n._p.children.indexOf(n)+1);return[x.id,'t',0]}return ins(s,'\n')}
   const rest=c.t.slice(s.z.off),rf=rcut(c.f,s.z.off,c.t.length);if(!c.t&&n.co&&!n.children.length){if(n._p?.co)up1(n);else if(n.co!=='p'){n.co='p';delete n.task}else delete n.co;return[n.id,'t',0]}
   if(!c.t&&o.d>1&&!n.children.length&&!n.note){up1(n);return[n.id,'t',0]}
@@ -154,7 +154,7 @@ function enter(s){const o=s.a.o,n=o.n,c=cget(o,s.a.k),off=s.a.off,fresh=(t='',f=
   if(!o.d||n.children.length&&!rest){n.collapsed=false;insert(x,n,0)}else{if(rest){x.children=n.children;n.children=[];if(n.note){x.note=n.note;if(n.nf)x.nf=n.nf;delete n.note;delete n.nf}if(n.tb){x.tb=n.tb;delete n.tb}}else if(n.task)x.task='todo';insert(x,n._p,n._p.children.indexOf(n)+1)}return[x.id,'t',0]}
 function back(s){const o=s.a.o,n=o.n,b=s.a.b,pv=near_(b,-1),c=cget(o,s.a.k);if(s.a.k==='n'){if(!c.t){delete n.note;delete n.nf;dnew=null}const h=cget(o,'t');return[n.id,'t',h.t.length]}
   if(!pv)return null;if(n.co&&n.co!=='p'&&o.d){n.co='p';delete n.task;return[n.id,'t',0]}const po=dq.get(pv.dataset.id),pk=pv.dataset.k,pc=cget(po,pk),end=[po.n.id,pk,pc.t.length];if(!o.d||n.children.length)return end;cset(po,pk,pc.t+c.t,rjoin(pc.f,c.f));drop(n,po.n);return end}
-function para(){const s=dsel();if(!s)return;const o=s.a.o,n=o.n;if(n.co&&s.a.k==='t')return dedit(()=>{const x=N('',[],{co:'p'});insert(x,n._p,n._p.children.indexOf(n)+1);return[x.id,'t',0]});if(s.a.k==='n')return dedit(()=>{const c=cget(o,'n'),x=N(c.t);if(!plain(c.f))x.f=c.f;delete n.note;delete n.nf;dnew=null;insert(x,n,0);return[x.id,'t',s.a.off]});
+function para(){if(!permis())return;const s=dsel();if(!s)return;const o=s.a.o,n=o.n;if(n.co&&s.a.k==='t')return dedit(()=>{const x=N('',[],{co:'p'});insert(x,n._p,n._p.children.indexOf(n)+1);return[x.id,'t',0]});if(s.a.k==='n')return dedit(()=>{const c=cget(o,'n'),x=N(c.t);if(!plain(c.f))x.f=c.f;delete n.note;delete n.nf;dnew=null;insert(x,n,0);return[x.id,'t',s.a.off]});
   dnew=n.id;drawDoc();caret(n.id,'n',(n.note||'').length);dbar()}
 function toPara(){const s=dsel();if(!s||s.a.k==='n')return;const o=s.a.o,n=o.n,i=dl.indexOf(o);if(n.co)return dedit(()=>{n.co='p';delete n.task;return[n.id,'t',s.a.off]});if(!o.d)return toast('Le titre ne peut pas devenir un paragraphe');if(n.children.length)return toast('Cette partie contient des sous-parties');
   dedit(()=>{const q=dl[i-1],c=cget(o,'t'),p=cget(q,'n'),t=p.t?p.t+'\n':'';cset(q,'n',t+c.t,rjoin(p.f,p.t?[[1,'']]:[],c.f));drop(n,q.n);return[q.n.id,'n',t.length+s.a.off]})}
@@ -172,7 +172,7 @@ const eachBlk=fn=>{const s=dsel();if(s)dedit(()=>{parts(s).forEach(fn);return[s.
 const align=v=>eachBlk(q=>{const k=q.k==='n'?'nal':'al';v?q.o.n[k]=v:delete q.o.n[k]});
 const dtask=()=>eachBlk(q=>{if(q.k==='t'&&q.o.d)q.o.n.task?delete q.o.n.task:q.o.n.task='todo'});
 function liste(v){const s=dsel();if(!s||!s.a.o.d)return toast('Place d’abord le curseur dans une partie');dedit(()=>{const n=s.a.o.n,p=n._p;if(n.co){const l=p.children,z={puce:'u',none:'p'}[v]||'o';let i=l.indexOf(n),j=i;const w=n.co;while(l[i-1]?.co===w&&w!=='p')i--;while(l[j+1]?.co===w&&w!=='p')j++;for(;i<=j;i++)l[i].co=z;return[s.a.id,s.a.k,s.a.off]}v?p.ls=v:delete p.ls;return[s.a.id,s.a.k,s.a.off]})}
-function newPart(sub){const s=dsel();const o=s?s.a.o:dl.at(-1),n=o.n;dedit(()=>{const x=N();if(sub||!o.d){n.collapsed=false;insert(x,n)}else insert(x,n._p,n._p.children.indexOf(n)+1);return[x.id,'t',0]})}
+function newPart(sub){if(!permis())return;const s=dsel();const o=s?s.a.o:dl.at(-1),n=o.n;dedit(()=>{const x=N();if(sub||!o.d){n.collapsed=false;insert(x,n)}else insert(x,n._p,n._p.children.indexOf(n)+1);return[x.id,'t',0]})}
 const cell=(id,q,y,x)=>{const c=dh.querySelector(`.tbl[data-id="${id}"][data-q="${q}"] [data-y="${y}"][data-x="${x}"]`);if(c){c.focus();const s=getSelection();s.selectAllChildren(c);s.collapseToEnd();c.scrollIntoView({block:'nearest'})}};
 function table_(){const s=dsel(),o=s?s.a.o:dl.at(-1),n=o.n;dedit(()=>{(n.tb||=[]).push([['','',''],['','',''],['','','']])});cell(n.id,n.tb.length-1,0,0)}
 function tblOp(b,op){const n=dq.get(b.dataset.id)?.n,q=+b.dataset.q;if(!n)return;const a=b._c||{y:0,x:0},t=n.tb[q];let{y,x}=a;dedit(()=>{if(op==='l+')t.splice(++y,0,t[0].map(()=>''));else if(op==='c+'){x++;t.forEach(l=>l.splice(x,0,''))}else if(op==='l-'&&t.length>1)t.splice(y,1);else if(op==='c-'&&t[0].length>1)t.forEach(l=>l.splice(x,1));else if(op==='x'){n.tb.splice(q,1);if(!n.tb.length)delete n.tb}});if(op!=='x')cell(n.id,q,Math.min(y,t.length-1),Math.min(x,t[0].length-1))}
@@ -180,7 +180,7 @@ function linkBox(near){const s=dsel();if(!s||s.empty)return toast('Sélectionne 
   dpop(near,`<form class="row lk"><input id="lkIn" placeholder="https://…" value="${esc(u)}" aria-label="Adresse du lien"><button>OK</button>${u?'<button type="button" data-x>Retirer</button>':''}</form>`);const f=pop.querySelector('form'),go=v=>{closePop();attr('l',v,s)};f.onsubmit=e=>{e.preventDefault();let v=$('lkIn').value.trim();if(v&&!/^[a-z]+:/i.test(v))v='https://'+v;if(!okUrl(v))return toast('Cette adresse n’est pas valable');go(v)};const x=f.querySelector('[data-x]');if(x)x.onclick=()=>go('');$('lkIn').focus()}
 
 // place une structure collée à l'endroit du curseur
-function poser(s,p){const o=s.a.o,n=o.n,neuf=!n._p&&!n.text.trim()&&!n.children.length;if(!n._p)titrer(n,p);replier(p);let hd=n;while(hd.co)hd=hd._p;const tete=[],titres=[];for(const c of p.children)(titres.length||!c.co?titres:tete).push(c);
+function poser(s,p){if(!permis(Math.max(1,count(p))))return;const o=s.a.o,n=o.n,neuf=!n._p&&!n.text.trim()&&!n.children.length;if(!n._p)titrer(n,p);replier(p);let hd=n;while(hd.co)hd=hd._p;const tete=[],titres=[];for(const c of p.children)(titres.length||!c.co?titres:tete).push(c);
   if(p.tb)n.tb=[...n.tb||[],...p.tb];hd.collapsed=false;
   if(tete.length){const h=n===hd?hd:(()=>{let x=n;while(x._p!==hd)x=x._p;return x})();let i=n===hd?0:hd.children.indexOf(h)+1;tete.forEach(c=>insert(c,hd,i++))}
   if(titres.length){const q=hd._p||hd;let i=hd._p?q.children.indexOf(hd)+1:q.children.length;titres.forEach(c=>insert(c,q,i++))}

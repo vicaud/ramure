@@ -67,7 +67,7 @@ ed.addEventListener('beforeinput',e=>{if(e.inputType==='insertLineBreak'||e.inpu
 edit=(f=>(id,o={})=>{const n=get(id);f(id,o);if(n)poser_()})(edit);commit=(f=>()=>{const e=!!editing;f();if(e)pave()})(commit);
 
 /* ---------- ajouter une case ---------- */
-function ajoute(p,i,x={}){commit();clicSon();push();p.collapsed=false;const n=N('',[],x);insert(n,p,i);index();edit(n.id,{isNew:true})}
+function ajoute(p,i,x={}){commit();if(!permis())return;clicSon();push();p.collapsed=false;const n=N('',[],x);insert(n,p,i);index();edit(n.id,{isNew:true})}
 const empile=n=>!V()||!!n._p?._stk;
 const CARTE={
   gauche(){const n=get(sel);if(n._p)return addSib(true);doc.mode==='h'?ajoute(n,n.children.length,{side:'L'}):ajoute(n,0)},
@@ -114,7 +114,7 @@ function ecrire(id,k,off=1e9){bl={id,k};neuf=null;ouvre();poseCar(id,k,off);voir
 function finDoc(){if(!ecrit)return;const s=lisSel(),av=neuf;ecrit=false;neuf=null;if(s)bl={id:s.a.id,k:s.a.k};dh.contentEditable='false';dh.blur();$('dbub').hidden=true;const o=bl&&dq.get(bl.id);dnew=null;
   if(o&&av===bl.id&&bl.k==='t'&&!cget(o,'t').t.trim()&&!o.n.children.length&&!o.n.note&&o.n._p){const u=undo.at(-1)?.sel;const p=o.n._p,i=p.children.indexOf(o.n);undo.pop();drop(o.n);bl={id:(p.children[i-1]||p).id,k:'t'};done()}
   else if(o&&bl.k==='n'&&!o.n.note?.trim()){delete o.n.note;delete o.n.nf;bl.k='t';drawDoc()}marque();pave()}
-function nouvelle(fn){clicSon();ouvre();let id;dedit(()=>{const x=fn();neuf=id=x.id;return[x.id,'t',0]});// créer et écrire s'annulent d'un seul coup
+function nouvelle(fn){if(!permis())return;clicSon();ouvre();let id;dedit(()=>{const x=fn();neuf=id=x.id;return[x.id,'t',0]});// créer et écrire s'annulent d'un seul coup
   dt={id:id+'t',t:Date.now()+3e4};voirBloc()}
 const titreDe=n=>{while(n.co&&n._p)n=n._p;return n},apres=(x,n)=>insert(x,n._p,n._p.children.indexOf(n)+1);
 const DOCT={ecrire(){ecrire(bl.id,bl.k)},
@@ -164,7 +164,7 @@ const parcours=(l,f)=>{for(const n of l){f(n);parcours(n.children,f)}},quand=t=>
 function dessineBib(){const q=norm(bibIn.value.trim()),l=[...docs].sort((a,b)=>(b.updated||0)-(a.updated||0)),o=[];
   for(const x of l){let n=0,vu=null;parcours(x.roots,c=>{n++;if(q&&!vu&&norm(c.text+' '+(c.note||'')).includes(q))vu=c});if(q&&!vu)continue;const nom=nameOf(x),ex=vu&&!norm(nom).includes(q)?vu.text||vu.note:x.roots.flatMap(r=>r.children).slice(0,6).map(c=>c.text.replace(/\s+/g,' ')).filter(Boolean).join(' · ');
     o.push(`<div class="bx${x===doc?' on':''}" data-id="${x.id}"${vu?` data-n="${vu.id}"`:''}><button class="bo"><b>${esc(nom)}</b>${ex?`<span>${esc(ex.slice(0,150))}</span>`:''}<small>${quand(x.updated)} · ${n} ${n>1?'cases':'case'}</small></button><button class="bd" aria-label="Supprimer">${ic('del')}</button></div>`)}
-  bib.querySelector('.bt_ b').innerHTML='Mes cartes'+(nbCartes()>=80?` <small>${nbCartes()} sur ${MAX_}</small>`:'');bib.querySelector('.bl_').innerHTML=o.join('')||mapi('cherche',200)+'<p>Aucune carte ne parle de ça</p>'}
+  bib.querySelector('.bt_ b').innerHTML='Mes cartes'+(!libre()&&total()>=70?` <small>${total()} cases sur ${MAX_}</small>`:'');bib.querySelector('.bl_').innerHTML=o.join('')||mapi('cherche',200)+'<p>Aucune carte ne parle de ça</p>'}
 function biblio(o){if(o){closePop();deplie(false);finDoc();if(editing)commit();if(saveT)saveNow();bibIn.value='';dessineBib();bib.querySelector('.bl_').scrollTop=0}else bibIn.blur();bib.style.transform='';bib.classList.toggle('on',o);bib.inert=!o;poser_()}
 bcar.onclick=()=>biblio(true);bib.querySelector('.bt_ button').onclick=()=>biblio(false);bibIn.oninput=dessineBib;bibIn.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')bibIn.blur()};bib.querySelector('.bn_').onclick=()=>{biblio(false);newDoc()};
 bib.querySelector('.bl_').onclick=e=>{const m=e.target.closest('.bx'),x=m&&docs.find(d=>d.id===m.dataset.id);if(!x)return;if(!e.target.closest('.bd')){const id=m.dataset.n;biblio(false);if(x!==doc)open(x);if(id&&get(id)){if(vue==='doc')return goDoc(id);for(let p=get(id)._p;p;p=p._p)p.collapsed=false;select(id)}return}
