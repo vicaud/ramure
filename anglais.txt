@@ -117,8 +117,8 @@ Flèches, Alt + flèches|Arrows, Alt + arrows
 naviguer, changer l’ordre|navigate, change the order
 copier, couper, coller|copy, cut, paste
 Ctrl + molette|Ctrl + wheel
-Cliquez sur une touche pour la changer.|Click a key to change it.
-Appuyez…|Press…
+Clique sur une touche pour la changer.|Click a key to change it.
+Appuie…|Press…
 Rétablir les raccourcis d’origine|Restore the default shortcuts
 Dans le document|In the document
 nouvelle partie du même niveau|new section at the same level
@@ -135,19 +135,19 @@ Ctrl + Alt + 1 à 4, 0|Ctrl + Alt + 1 to 4, 0
 partie, sous-partie, point, détail, paragraphe|section, subsection, point, detail, paragraph
 Souris et gestes|Mouse and gestures
 Raccourcis d’origine rétablis.|Default shortcuts restored.
-est réservé à l’appli. Essayez une autre touche.|is reserved for the app. Try another key.
-Cette touche sert à écrire. Ajoutez Ctrl ou Alt.|This key is for typing. Add Ctrl or Alt.
+est réservé à l’appli. Essaie une autre touche.|is reserved for the app. Try another key.
+Cette touche sert à écrire. Ajoute Ctrl ou Alt.|This key is for typing. Add Ctrl or Alt.
 «|“
 »|”
 » :|”:
 » passe sur|” is now
 Synchronisé à|Synced at
 fr-FR|en-GB
-Ce compte n’existe plus. Vos cartes restent sur cet appareil.|This account no longer exists. Your maps stay on this device.
+Ce compte n’existe plus. Tes cartes restent sur cet appareil.|This account no longer exists. Your maps stay on this device.
 En attente :|Waiting:
-. Vos cartes sont sur cet appareil.|. Your maps are on this device.
+. Tes cartes sont sur cet appareil.|. Your maps are on this device.
 Synchronisation…|Syncing…
-Compte créé, vos cartes sont synchronisées.|Account created, your maps are synced.
+Compte créé, tes cartes sont synchronisées.|Account created, your maps are synced.
 Impossible :|That didn’t work:
 Multicolore|Multicolour
 Une couleur par branche|One colour per branch
@@ -168,12 +168,12 @@ Chercher une mise à jour|Check for updates
 Compte|Account
 Code illisible|Unreadable code
 Copier|Copy
-Sur l’autre appareil : Paramètres, « J’ai déjà un code ». Gardez ce code : lui seul ouvre vos cartes.|On your other device: Settings, “I already have a code”. Keep this code safe: it’s the only thing that opens your maps.
+Sur l’autre appareil : Paramètres, « J’ai déjà un code ». Garde ce code : lui seul ouvre tes cartes.|On your other device: Settings, “I already have a code”. Keep this code safe: it’s the only thing that opens your maps.
 Synchroniser|Sync
 Se déconnecter|Sign out
 Confirmer la suppression du compte|Confirm account deletion
 Supprimer le compte|Delete account
-Vos cartes sur tous vos appareils, sans e-mail ni mot de passe.|Your maps on all your devices, with no email or password.
+Tes cartes sur tous tes appareils, sans e-mail ni mot de passe.|Your maps on all your devices, with no email or password.
 Connexion|Sign in
 Code du compte|Account code
 Créer mon compte|Create my account
@@ -186,7 +186,7 @@ Dossier indisponible, reprise automatique :|Folder unavailable, will resume auto
 Ouvrir le dossier|Open the folder
 Utiliser plutôt OneDrive ou un dossier|Use OneDrive or a folder instead
 Code copié.|Code copied.
-Les cartes seront effacées du serveur, mais resteront sur vos appareils.|Your maps will be erased from the server but will stay on your devices.
+Les cartes seront effacées du serveur, mais resteront sur tes appareils.|Your maps will be erased from the server but will stay on your devices.
 Ajouter avant|Add before
 Ajouter après|Add after
 Nouvelle idée centrale à gauche|New central idea on the left
@@ -218,7 +218,7 @@ PDF, images|PDF, images
 est installé. Les nouveautés sont dans les Paramètres.|is installed. See what’s new in Settings.
 Numéros automatiques|Automatic numbers
 Numéros masqués|Numbers hidden
-Numéros comme vous les avez tapés|Numbers as you typed them
+Numéros comme tu les as tapés|Numbers as you typed them
 Automatiques : I. A. 1.|Automatic: I. A. 1.
 Comme je les ai tapés|As I typed them
 Masqués|Hidden
@@ -234,13 +234,13 @@ partie|section
 mot|word
 Lié à la carte|Linked to the map
 Séparé de la carte|Separate from the map
-Chaque changement se fait des deux côtés. Cliquez pour séparer.|Every change happens on both sides. Click to separate them.
-Le document et la carte vivent chacun de leur côté. Cliquez pour les lier.|The document and the map are independent. Click to link them.
+Chaque changement se fait des deux côtés. Clique pour séparer.|Every change happens on both sides. Click to separate them.
+Le document et la carte vivent chacun de leur côté. Clique pour les lier.|The document and the map are independent. Click to link them.
 Le titre ne peut pas devenir un paragraphe|The title can’t become a paragraph
 Cette partie contient des sous-parties|This section contains subsections
 Il faut d’abord une partie au-dessus pour descendre à ce niveau|You need a section above before going down to this level
-Placez d’abord le curseur dans une partie|Place the cursor in a section first
-Sélectionnez d’abord les mots du lien|Select the words to link first
+Place d’abord le curseur dans une partie|Place the cursor in a section first
+Sélectionne d’abord les mots du lien|Select the words to link first
 Adresse du lien|Link address
 Retirer|Remove
 Cette adresse n’est pas valable|This address isn’t valid
@@ -273,12 +273,12 @@ Numéros I. A. 1.|I. A. 1. numbers
 Numéros 1. 1.1.|1. 1.1. numbers
 Sommaire|Contents
 Historique|History
-Cliquez sur une version pour la reprendre. Vous pourrez annuler.|Click a version to restore it. You can undo this.
-Les versions apparaîtront ici au fil de vos modifications.|Versions will appear here as you make changes.
+Clique sur une version pour la reprendre. Tu pourras annuler.|Click a version to restore it. You can undo this.
+Les versions apparaîtront ici au fil de tes modifications.|Versions will appear here as you make changes.
 Cette version ne peut pas être lue|This version can’t be read
 Version du|Version from
 reprise|restored
-Placez d’abord le curseur dans le texte|Place the cursor in the text first
+Place d’abord le curseur dans le texte|Place the cursor in the text first
 Niveaux affichés|Visible levels
 Tout|All
 Le cours ne parle pas assez de cette partie pour poser de bonnes questions.|Your course doesn’t say enough about this section to ask good questions.
@@ -427,7 +427,7 @@ Coloration intelligente|Smart colours
 Une couleur par grande partie|One colour per main section
 Couleurs retirées|Colours removed
 Couleurs|Colours
-Les titres reprennent les couleurs de la carte. Cliquez pour les enlever.|Headings use the map’s colours. Click to remove them.
+Les titres reprennent les couleurs de la carte. Clique pour les enlever.|Headings use the map’s colours. Click to remove them.
 Surligner les titres avec les couleurs de la carte|Highlight headings with the map’s colours
 Coloration intelligente : un bouton donne une couleur à chaque grande partie|Smart colours: one button gives each main section its own colour
 Document : les titres sont surlignés avec les couleurs de la carte, à activer ou non|Document: headings are highlighted with the map’s colours, on or off
@@ -591,3 +591,14 @@ Un chapitre d’exemple, avec ses questions déjà prêtes, pour essayer tout de
 Le code se crée d’un seul geste au moment de réviser|Your code is created in one tap when you start studying
 Un petit nombre sur Réviser montre les questions dont c’est le moment|A small number on Study shows which questions are due
 1er janvier 2027|1 January 2027
+Après l’ajout d’un cours, la carte s’ouvre sur ses grandes parties, lisible même sur téléphone|After adding a course, the map opens on its main sections, readable even on a phone
+Réviser : une ligne montre l’avancée, une coche apparaît quand c’est compris|Study: a line shows your progress, and a tick appears once it’s understood
+Si la connexion coupe pendant une question, ta réponse est gardée et tu peux réessayer|If the connection drops during a question, your answer is kept and you can try again
+Une question retirée ou un groupe de cases supprimé peut être repris avec Annuler|A removed question or a deleted group of boxes can be brought back with Undo
+Sur Android, une légère vibration au toucher|On Android, a light vibration on touch
+cases supprimées|boxes deleted
+Introuvable dans cette carte :|Not found in this map:
+Ta réponse est gardée.|Your answer is kept.
+Cette question reviendra à la fin|This question will come back at the end
+Question retirée|Question removed
+Réessayer|Try again

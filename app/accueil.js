@@ -11,7 +11,7 @@ function bienvenue(pas=1){const c=$('help').firstElementChild,fin=()=>{$('help')
     fichier(){const i=document.createElement('input');i.type='file';if(!tel)i.accept=FORMATS.map(x=>'.'+x).join(',');i.onchange=async()=>{if(!i.files.length)return;fin();const av=doc;await importer(await lus(i.files));if(doc!==av)apresCours()};i.click()},
     async carte(){const t=c.querySelector('textarea').value.trim();if(t.length<200)return toast('Ce texte est trop court : colle au moins un paragraphe entier');fin();const av=doc;await importer([{name:(lg==='en'?'My course':'Mon cours')+'.txt',buf:new TextEncoder().encode(t).buffer}]);if(doc!==av){doc.cours=t.slice(0,4e5);touch();apresCours()}}})[b.dataset.b]())}
 // la carte apparaît d'abord, entière ; la révision s'ouvre juste après
-function apresCours(){setVue('carte');fit();setTimeout(()=>{if(!rvo&&!editing)reviser()},900)}
+function apresCours(){if(doc.roots.flatMap(sous).length>20)for(const r of doc.roots)for(const n of r.children)n.collapsed=n.children.length>0;touch();setVue('carte');render();fit();setTimeout(()=>{if(!rvo&&!editing)reviser()},1500)}
 function exemple(){const x=EXEMPLES[lg],d=adopt(parse(x.carte),x.titre);docs.push(d);d._ex=1;const l=d.roots.flatMap(sous),par=t=>l.find(n=>n.text.startsWith(t)),p=par(x.partie);
   d.qs=x.qs.map(q=>({id:uid(),q:q.q,type:q.type,points:q.points,indices:q.indices,passage:q.passage,part:p.id,case:par(q.case).id}));delete d._ex;d.roots.forEach(replier);open(d);touch();saveNow();setVue('carte');setTimeout(()=>{if(!rvo)reviser(p.id)},900)}
 

@@ -1,5 +1,12 @@
 # What's new / Nouveautés
 
+## 2.16.0 (1 January 2027)
+- After adding a course, the map opens on its main sections, readable even on a phone. (Après l’ajout d’un cours, la carte s’ouvre sur ses grandes parties, lisible même sur téléphone.)
+- Study: a line shows your progress, and a tick appears once it’s understood. (Réviser : une ligne montre l’avancée, une coche apparaît quand c’est compris.)
+- If the connection drops during a question, your answer is kept and you can try again. (Si la connexion coupe pendant une question, ta réponse est gardée et tu peux réessayer.)
+- A removed question or a deleted group of boxes can be brought back with Undo. (Une question retirée ou un groupe de cases supprimé peut être repris avec Annuler.)
+- On Android, a light vibration on touch. (Sur Android, une légère vibration au toucher.)
+
 ## 2.15.0 (1 January 2027)
 - First launch: add your course, Ramure turns it into a map and asks the first question. (Premier lancement : ajoute ton cours, Ramure en fait une carte et te pose la première question.)
 - An example chapter with its questions ready, to try it straight away. (Un chapitre d’exemple, avec ses questions déjà prêtes, pour essayer tout de suite.)

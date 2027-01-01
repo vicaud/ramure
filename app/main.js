@@ -60,7 +60,7 @@ ipcMain.handle('sync',async(_e,to)=>{try{
   if(to==='now')run();
   else if(to==='pc')await stopAll();
   else if(to==='open')await shell.openPath(cfg.sync&&isDir(cfg.sync.dir)?cfg.sync.dir:dir());
-  else if(to){let c;if(to==='other'){const r=await dialog.showOpenDialog(win,{title:T('Dossier partagé entre vos PC'),properties:['openDirectory','createDirectory']});if(r.canceled||!r.filePaths[0])return{ok:true,v:info()};const d=r.filePaths[0];if(path.resolve(d)===path.resolve(dir()))throw Error('ce dossier est déjà celui de ce PC');c={id:'other',name:path.basename(d)||d,dir:d}}
+  else if(to){let c;if(to==='other'){const r=await dialog.showOpenDialog(win,{title:T('Dossier partagé entre tes PC'),properties:['openDirectory','createDirectory']});if(r.canceled||!r.filePaths[0])return{ok:true,v:info()};const d=r.filePaths[0];if(path.resolve(d)===path.resolve(dir()))throw Error('ce dossier est déjà celui de ce PC');c={id:'other',name:path.basename(d)||d,dir:d}}
     else{const k=clouds().find(x=>x.id===to);if(!k)throw Error('service introuvable');if(!k.dir){await shell.openExternal('https://www.google.com/drive/download/');return{ok:true,v:info()}}c={id:k.id,name:k.name,dir:path.join(k.dir,'Ramure')};fs.mkdirSync(c.dir,{recursive:true})}
     await stopAll();cfg.sync=c;saveCfg();run()}
   return{ok:true,v:info()}}catch(e){return{ok:false,error:T(e.message||e)}}});
@@ -104,7 +104,7 @@ ipcMain.handle('pdf',async(_e,{svg,html,suite,name,to})=>{try{
   if(to==='ask'){const r=await dialog.showSaveDialog(win,{title:T('Exporter en PDF'),defaultPath:path.join(app.getPath('documents'),n+'.pdf'),filters:[{name:'PDF',extensions:['pdf']}]});if(r.canceled||!r.filePath)return{ok:true,v:{}};fs.writeFileSync(r.filePath,html?await docPdf(String(html),!!suite):await makePdf(svg));return{ok:true,v:{message:T('PDF enregistré')}}}
   const c=clouds().find(x=>x.id===to);if(!c)throw Error('emplacement introuvable');const data=await makePdf(svg);
   if(c.dir){const d=path.join(c.dir,'Ramure');fs.mkdirSync(d,{recursive:true});fs.writeFileSync(freeName(d,n),data);return{ok:true,v:{message:T('PDF ajouté dans $, dossier Ramure',c.name)}}}
-  const d=path.join(dir(),'Exports');fs.mkdirSync(d,{recursive:true});const f=freeName(d,n);fs.writeFileSync(f,data);await shell.openExternal('https://drive.google.com/drive/my-drive');shell.showItemInFolder(f);return{ok:true,v:{message:T('Glissez le PDF dans la page Google Drive')}}
+  const d=path.join(dir(),'Exports');fs.mkdirSync(d,{recursive:true});const f=freeName(d,n);fs.writeFileSync(f,data);await shell.openExternal('https://drive.google.com/drive/my-drive');shell.showItemInFolder(f);return{ok:true,v:{message:T('Glisse le PDF dans la page Google Drive')}}
 }catch(e){return{ok:false,error:T(e.message||e)}}});
 app.whenReady().then(()=>{
   if(maj){setTimeout(maj.chercher,6000);setInterval(maj.chercher,216e5)}

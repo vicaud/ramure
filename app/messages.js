@@ -21,8 +21,8 @@ module.exports={
 'ce passage est trop long':'this passage is too long',
 'ce compte n’existe plus':'this account no longer exists',
 'ce passage est trop court':'this passage is too short',
-'Dossier partagé entre vos PC':'Shared folder between your PCs',
+'Dossier partagé entre tes PC':'Shared folder between your PCs',
 'Exporter en PDF':'Export as PDF',
 'PDF enregistré':'PDF saved',
 'PDF ajouté dans $, dossier Ramure':'PDF added to $, in the Ramure folder',
-'Glissez le PDF dans la page Google Drive':'Drag the PDF into the Google Drive page'};
+'Glisse le PDF dans la page Google Drive':'Drag the PDF into the Google Drive page'};

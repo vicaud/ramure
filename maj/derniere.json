@@ -1,20 +1,22 @@
 {
- "version": "2.15.0",
+ "version": "2.16.0",
  "date": "1er janvier 2027",
  "notes": [
-  "Premier lancement : ajoute ton cours, Ramure en fait une carte et te pose la première question",
-  "Un chapitre d’exemple, avec ses questions déjà prêtes, pour essayer tout de suite",
-  "Le code se crée d’un seul geste au moment de réviser",
-  "Un petit nombre sur Réviser montre les questions dont c’est le moment"
+  "Après l’ajout d’un cours, la carte s’ouvre sur ses grandes parties, lisible même sur téléphone",
+  "Réviser : une ligne montre l’avancée, une coche apparaît quand c’est compris",
+  "Si la connexion coupe pendant une question, ta réponse est gardée et tu peux réessayer",
+  "Une question retirée ou un groupe de cases supprimé peut être repris avec Annuler",
+  "Sur Android, une légère vibration au toucher"
  ],
  "notes_en": [
-  "First launch: add your course, Ramure turns it into a map and asks the first question",
-  "An example chapter with its questions ready, to try it straight away",
-  "Your code is created in one tap when you start studying",
-  "A small number on Study shows which questions are due"
+  "After adding a course, the map opens on its main sections, readable even on a phone",
+  "Study: a line shows your progress, and a tick appears once it’s understood",
+  "If the connection drops during a question, your answer is kept and you can try again",
+  "A removed question or a deleted group of boxes can be brought back with Undo",
+  "On Android, a light vibration on touch"
  ],
  "electron": 45,
- "fichier": "ramure-2.15.0.json.gz",
- "taille": 1192387,
- "sha256": "71c859d7de2006be84a2ce21d9501f1c4734272d2e919062c06f38e6d19e4847"
+ "fichier": "ramure-2.16.0.json.gz",
+ "taille": 1193618,
+ "sha256": "0ea31c7f989c853e85562418a0fa327bb77e6b6d5a91ec401f2ef2e54e976b52"
 }

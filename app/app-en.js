@@ -213,7 +213,7 @@ function addRoot(x=(W()/2-view.x)/view.z,y=(HE()/2-view.y)/view.z,from){commit()
 function remove(){let l=picked();if(!l.length)return;const keep=doc.roots.every(r=>l.includes(r))?doc.roots[0]:null;l=l.filter(n=>n!==keep);
   if(!l.length){toast('The last central idea can’t be deleted');return}
   const t=l.filter(n=>!l.some(m=>m!==n&&inside(n,m))),f=t[0],b=f._p?f._p.children:doc.roots,i=b.indexOf(f),up=f._p;
-  change(()=>{t.forEach(detach);sel=(keep||(t.length===1&&(b[i]||b[i-1]))||up)?.id||null;multi.clear()})}
+  change(()=>{t.forEach(detach);sel=(keep||(t.length===1&&(b[i]||b[i-1]))||up)?.id||null;multi.clear()});const nb=t.flatMap(sous).length,n_=undo.length,d_=doc;if(!tel&&nb>1)toast(nb+' boxes deleted',()=>{if(doc===d_&&undo.length===n_)swap(undo,redo)})}
 const cyc={undefined:'todo',todo:'done',done:undefined};
 function task(id){const l=id?[get(id)]:picked();if(l[0])change(()=>{const v=cyc[l[0].task];l.forEach(n=>n.task=v)})}
 function fold(id=sel){const n=get(id);if(n&&n.children.length)change(()=>{n.collapsed=!n.collapsed;if(n.collapsed&&sel&&inside(get(sel),n))sel=n.id})}
@@ -318,7 +318,7 @@ function drawSet(msg){const seg=(k,l,v)=>`<div class="seg">${l.map(([t,x])=>`<bu
     if(k==='base'){baseCol=v;pref('base',v);if('couleurs'in doc){delete doc.couleurs;touch()}render()}else if(k==='theme'){pref('theme',v);theme()}else if(k==='bare'){if(bare!==(v==='1'))frames()}else if(k==='langue'){commit();if(saveT)saveNow();store.langue(v);return}else if(k==='uni'){uni=v==='1';pref('uni',v);render()}else if(k==='curs'){pref('curs',v);curseurs(v==='1')}else if(k==='sons'){sons=v==='1';pref('sons',v);clicSon()}else if(k==='dots'){pastilles=v==='1';pref('dots',v);render()}else if(k==='typing'){typing=true;drawSet();return $('codeIn').focus()}else if(k==='folder')folder=true;else try{commit();if(saveT)saveNow();S=await store.sync(v)}catch(e){msg='That didn’t work: '+e.message}drawSet(msg)});const f=$('set').querySelector('form');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('codeIn').value;compte('login',v).then(()=>{if($('codeIn')){$('codeIn').value=v;$('codeIn').focus()}})}}
 const closeSet=()=>{$('set').hidden=true;cv.focus()};
 $('set').onclick=e=>{if(e.target===$('set'))closeSet()};
-let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),2600)}
+let tt;function toast(m,f){const t_=$('toast');t_.textContent=m;t_.classList.toggle('agir',!!f);if(f){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{t_.classList.remove('show');f()};t_.append(b)}$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),f?6000:2600)}
 
 /* ---------- souris ---------- */
 let D=null,hov=null;const world=e=>({x:(e.clientX-view.x)/view.z,y:(e.clientY-view.y)/view.z});
@@ -427,8 +427,8 @@ function parse(t){const out=[],stk=[];let head=0;for(let line of t.replace(/\r/g
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function search(o){$('q').hidden=!o;if(o){$('q').focus();$('q').select()}else vue==='doc'?dh.focus():cv.focus()}
 $('bFind').onclick=()=>search($('q').hidden);
-function find(next){const q=norm($('q').value.trim());if(!q)return;if(vue==='doc'){const l=dl.filter(o=>norm(o.n.text+' '+(o.n.note||'')).includes(q)),i=l.findIndex(o=>o.n.id===find.at);if(!l.length)return toast('No results');const o=l[next?(i+1)%l.length:0];find.at=o.n.id;const b=blk(o.n.id);b.scrollIntoView({block:'center'});b.classList.add('vu');setTimeout(()=>b.classList.remove('vu'),1400);return}
-  const l=[...map.values()].filter(n=>norm(n.text+' '+(n.note||'')).includes(q));if(!l.length){toast('No results');return}const i=l.findIndex(n=>n.id===sel),n=l[next?(i+1)%l.length:Math.max(0,i)];for(let p=n._p;p;p=p._p)p.collapsed=false;select(n.id)}
+function find(next){const q=norm($('q').value.trim());if(!q)return;if(vue==='doc'){const l=dl.filter(o=>norm(o.n.text+' '+(o.n.note||'')).includes(q)),i=l.findIndex(o=>o.n.id===find.at);if(!l.length)return toast('Not found in this map:'+' '+$('q').value.trim());const o=l[next?(i+1)%l.length:0];find.at=o.n.id;const b=blk(o.n.id);b.scrollIntoView({block:'center'});b.classList.add('vu');setTimeout(()=>b.classList.remove('vu'),1400);return}
+  const l=[...map.values()].filter(n=>norm(n.text+' '+(n.note||'')).includes(q));if(!l.length){toast('Not found in this map:'+' '+$('q').value.trim());return}const i=l.findIndex(n=>n.id===sel),n=l[next?(i+1)%l.length:Math.max(0,i)];for(let p=n._p;p;p=p._p)p.collapsed=false;select(n.id)}
 $('q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();find(true)}else if(e.key==='Escape')search(false);if(!e.ctrlKey)e.stopPropagation()};
 
 /* ---------- cartes ---------- */
