@@ -1,0 +1,74 @@
+ABSENT Start with an empty map
+ABSENT Partir d’une carte vide
+touché My maps
+ABSENT Hors ligne
+ABSENT Below
+ABSENT En dessous
+touché Document
+
+Activity Resolver Table:
+  Non-Data Actions:
+      com.android.webview.SHOW_DEV_UI:
+        66a6aee com.google.android.webview/org.chromium.android_webview.devui.MainActivity filter 9f83b8f
+          Action: "com.android.webview.SHOW_DEV_UI"
+          Category: "android.intent.category.DEFAULT"
+      android.settings.WEBVIEW_LICENSE:
+        711e1c com.google.android.webview/org.chromium.android_webview.nonembedded.LicenseActivity filter cfe8a25
+          Action: "android.settings.WEBVIEW_LICENSE"
+          Category: "android.intent.category.DEFAULT"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      android.accounts.action.ACCOUNT_REMOVED:
+        8800008 com.google.android.webview/com.google.android.libraries.phenotype.client.stable.AccountRemovedBroadcastReceiver filter cb2a3a1
+          Action: "android.accounts.action.ACCOUNT_REMOVED"
+      com.google.android.libraries.appdoctor.ACTION_TELE_DOCTOR_FIX:
+        41647fa com.google.android.webview/com.android.webview.chromium.SafeModeAppDoctorReceiver filter cc701ab
+          Action: "com.google.android.libraries.appdoctor.ACTION_TELE_DOCTOR_FIX"
+      com.google.android.gms.phenotype.UPDATE:
+        570e9c6 com.google.android.webview/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver filter d720d87
+          Action: "com.google.android.gms.phenotype.UPDATE"
+
+Service Resolver Table:
+  Non-Data Actions:
+      com.google.android.libraries.phenotype.registration.PhenotypeMetadataHo
+
+ 18:45:53.383   840   873 V WindowManagerShell: Transition requested: android.os.BinderProxy@53ca293 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=app.ramure/.Ecran } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{app.ramure/app.ramure.Ecran} numActivities=0 lastActiveTime=59784 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@50c32d0} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-02 18:45:53.385   523  2285 I ImeTracker: app.ramure:6fa0dde2: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-02 18:45:53.385   523  2285 I ImeTracker: app.ramure:6fa0dde2: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 18:45:53.395   523  2396 I WindowManager: WIN DEATH: Window{1e6ffba u0 app.ramure/app.ramure.Ecran}
+01-02 18:45:53.396   523  2396 W InputManager-JNI: Input channel object '1e6ffba app.ramure/app.ramure.Ecran (client)' was disposed without first being removed with the input manager!
+01-02 18:45:53.440   523   544 W WindowManager: Failed to deliver inset control state change to w=Window{1e6ffba u0 app.ramure/app.ramure.Ecran EXITING}
+01-02 18:45:53.480   523   537 V ActivityManager: Got obituary of 3673:app.ramure
+01-02 18:45:53.554  1059  1059 D CarrierSvcBindHelper: onHandleForceStop: [app.ramure]
+01-02 18:45:54.541   523  2285 V SplashScreenExceptionList: SplashScreen checking exception for package app.ramure (target sdk:34) -> false
+01-02 18:45:54.546   523  2285 I ActivityTaskManager: Add Task{fbb3dd #8 type=standard A=10192:app.ramure} to hidden list because adding Task{3b9ecbe #9 type=standard A=10192:app.ramure}
+01-02 18:45:54.556   523  2285 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.ramure/.Ecran} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 18:45:54.609   523  2107 D CoreBackPreview: Window{c1a1235 u0 Splash Screen app.ramure}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@eb2f358, mPriority=0, mIsAnimationCallback=false}
+01-02 18:45:54.631   523   552 I ActivityManager: Start proc 5261:app.ramure/u0a192 for next-top-activity {app.ramure/app.ramure.Ecran}
+01-02 18:45:54.683  5261  5261 I app.ramure: Using CollectorTypeCC GC.
+01-02 18:45:54.684  5261  5261 W app.ramure: Unexpected CPU variant for x86: x86_64.
+01-02 18:45:54.684  5261  5261 W app.ramure: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-02 18:45:54.686  5261  5261 E app.ramure: Not starting debugger since process cannot load the jdwp agent.
+01-02 18:45:54.844   523   544 W WindowManager: Failed to deliver inset control state change to w=Window{1e6ffba u0 app.ramure/app.ramure.Ecran EXITING}
+01-02 18:45:54.849   523   540 V WindowManager: Sent Transition #10 createdAt=01-02 18:45:53.377 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=app.ramure/.Ecran } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{app.ramure/app.ramure.Ecran} numActivities=0 lastActiveTime=59784 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{cef2106 Task{fbb3dd #8 type=standard A=10192:app.ramure}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-02 18:45:54.849   523   540 V WindowManager:     info={id=10 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{114e7a3 Task{3b9ecbe #9 type=standard A=10192:app.ramure}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0xbd046 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{cef2106 Task{fbb3dd #8 type=standard A=10192:app.ramure}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0xfe7f8a0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{13213a3 token=android.os.Binder@80b06d2})/@0x3da6a95 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+01-02 18:45:54.909  5261  5261 D nativeloader: Configuring clns-6 for other apk /data/app/~~lQ2a8XYxpJKYlV4Hc_zQVQ==/app.ramure-mgT2jF52SFs435SLGyvcUg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~lQ2a8XYxpJKYlV4Hc_zQVQ==/app.ramure-mgT2jF52SFs435SLGyvcUg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.ramure
+01-02 18:45:54.922  5261  5261 V GraphicsEnvironment: ANGLE GameManagerService for app.ramure: false
+01-02 18:45:54.922  5261  5261 V GraphicsEnvironment: app.ramure is not listed in per-application setting
+01-02 18:45:55.025   523  2297 W WindowManager: Exception thrown during dispatchAppVisibility Window{1e6ffba u0 app.ramure/app.ramure.Ecran EXITING}
+01-02 18:45:55.028   523  2297 W WindowManager: Failed to deliver inset control state change to w=Window{1e6ffba u0 app.ramure/app.ramure.Ecran EXITING}
+01-02 18:45:55.149  5261  5261 W app.ramure: Entry not found
+01-02 18:45:55.389   523   552 I ActivityManager: Start proc 5301:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {app.ramure/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 18:45:55.395  5261  5303 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-02 18:45:55.437  5261  5304 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/app.ramure/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-02 18:45:55.437  5261  5304 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+01-02 18:45:55.531  5301  5301 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-02 18:45:55.624   523   537 D CoreBackPreview: Window{ce100c4 u0 app.ramure/app.ramure.Ecran}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4fbd83a, mPriority=0, mIsAnimationCallback=false}
+01-02 18:45:56.060   523  2285 D CoreBackPreview: Window{c1a1235 u0 Splash Screen app.ramure EXITING}: Setting back callback null
+01-02 18:45:56.060   523   540 I ActivityTaskManager: Displayed app.ramure/.Ecran for user 0: +1s524ms
+01-02 18:45:56.074   523  2285 W InputManager-JNI: Input channel object 'c1a1235 Splash Screen app.ramure (client)' was disposed without first being removed with the input manager!
+01-02 18:45:56.274  1552  1552 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.ramure fieldId=0 fieldName=null extras=null}, false)
+01-02 18:45:56.860  1707  2429 W A       : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+01-02 18:45:57.020  1400  1493 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+01-02 18:45:57.042  1400  1493 E bwfc    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
