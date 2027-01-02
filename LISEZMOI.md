@@ -2,7 +2,7 @@
 
 <p align="center"><img src="images/banniere.png" alt="Nuaji : une carte mentale remplie de texte, avec des branches de couleur"></p>
 
-<h3 align="center">Ton cours devient une carte. Puis elle t’interroge.</h3>
+<h3 align="center">Tes notes deviennent une carte mentale.</h3>
 
 <p align="center">
 <a href="#télécharger"><b>Télécharger</b></a> &nbsp;·&nbsp;
@@ -11,9 +11,13 @@
 <a href="#questions">Questions</a>
 </p>
 
-Un cours est un réseau d’idées. Un cahier l’aplatit en lignes. **Nuaji lui rend sa forme** : les grandes parties d’un côté, le détail au bout des branches, et tout le chapitre visible d’un seul regard.
+**Nuaji crée des cartes mentales et prend tes notes.** Tu écris, il met en forme. Ou tu lui donnes un document, une photo, un audio, et il dessine la carte pour toi.
 
-Et surtout, Nuaji ne s’arrête pas à la prise de notes. Il lit ton cours, te pose les questions qui comptent, et ne valide pas une réponse floue.
+- **Simple** : Entrée pour une nouvelle case, et tout s’aligne tout seul.
+- **Intelligent** : il trouve l’ordre le plus logique, et range une carte en désordre d’un seul bouton.
+- **Intuitif** : la carte pour voir les liens, le document pour lire. Tu modifies l’un, l’autre suit.
+
+Et quand tu veux retenir, Nuaji t’interroge sur ce que tu as écrit.
 
 C’est gratuit jusqu’à 100 cases, sans publicité, et il n’y a rien d’autre à installer.
 

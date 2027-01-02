@@ -1,14 +1,16 @@
 {
- "version": "3.4.0",
+ "version": "3.4.1",
  "date": "2 janvier 2027",
  "notes": [
-  "Mapi devient Nuaji : le nuage, tes cartes et ton compte ne changent pas"
+  "Barre du haut : plus rien ne se chevauche, quelle que soit la taille de la fenêtre",
+  "Le champ de recherche s’ouvre sous la barre, sans rien cacher"
  ],
  "notes_en": [
-  "Mapi becomes Nuaji: the cloud, your maps and your account stay the same"
+  "Top bar: nothing overlaps any more, whatever the window size",
+  "The search box opens below the bar, without covering anything"
  ],
  "electron": 45,
- "fichier": "ramure-3.4.0.json.gz",
- "taille": 1277990,
- "sha256": "18460cd3cc303ab6d479713aa4c5d74f59b2c68ba4df9eeb91bdf0de43aef05d"
+ "fichier": "ramure-3.4.1.json.gz",
+ "taille": 1279863,
+ "sha256": "04d63b2790f16d349502023af2b21717abd20fc5d7da990c0864a698ad627977"
 }

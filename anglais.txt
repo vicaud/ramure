@@ -564,9 +564,6 @@ Paramètres : enregistrer toutes ses cartes dans un seul fichier et les reprendr
 29 décembre 2026|29 December 2026
 cases|boxes
 case|box
-Ton cours devient une carte.|Your course becomes a map.
-Puis elle t’interroge.|Then it quizzes you.
-Ajoute un chapitre. Nuaji en fait une carte, te pose les questions qui comptent et te montre ce qui reste flou.|Add a chapter. Nuaji turns it into a map, asks the questions that matter and shows you what’s still unclear.
 Partir d’une carte vide|Start with an empty map
 questions à revoir|questions to review
 1 question à revoir|1 question to review
@@ -811,3 +808,8 @@ Un départ plus simple : un seul bouton, et des réponses dessinées|A simpler s
 Les boutons ont du relief et s’enfoncent quand on les touche|Buttons have depth and sink in when you press them
 2 janvier 2027|2 January 2027
 Mapi devient Nuaji : le nuage, tes cartes et ton compte ne changent pas|Mapi becomes Nuaji: the cloud, your maps and your account stay the same
+Tes notes deviennent|Your notes become
+une carte mentale.|a mind map.
+Écris, ou ajoute un document, une photo, un audio. Nuaji range tout dans une carte claire, et t’interroge quand tu veux réviser.|Write, or add a document, a photo or a recording. Nuaji sorts it all into a clear map, and quizzes you when you want to study.
+Barre du haut : plus rien ne se chevauche, quelle que soit la taille de la fenêtre|Top bar: nothing overlaps any more, whatever the window size
+Le champ de recherche s’ouvre sous la barre, sans rien cacher|The search box opens below the bar, without covering anything

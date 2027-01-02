@@ -2,7 +2,7 @@
 
 <p align="center"><img src="images/banniere-en.png" alt="Nuaji: a mind map full of text, with coloured branches"></p>
 
-<h3 align="center">Your course becomes a map. Then it quizzes you.</h3>
+<h3 align="center">Your notes become a mind map.</h3>
 
 <p align="center">
 <a href="#download"><b>Download</b></a> &nbsp;·&nbsp;
@@ -11,9 +11,13 @@
 <a href="#faq">FAQ</a>
 </p>
 
-A course is a web of ideas. A notebook flattens it into lines. **Nuaji gives it back its shape**: the main parts up front, the detail at the end of the branches, and the whole chapter in a single view.
+**Nuaji makes mind maps and takes your notes.** You write, it does the layout. Or hand it a document, a photo or a recording, and it draws the map for you.
 
-It doesn't stop at taking notes, either. Nuaji reads your course, asks you the questions that matter, and won't accept a vague answer.
+- **Simple**: press Enter for a new box, and everything lines itself up.
+- **Smart**: it finds the most logical order, and tidies a messy map with a single button.
+- **Intuitive**: the map to see the links, the document to read. Edit one and the other follows.
+
+And when you want it to stick, Nuaji quizzes you on what you wrote.
 
 It's free for up to 100 boxes, has no ads, and needs nothing else installed.
 

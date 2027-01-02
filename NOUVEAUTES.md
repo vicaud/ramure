@@ -1,5 +1,9 @@
 # What's new / Nouveautés
 
+## 3.4.1 (2 January 2027)
+- Top bar: nothing overlaps any more, whatever the window size. (Barre du haut : plus rien ne se chevauche, quelle que soit la taille de la fenêtre.)
+- The search box opens below the bar, without covering anything. (Le champ de recherche s’ouvre sous la barre, sans rien cacher.)
+
 ## 3.4.0 (2 January 2027)
 - Mapi becomes Nuaji: the cloud, your maps and your account stay the same. (Mapi devient Nuaji : le nuage, tes cartes et ton compte ne changent pas.)
 

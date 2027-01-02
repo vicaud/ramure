@@ -266,7 +266,7 @@ function spread(){index();layout();const box=r=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;c
 $('bMode').onclick=()=>{if(!pop.hidden)return closePop();openPop('<div class="row">'+Object.keys(MODES).map(m=>`<button data-m="${m}" class="${doc.mode===m?'on':''}" title="${MODES[m]}" aria-label="${MODES[m]}" style="width:44px;height:38px">${ic(m)}</button>`).join('')+'</div>',$('bMode'));pop.querySelectorAll('button').forEach(b=>b.onclick=()=>{closePop();setMode(b.dataset.m)})};
 /* ---------- mises à jour ---------- */
 let M=null,cherche=false;
-async function majInfo(o){if(web)return;try{M=await store.maj(o)}catch{return}const b=$('bMaj'),p=M.etat==='prete'||M.etat==='installateur';b.hidden=!p;b.textContent=p?'Version '+M.nouvelle:'';b.title='Update Nuaji';if(!$('set').hidden&&!typing)drawSet()}
+async function majInfo(o){if(web)return;try{M=await store.maj(o)}catch{return}const b=$('bMaj'),p=M.etat==='prete'||M.etat==='installateur';b.hidden=!p;b.innerHTML=p?'<span>Version </span>'+esc(M.nouvelle):'';b.title='Update Nuaji';if(!$('set').hidden&&!typing)drawSet()}
 const majMot=()=>cherche?'Checking…':M.etat==='prete'?`Version ${M.nouvelle} is ready.`:M.etat==='installateur'?`Version ${M.nouvelle} needs a new installer.`:M.etat==='erreur'?'Couldn’t check right now.':'Nuaji is up to date.';
 function carteMaj(){const c=$('help').firstElementChild;rec=null;$('set').hidden=true;$('help').hidden=false;c.innerHTML=`<h2>Nuaji ${esc(M.nouvelle)}</h2><ul class="nv">${M.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><div class="seg"><button class="oui">${M.etat==='prete'?'Restart and update':'Download the installer'}</button><button class="non">Later</button></div>`;
   c.querySelector('.oui').onclick=()=>{commit();if(saveT)saveNow();if(M.etat==='prete')store.maj('installer');else store.lien(M.lien)};c.querySelector('.non').onclick=()=>{$('help').hidden=true;cv.focus()};c.querySelector('.oui').focus({focusVisible:false})}
@@ -436,6 +436,10 @@ function parse(t){const out=[],stk=[];let head=0;for(let line of t.replace(/\r/g
 
 /* ---------- recherche ---------- */
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+// le sélecteur reste au centre tant qu'il a la place ; sinon il glisse, puis les libellés se replient
+function serrer(){if(tel)return;const h=document.querySelector('header'),v=$('vues'),t=$('title'),cs=getComputedStyle(h),bord=h.clientWidth-parseFloat(cs.paddingRight),l=[...h.children].filter(e=>e.tagName==='BUTTON'&&e!==$('bMaps'));let x=0,place=0;
+  for(let n=0;n<8;n++){h.dataset.n=n;const w=v.offsetWidth,d=l.reduce((a,e)=>{if(!e.offsetWidth)return a;const c=getComputedStyle(e);return a+e.offsetWidth+2+parseFloat(c.marginLeft)+parseFloat(c.marginRight)},0),g=$('bMaps').offsetLeft+$('bMaps').offsetWidth+10;x=Math.min((h.clientWidth-w)/2,bord-d-w-12);place=x-g-18;if(n<3?place>=90:x>=g)break}
+  h.style.setProperty('--vx',Math.max(0,Math.round(x))+'px');h.style.setProperty('--vt','0px');h.style.setProperty('--tm',Math.max(0,place)+'px');window.pastVues?.()}
 function search(o){$('q').hidden=!o;if(o){$('q').focus();$('q').select()}else vue==='doc'?dh.focus():cv.focus()}
 $('bFind').onclick=()=>search($('q').hidden);
 function find(next){const q=norm($('q').value.trim());if(!q)return;if(vue==='doc'){const l=dl.filter(o=>norm(o.n.text+' '+(o.n.note||'')).includes(q)),i=l.findIndex(o=>o.n.id===find.at);if(!l.length)return toast('Not found in this map:'+' '+$('q').value.trim());const o=l[next?(i+1)%l.length:0];find.at=o.n.id;const b=blk(o.n.id);b.scrollIntoView({block:'center'});b.classList.add('vu');setTimeout(()=>b.classList.remove('vu'),1400);return}
@@ -500,5 +504,5 @@ initDoc();initMini();theme();tips();
 if(!docs.length){ // exemple, enregistré seulement s'il est modifié
 const b=(t,s,c,k)=>N(t,k,{side:s,c:PAL[c]});docs=[mk([N('Welcome to Nuaji',[b('Create','R',0,[N(tel?'Tap a box':'Enter: below'),N(tel?'Then a big key':'Tab: beside')]),b('Organise','R',1,[N(tel?'Hold a box, then drag':'Drag a + onto another')]),b('Enrich','L',2,[N('Tasks',[],{task:'done'}),N('Notes',[],{note:'Read and edit a note here.'})]),b('Share','L',3,[N('PDF, images'),N('Google Drive')])],{x:0,y:0})])];docs[0]._w=1}
 const vieux=docs.length&&!docs[0]._w,neuf_=!vieux&&!web&&!pref('accueil');open(docs.find(d=>d.id===pref('last'))||docs[0]);if(!web){store.onMaj(()=>majInfo());majInfo('pret').then(()=>{if(M&&vieux&&pref('vu')!==M.version)toast(`Nuaji ${M.version} is installed. See what’s new in Settings.`);if(M)pref('vu',M.version)})}setTimeout(rappelEssai,1500);if(neuf_&&!tel){pref('accueil','1');store.sync().then(s=>{if(!s?.compte)bienvenue()},()=>bienvenue())}if(store.onChange){store.onChange(reload);store.onState(async()=>{if($('set').hidden||!S?.compte||wait||ask)return;S=await store.sync();drawSet()})}
-rs={w:W(),h:HE()};addEventListener('resize',()=>{if(tel)return;partage(true);cam=null;view.x+=(W()-rs.w)/2;view.y+=(HE()-rs.h)/2;rs={w:W(),h:HE()};closePop();applyView()});
+rs={w:W(),h:HE()};if(!tel){const o=new ResizeObserver(()=>serrer());for(const e of[document.querySelector('header'),$('vues'),...document.querySelectorAll('header>button')])o.observe(e);document.fonts.ready.then(serrer)}addEventListener('resize',()=>{if(tel)return;serrer();partage(true);cam=null;view.x+=(W()-rs.w)/2;view.y+=(HE()-rs.h)/2;rs={w:W(),h:HE()};closePop();applyView()});
 })();

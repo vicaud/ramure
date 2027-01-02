@@ -3,7 +3,7 @@
    un seul chemin : mon cours, puis ma carte, puis la première question */
 const lg=document.documentElement.lang==='en'?'en':'fr';
 let colle_='';function bienvenue(pas=1){if(pas===2)return creer(true);const c=$('help').firstElementChild,fin=()=>{$('help').hidden=true;if(tel)poser_()};rec=null;$('help').hidden=false;
-  c.innerHTML=`<div class="bv">${DEMO()}<h2>Ton cours devient une carte.<br>Puis elle t’interroge.</h2><p>Ajoute un chapitre. Nuaji en fait une carte, te pose les questions qui comptent et te montre ce qui reste flou.</p><button class="go" data-b="cours">Commencer</button></div><button class="deja" data-b="code">J’ai déjà un code</button>`;
+  c.innerHTML=`<div class="bv">${DEMO()}<h2>Tes notes deviennent<br>une carte mentale.</h2><p>Écris, ou ajoute un document, une photo, un audio. Nuaji range tout dans une carte claire, et t’interroge quand tu veux réviser.</p><button class="go" data-b="cours">Commencer</button></div><button class="deja" data-b="code">J’ai déjà un code</button>`;
   c.scrollTop=0;c.querySelector('.go').focus({preventScroll:true,focusVisible:false});
   c.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>({cours:()=>pref('demarre')?bienvenue(2):demarrage(),
     code(){fin();if(tel)return connexion();settings().then(()=>{typing=true;drawSet();$('codeIn')?.focus()})}})[b.dataset.b]())}

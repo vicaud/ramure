@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['3.4.1','2 janvier 2027',['Barre du haut : plus rien ne se chevauche, quelle que soit la taille de la fenêtre','Le champ de recherche s’ouvre sous la barre, sans rien cacher']],
 ['3.4.0','2 janvier 2027',['Mapi devient Nuaji : le nuage, tes cartes et ton compte ne changent pas']],
 ['3.3.0','2 janvier 2027',['L’IA fait ta carte à partir d’un sujet, d’un texte, d’un lien, d’un document, de photos, d’un audio ou d’une vidéo','La carte se dessine sous tes yeux, case par case, et le nuage la pose','Avant de commencer, tu choisis la forme de ta carte, ou tu laisses Nuaji choisir','Réorganiser, le bouton étoile : ranger, raccourcir, détailler, corriger, ou ce que tu demandes avec tes mots','Deux nouvelles vues : la frise et l’arbre','Tu peux aussi importer des livres EPUB, des Excel, des RTF, de vieux Word, des PDF scannés et des sous-titres','Un départ plus simple : un seul bouton, et des réponses dessinées','Les boutons ont du relief et s’enfoncent quand on les touche']],
 ['3.2.1','1er janvier 2027',['Au démarrage, tu peux refuser d’ajouter ton cours et l’écrire directement dans l’app']],
