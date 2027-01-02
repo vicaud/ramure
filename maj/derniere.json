@@ -1,24 +1,14 @@
 {
- "version": "3.7.0",
+ "version": "3.7.1",
  "date": "2 janvier 2027",
  "notes": [
-  "Les grands documents donnent une carte lisible : le corps du texte va dans la description de chaque case, et la carte reste groupée",
-  "Un curseur, à côté du zoom, montre plus ou moins de texte dans la carte : les titres seuls, la première phrase, un extrait ou tout",
-  "Les notes s’appellent maintenant descriptions, et leur fenêtre s’agrandit pour les longs textes",
-  "Réorganiser comprend ce que tu demandes avec tes mots : ranger le texte, traduire, changer de vue, colorer, expliquer, ajouter ou enlever",
-  "Réorganiser propose trois idées adaptées à ta carte avant même que tu écrives",
-  "Un bouton recentre la carte, et une case choisie montre son passage dans le texte"
+  "Le texte de la carte se montre ou se cache avec un interrupteur bleu, à la place du curseur"
  ],
  "notes_en": [
-  "Long documents give a readable map: the body text goes into each box’s description, and the map stays together",
-  "A slider, next to the zoom, shows more or less text in the map: titles only, the first sentence, an excerpt or everything",
-  "Notes are now called descriptions, and their window grows for long texts",
-  "Reorganise understands what you ask in your own words: tidy the text, translate, change the view, colour, explain, add or remove",
-  "Reorganise suggests three ideas that suit your map before you even type",
-  "A button recentres the map, and a selected box shows its passage in the text"
+  "The text in the map is shown or hidden with a blue switch, instead of the slider"
  ],
  "electron": 45,
- "fichier": "ramure-3.7.0.json.gz",
- "taille": 1308760,
- "sha256": "7e92a1dcd53c0f4638fb57d260fb8abe66dd67de41b35bf9a366556b04a422bc"
+ "fichier": "ramure-3.7.1.json.gz",
+ "taille": 1308452,
+ "sha256": "41a2898848d13a41c38a41b32760b21f8f60068c82572a5d2444988a0de2774c"
 }

@@ -1,5 +1,8 @@
 # What's new / Nouveautés
 
+## 3.7.1 (2 January 2027)
+- The text in the map is shown or hidden with a blue switch, instead of the slider. (Le texte de la carte se montre ou se cache avec un interrupteur bleu, à la place du curseur.)
+
 ## 3.7.0 (2 January 2027)
 - Long documents give a readable map: the body text goes into each box’s description, and the map stays together. (Les grands documents donnent une carte lisible : le corps du texte va dans la description de chaque case, et la carte reste groupée.)
 - A slider, next to the zoom, shows more or less text in the map: titles only, the first sentence, an excerpt or everything. (Un curseur, à côté du zoom, montre plus ou moins de texte dans la carte : les titres seuls, la première phrase, un extrait ou tout.)
