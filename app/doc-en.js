@@ -188,12 +188,18 @@ function poser(s,p){if(!permis(Math.max(1,count(p))))return;const o=s.a.o,n=o.n,
   if(n._p&&!n.text.trim()&&!n.children.length&&!n.note&&!n.tb)drop(n);return[z.id,'t',1e9]}
 
 /* ---------- lien carte / document ---------- */
+// la case à montrer pour un bloc du document : la sienne, ou la plus proche au-dessus quand elle n'est pas sur la carte
+function casePres(id){const v=new Set(visible());let n=get(id);while(n&&!v.has(n))n=n._p;return n}
+// le passage d'une case : il vient à l'écran s'il n'y est pas déjà, et s'allume un instant. Le clavier reste où il est.
+function montrerDoc(id){const b=blk(id);if(!b)return;const p=$('dpage').getBoundingClientRect(),r=b.getBoundingClientRect();if(r.top<p.top+56||r.bottom>p.bottom-50)$('dpage').scrollBy({top:r.top-p.top-Math.max(60,Math.min(p.height*.3,(p.height-r.height)/2)),behavior:still_.matches?'auto':'smooth'});
+  dh.querySelectorAll('.vu').forEach(x=>x.classList.remove('vu'));const l=[b,blk(id,'n')].filter(Boolean);l.forEach(x=>x.classList.add('vu'));clearTimeout(montrerDoc.t);montrerDoc.t=setTimeout(()=>dh.querySelectorAll('.vu').forEach(x=>x.classList.remove('vu')),1600)}
+function suivreDoc(id){if(id&&vue==='deux'&&!dsrc&&!doc.txt)montrerDoc(id)}
 function link(){commit();if(!doc.txt){push();doc.txt=JSON.parse(JSON.stringify(doc.roots));done();return toast('The document is now separate: the map won’t follow it')}
   const join=keep=>{push();if(keep==='doc')doc.roots=doc.txt;delete doc.txt;done();if(vue!=='doc')fit();toast('Map and document are linked')};
   if(JSON.stringify(doc.txt)===JSON.stringify(doc.roots))return join('carte');
   openPop('<p class="ask">The map and the document are different.<br>Which version do you want to keep?</p><div class="row"><button data-w="carte">The map’s</button><button data-w="doc">The document’s</button></div>',$('dlink'));pop.querySelectorAll('button').forEach(b=>b.onclick=()=>{closePop();join(b.dataset.w)})}
 function setVue(v){commit();closePop();if(v!=='carte')fermerRev();const was=vue;vue=v;pref('vue',v);document.body.dataset.vue=v;document.documentElement.style.setProperty('--mw',v==='deux'?'var(--sp)':'0px');partage(true);for(const b of $('vues').children){b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v)}
-  if(!doc)return;render(true);if(v!=='doc'&&was!==v){fit();if(v==='deux'&&view.z<.6){const n=get(sel)||doc.roots[0];view.z=.75;view.x=W()/2-(n._x+n._w/2)*.75;view.y=innerHeight*.3-n._y*.75;applyView()}}if(v==='doc')dh.focus({preventScroll:true});else if(v==='carte')cv.focus()}
+  if(!doc)return;render(true);if(v!=='doc'&&was!==v){fit();if(v==='deux'&&view.z<.6){const n=get(sel)||doc.roots[0];view.z=.75;view.x=W()/2-(n._x+n._w/2)*.75;view.y=innerHeight*.3-n._y*.75;applyView()}}const ici=was==='carte'&&v!=='carte'&&!tel&&!doc.txt&&sel;if(v==='doc'){ici&&blk(ici)?caret(ici,'t',0):dh.focus({preventScroll:true})}else if(v==='carte')cv.focus();if(ici)montrerDoc(ici)}
 
 /* ---------- partage de la fenêtre entre carte et document ---------- */
 // place qu'il faut au document pour tenir pile, à sa taille actuelle
@@ -306,7 +312,7 @@ function initDoc(){dh=$('dtext');
     dedit(()=>{let q=s;if(s.cross){const c=wipe(s);q={a:{o:dq.get(c[0]),id:c[0],k:c[1],off:c[2]},z:{off:c[2]}}}if(!t.includes('\n')||q.a.k==='n')return ins(q,t);const l=parse(t),o=q.a.o,n=o.n;let p=n._p,i;if(!p){p=n;i=0}else i=p.children.indexOf(n)+1;l.forEach((x,j)=>insert(x,p,i+j));if(o.d&&!cget(o,'t').t&&!n.children.length&&!n.note)drop(n);const z=l.at(-1);return[z.id,'t',1e9]})});
   dh.addEventListener('drop',e=>e.preventDefault());dh.addEventListener('dragstart',e=>e.preventDefault());
   dh.addEventListener('blur',()=>{if(dnew&&pop.hidden){const o=dq.get(dnew);dnew=null;if(o&&!o.n.note)drawDoc()}});
-  document.addEventListener('selectionchange',()=>{if(vue==='carte')return;if(document.activeElement!==dh)return bub();const s=dsel();if(!s)return;dbar();if(vue==='deux'&&!doc.txt&&sel!==s.a.id&&get(s.a.id)){for(let p=get(s.a.id)._p;p;p=p._p)if(p.collapsed)return;dsrc=true;try{select(s.a.id)}finally{dsrc=false}}});
+  document.addEventListener('selectionchange',()=>{if(vue==='carte')return;if(document.activeElement!==dh)return bub();const s=dsel();if(!s)return;dbar();if(vue==='deux'&&!doc.txt){const n=casePres(s.a.id);if(!n||n.id===sel)return;dsrc=true;try{select(n.id)}finally{dsrc=false}}});
   addEventListener('resize',()=>{if(vue!=='carte'){spy();bub()}});initPartage();setVue(['doc','deux'].includes(pref('vue'))?pref('vue'):'carte')}
 
 /* ---------- vue d'ensemble de la carte ---------- */

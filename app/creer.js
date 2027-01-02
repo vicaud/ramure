@@ -81,7 +81,11 @@ function scene(){const e=document.createElement('div');e.id='chant';e.innerHTML=
 const zone=(b=tel?144:126)=>tel?{x:16,y:HAUT()+6,w:innerWidth-32,h:innerHeight-HAUT()-6-b}:{x:50,y:64,w:W()-100,h:innerHeight-64-b};
 const boiteDe=l=>{const x=Math.min(...l.map(n=>n._x)),y=Math.min(...l.map(n=>n._y));return{x,y,w:Math.max(...l.map(n=>n._x+n._w))-x,h:Math.max(...l.map(n=>n._y+n._h))-y}};
 const cadre=(b,zmax,zmin=.04,bas_)=>{const r=zone(bas_),z=Math.max(zmin,Math.min(zmax,r.w/Math.max(1,b.w),r.h/Math.max(1,b.h)));return{z,x:r.x+r.w/2-(b.x+b.w/2)*z,y:r.y+r.h/2-(b.y+b.h/2)*z}};
-const volerVers=(v,ms=950)=>new Promise(f=>{if(calme.matches||document.hidden){Object.assign(view,v);applyView();return f()}const a={...view},t0=performance.now(),pas=t=>{const p=Math.min(1,Math.max(0,(t-t0)/ms)),k=1-(1-p)**4;for(const q of['x','y','z'])view[q]=a[q]+(v[q]-a[q])*k;applyView();p<1?requestAnimationFrame(pas):f()};requestAnimationFrame(pas)});
+let volN=0;const volerVers=(v,ms=950)=>new Promise(f=>{const n=++volN;cam=null;if(tel){cancelAnimationFrame(vol);vers=null}if(calme.matches||document.hidden){Object.assign(view,v);applyView();return f()}const a={...view},t0=performance.now(),pas=t=>{if(n!==volN)return f();const p=Math.min(1,Math.max(0,(t-t0)/ms)),k=1-(1-p)**4;for(const q of['x','y','z'])view[q]=a[q]+(v[q]-a[q])*k;applyView();p<1?requestAnimationFrame(pas):f()};requestAnimationFrame(pas)});
+// un geste sur la carte arrête le vol
+for(const e of[cv,$('zoom')])for(const t of['pointerdown','wheel'])e.addEventListener(t,()=>{volN++},{capture:true,passive:true});
+// toute la carte revient au milieu, même pendant que l'IA lit ; la barre du bas reste dégagée
+function recentrer(){if(!doc||vue==='doc')return;if(enChantier)return volerVers(cadre(boiteDe(visible()),1),450);if(tel)return fit();const a={...view};fit();const v={...view};Object.assign(view,a);return volerVers(v,450)}
 const partie1=n=>{while(n._d>1)n=n._p;return n};
 const FORME={carte:()=>({v:'c',c:'c',h:'h',r:'r'})[pref('mode')]||(tel?'r':'h'),frise:()=>tel?'l':'f',arbre:()=>'l',colonnes:()=>'c'};
 // pose les lignes une à une ; la caméra suit la branche qui pousse
@@ -150,7 +154,7 @@ function reorganiser(){if(enChantier||!doc)return;commit();closePop();if(rvo)fer
 function danse(f){cv.classList.add('danse');f();cv.classList.remove('still');setTimeout(()=>cv.classList.remove('danse'),1100)}
 const memes=(a,b)=>{const r=racines(b);for(const w of racines(a))if(r.has(w))return true;return false};
 async function ranger_(r0,consigne,genre){const L=sous(r0);if(L.length>150)return toast('Cette carte est trop grande pour être réorganisée d’un coup : choisis une branche');
-  enChantier=true;arrete=false;sel=null;multi.clear();const id=doc.id;document.body.classList.add('chantier');if(tel)poser_();let plie=false;for(const n of L)if(n.collapsed){plie=true;delete n.collapsed}index();render();if(plie||tel)volerVers(cadre(boiteDe(visible()),1),600);
+  enChantier=true;arrete=false;sel=null;multi.clear();const id=doc.id;document.body.classList.add('chantier');if(tel)poser_();for(const n of L)delete n.collapsed;index();render();volerVers(cadre(boiteDe(visible()),1),600);
   const b=document.createElement('div');b.id='chant';b.className='leger';b.innerHTML=`<div class="ch-b">${mapi('cherche',78)}<b>Je relis ta carte…</b><i class="av"><i></i></i><button>Arrêter</button></div>`;document.body.append(b);b.querySelector('button').onclick=()=>{arrete=true;store.iaStop?.()};anime(b.querySelector('.ch-b'),[{transform:'translate(-50%,120%)'}],{duration:560,easing:RESSORT});
   const fin=()=>{cesser();b.classList.add('part');setTimeout(()=>b.remove(),300);document.body.classList.remove('chantier');enChantier=false;if(tel)poser_()},txt_=b.querySelector('b'),bar_=b.querySelector('.av i'),vus=new Set();let out='',k=0;
   const carte=L.map((n,i)=>{let d=0;for(let p=n;p!==r0;p=p._p)d++;return'-'.repeat(d)+(d?' ':'')+`[${i+1}] `+court_(lab(n),300)}).join('\n');lire(r0);
