@@ -22,7 +22,6 @@ De|From
 Taille du texte, de|Text size, from
 Agrandir|Larger
 Un peu plus petit que la case du dessus|A little smaller than the box above
-Écrire une note…|Write a note…
 Importer…|Import…
 Exporter…|Export…
 Envoyer vers…|Send to…
@@ -63,7 +62,8 @@ Rétablir|Redo
 Vertical ou horizontal|Vertical or horizontal
 Numéros dans la carte|Numbers in the map
 Avec ou sans cadres|With or without frames
-Tout voir|Fit to screen
+Recentrer la carte|Recentre the map
+Recentrer|Recentre
 Zoom avant|Zoom in
 Zoom arrière|Zoom out
 Réviser|Study
@@ -212,7 +212,6 @@ Organiser|Organise
 Glisser un + vers un autre|Drag a + onto another
 Enrichir|Enrich
 Tâches|Tasks
-Une note se lit et se modifie ici.|Read and edit a note here.
 Partager|Share
 PDF, images|PDF, images
 est installé. Les nouveautés sont dans les Paramètres.|is installed. See what’s new in Settings.
@@ -375,6 +374,7 @@ Texte de l'idée|Idea text
 Texte du document|Document text
 Ajouter|Add
 Ajuster à l'écran (Ctrl+0)|Fit to screen (Ctrl+0)
+Recentrer la carte (Ctrl+0)|Recentre the map (Ctrl+0)
 Alignement|Alignment
 Annuler (Ctrl+Z)|Undo (Ctrl+Z)
 Barré (Ctrl+Maj+X)|Strikethrough (Ctrl+Shift+X)
@@ -731,10 +731,8 @@ Plus logique|More logical
 Range la carte de la façon la plus logique.|Tidy the map in the most logical way.
 Raccourcir|Shorten
 Aller à l’essentiel|Keep the essentials
-Raccourcis : des textes plus courts, et fusionne ce qui se répète.|Shorten: shorter texts, and merge what repeats.
 Détailler|Expand
 Expliquer plus|Explain more
-Ajoute, sous les idées trop courtes, une case qui les explique avec des connaissances générales sûres.|Add, under ideas that are too short, a box explaining them with reliable general knowledge.
 Corriger|Correct
 Fautes et titres flous|Typos and vague titles
 Ne déplace aucune case. Corrige les fautes d’orthographe et remplace les titres flous.|Don’t move any box. Fix spelling mistakes and replace vague titles.
@@ -752,11 +750,8 @@ case déplacée|box moved
 cases déplacées|boxes moved
 nouvelles|new
 nouvelle|new
-réécrite|rewritten
-réécrites|rewritten
 retirée|removed
 retirées|removed
-C’est rangé|All tidy
 Garder|Keep
 Créer avec l’IA|Create with AI
 Réorganiser la carte avec l’IA|Reorganise the map with AI
@@ -835,3 +830,40 @@ Pour le travail ou pour toi, le démarrage est plus court et ne parle plus de co
 Nuaji existe maintenant sur Mac, avec ses raccourcis (⌘), son menu et sa barre|Nuaji now runs on Mac, with its own shortcuts (⌘), menu and title bar
 ⌘|⌘
 La fenêtre de bienvenue ne peut plus s’ouvrir vide au premier lancement|The welcome window can no longer open empty on first launch
+Première phrase|First sentence
+Quantité de texte dans la carte|Amount of text in the map
+Écrire une description…|Write a description…
+Raccourcis : des titres plus courts, et fusionne les cases qui se répètent.|Shorten: shorter titles, and merge boxes that repeat each other.
+Ajoute, dans la description des idées trop courtes, une explication claire avec des connaissances générales sûres.|Add, in the description of ideas that are too short, a clear explanation with reliable general knowledge.
+Montre en rouge ce qui reste à compléter|Show in red what is left to complete
+Montre le début de chaque description|Show the start of each description
+Explique les idées dans leur description|Explain the ideas in their description
+{à faire}|{à faire}
+changée|changed
+changées|changed
+texte rangé en description|text moved to descriptions
+textes rangés en description|texts moved to descriptions
+Rien n’a changé|Nothing has changed
+Curseur, à côté du zoom|Slider, next to the zoom
+écrire plus ou moins de description dans la carte|show more or less of the descriptions in the map
+Les grands documents donnent une carte lisible : le corps du texte va dans la description de chaque case, et la carte reste groupée|Long documents give a readable map: the body text goes into each box’s description, and the map stays together
+Un curseur, à côté du zoom, montre plus ou moins de texte dans la carte : les titres seuls, la première phrase, un extrait ou tout|A slider, next to the zoom, shows more or less text in the map: titles only, the first sentence, an excerpt or everything
+Les notes s’appellent maintenant descriptions, et leur fenêtre s’agrandit pour les longs textes|Notes are now called descriptions, and their window grows for long texts
+Réorganiser comprend ce que tu demandes avec tes mots : ranger le texte, traduire, changer de vue, colorer, expliquer, ajouter ou enlever|Reorganise understands what you ask in your own words: tidy the text, translate, change the view, colour, explain, add or remove
+Réorganiser propose trois idées adaptées à ta carte avant même que tu écrives|Reorganise suggests three ideas that suit your map before you even type
+Un bouton recentre la carte, et une case choisie montre son passage dans le texte|A button recentres the map, and a selected box shows its passage in the text
+Combien de texte montrer dans la carte|How much text to show in the map
+Ne montre que les grandes parties|Show only the main sections
+Range par dates, en frise|Sort by date, as a timeline
+Trouve ce qui manque dans cette carte|Find what is missing from this map
+Regroupe ce qui va ensemble|Group what belongs together
+Mets les longs textes dans les descriptions|Put the long texts in the descriptions
+Titres seuls|Titles only
+Un extrait|An excerpt
+Presque tout|Almost everything
+Tout le texte|All the text
+Texte|Text
+Voir dans le document|See in the document
+Description|Description
+C’est fait|Done
+Une description se lit et se modifie ici.|Read and edit a description here.

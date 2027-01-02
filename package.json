@@ -3,7 +3,7 @@
  "private": true,
  "scripts": {
   "start": "electron app",
-  "test": "node tests/sync.js && node tests/compte.mjs && node tests/ia.mjs && node traduire.mjs --verifier",
+  "test": "node tests/sync.js && node tests/compte.mjs && node tests/ia.mjs && node tests/notes.mjs && node traduire.mjs --verifier",
   "maj": "node traduire.mjs && node publier.mjs && node telephone.mjs",
   "paquet": "node pack.mjs",
   "installateur": "node pack.mjs && makensis -V2 setup.nsi",

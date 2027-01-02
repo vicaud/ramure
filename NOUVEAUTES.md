@@ -1,5 +1,13 @@
 # What's new / Nouveautés
 
+## 3.7.0 (2 January 2027)
+- Long documents give a readable map: the body text goes into each box’s description, and the map stays together. (Les grands documents donnent une carte lisible : le corps du texte va dans la description de chaque case, et la carte reste groupée.)
+- A slider, next to the zoom, shows more or less text in the map: titles only, the first sentence, an excerpt or everything. (Un curseur, à côté du zoom, montre plus ou moins de texte dans la carte : les titres seuls, la première phrase, un extrait ou tout.)
+- Notes are now called descriptions, and their window grows for long texts. (Les notes s’appellent maintenant descriptions, et leur fenêtre s’agrandit pour les longs textes.)
+- Reorganise understands what you ask in your own words: tidy the text, translate, change the view, colour, explain, add or remove. (Réorganiser comprend ce que tu demandes avec tes mots : ranger le texte, traduire, changer de vue, colorer, expliquer, ajouter ou enlever.)
+- Reorganise suggests three ideas that suit your map before you even type. (Réorganiser propose trois idées adaptées à ta carte avant même que tu écrives.)
+- A button recentres the map, and a selected box shows its passage in the text. (Un bouton recentre la carte, et une case choisie montre son passage dans le texte.)
+
 ## 3.6.0 (2 January 2027)
 - Nuaji now runs on Mac, with its own shortcuts (⌘), menu and title bar. (Nuaji existe maintenant sur Mac, avec ses raccourcis (⌘), son menu et sa barre.)
 - The welcome window can no longer open empty on first launch. (La fenêtre de bienvenue ne peut plus s’ouvrir vide au premier lancement.)
