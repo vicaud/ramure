@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['3.5.0','2 January 2027',['On first launch, Nuaji asks what you need it for: studies, high school, work, yourself, or nothing in particular','For work or for yourself, the start is shorter and no longer talks about courses']],
 ['3.4.1','2 January 2027',['Top bar: nothing overlaps any more, whatever the window size','The search box opens below the bar, without covering anything']],
 ['3.4.0','2 January 2027',['Mapi becomes Nuaji: the cloud, your maps and your account stay the same']],
 ['3.3.0','2 January 2027',['The AI makes your map from a topic, a text, a link, a document, photos, audio or video','The map draws itself before your eyes, box by box, with the cloud laying it out','Before it starts, you choose the shape of your map, or let Nuaji choose','Reorganise, the star button: tidy, shorten, expand, correct, or whatever you ask in your own words','Two new views: timeline and tree','You can also import EPUB books, Excel, RTF, old Word files, scanned PDFs and subtitles','A simpler start: a single button, and illustrated answers','Buttons have depth and sink in when you press them']],

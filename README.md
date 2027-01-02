@@ -4,6 +4,8 @@
 
 <h3 align="center">Your notes become a mind map.</h3>
 
+<p align="center"><a href="https://nuaji-app.pages.dev/"><b>nuaji-app.pages.dev</b></a></p>
+
 <p align="center">
 <a href="#download"><b>Download</b></a> &nbsp;·&nbsp;
 <a href="#in-13-seconds">Watch the demo</a> &nbsp;·&nbsp;

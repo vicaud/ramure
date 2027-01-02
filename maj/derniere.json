@@ -1,16 +1,16 @@
 {
- "version": "3.4.1",
+ "version": "3.5.0",
  "date": "2 janvier 2027",
  "notes": [
-  "Barre du haut : plus rien ne se chevauche, quelle que soit la taille de la fenêtre",
-  "Le champ de recherche s’ouvre sous la barre, sans rien cacher"
+  "Au premier lancement, Nuaji demande pour quoi tu en as besoin : études, lycée, travail, pour toi, ou rien de précis",
+  "Pour le travail ou pour toi, le démarrage est plus court et ne parle plus de cours"
  ],
  "notes_en": [
-  "Top bar: nothing overlaps any more, whatever the window size",
-  "The search box opens below the bar, without covering anything"
+  "On first launch, Nuaji asks what you need it for: studies, high school, work, yourself, or nothing in particular",
+  "For work or for yourself, the start is shorter and no longer talks about courses"
  ],
  "electron": 45,
- "fichier": "ramure-3.4.1.json.gz",
- "taille": 1279863,
- "sha256": "04d63b2790f16d349502023af2b21717abd20fc5d7da990c0864a698ad627977"
+ "fichier": "ramure-3.5.0.json.gz",
+ "taille": 1282678,
+ "sha256": "27be94cb31c5c9317ddd54849018792d0560c486c1d52d5cc095da43f5cbdde2"
 }

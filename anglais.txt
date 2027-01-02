@@ -632,14 +632,12 @@ L’app mobile est toujours claire ; le mode sombre reste sur PC|The mobile app 
 Le nuage sourit un peu plus bas, et sa bouche suit son regard|The cloud’s smile sits a little lower and follows its eyes
 Comment se passe ton essai|How your trial works
 Aucun paiement aujourd’hui, aucune carte bancaire|No payment today, no bank card
-Ton cours fait|Your course has
 La version gratuite en contient|The free version holds
 en tout. Essaie sans limite pendant 7 jours.|in total. Try it without limits for 7 days.
 Tu as utilisé tes|You’ve used your
 cases gratuites|free boxes
 Elles restent à toi. Continue sans limite pendant 7 jours.|They stay yours. Carry on without limits for 7 days.
 Aujourd’hui|Today
-Cases illimitées, sur tous tes cours.|Unlimited boxes, for all your courses.
 Dans 5 jours|In 5 days
 Nuaji te prévient que l’essai se termine bientôt.|Nuaji lets you know the trial is ending soon.
 Dans 7 jours|In 7 days
@@ -665,20 +663,6 @@ Accès complet, offert aux premiers utilisateurs.|Full access, offered to early 
 Gratuite :|Free:
 cases sur|boxes out of
 Essayer sans limite pendant 7 jours|Try without limits for 7 days
-Tu étudies quoi ?|What are you studying?
-Santé|Health
-Médecine, pharmacie, soins infirmiers|Medicine, pharmacy, nursing
-Droit|Law
-Licence, master, concours|Bachelor’s, master’s, bar exam
-Prépa|Maths and science
-Scientifique, commerce, littéraire|Engineering, physics, economics
-Autre chose|Something else
-Fac, BTS, lycée, concours|Any course, any exam
-Quel organe fabrique l’insuline ?|Which organ makes insulin?
-Le pancréas|The pancreas
-Comment appelle-t-on l’ensemble des décisions rendues par les tribunaux ?|What do we call the body of decisions handed down by courts?
-La jurisprudence|Case law
-Quelle est la dérivée de ln x ?|What is the derivative of ln x?
 Quelle est la capitale de l’Australie ?|What is the capital of Australia?
 Montre-moi|Show me
 Essaie tout de suite|Try it right now
@@ -690,7 +674,6 @@ questions par séance, les plus fragiles d’abord|questions per session, weakes
 Un vrai démarrage : quelques questions, une première case à retourner, puis ton plan|A proper start: a few questions, a first box to flip, then your plan
 La version gratuite contient 100 cases ; un essai de 7 jours les rend illimitées, sans carte bancaire|The free version holds 100 boxes; a 7-day trial makes them unlimited, with no bank card
 Si tu avais déjà des cartes, tu gardes l’accès complet|If you already had maps, you keep full access
-Commence par le titre de ton cours|Start with the title of your course
 Au démarrage, tu peux refuser d’ajouter ton cours et l’écrire directement dans l’app|At the start, you can choose not to add your course and write it in the app instead
 Ce fichier est trop lourd. Garde seulement le son, ou coupe-le en deux.|This file is too big. Keep only the sound, or cut it in two.
 Je n’arrive pas à lire le son de ce fichier. Essaie en MP3, M4A ou MP4.|I can’t read the sound in this file. Try MP3, M4A or MP4.
@@ -714,7 +697,6 @@ Je cherche l’ordre le plus logique…|Finding the most logical order…
 Arrêté|Stopped
 L’IA a besoin de l’application.|The AI needs the app.
 L’IA n’a pas répondu. Réessaie dans un instant.|The AI didn’t answer. Try again in a moment.
-L’IA ne répond pas : j’ai gardé le plan de ton cours|The AI isn’t answering: I kept your course outline
 Ça n’a pas marché|That didn’t work
 J’ai gardé les cases qui tiennent dans ta formule gratuite|I kept the boxes that fit in your free plan
 Ta carte est presque complète|Your map is almost complete
@@ -813,3 +795,40 @@ une carte mentale.|a mind map.
 Écris, ou ajoute un document, une photo, un audio. Nuaji range tout dans une carte claire, et t’interroge quand tu veux réviser.|Write, or add a document, a photo or a recording. Nuaji sorts it all into a clear map, and quizzes you when you want to study.
 Barre du haut : plus rien ne se chevauche, quelle que soit la taille de la fenêtre|Top bar: nothing overlaps any more, whatever the window size
 Le champ de recherche s’ouvre sous la barre, sans rien cacher|The search box opens below the bar, without covering anything
+Tu en as besoin pour quoi ?|What do you need it for?
+Mes études|My studies
+Fac, prépa, BTS, concours|University, college, exams
+Le lycée|High school
+Cours, bac, oraux|Classes, finals, presentations
+Le travail|Work
+Réunions, projets, idées|Meetings, projects, ideas
+Pour moi|For myself
+Voyages, lectures, projets perso|Trips, reading, personal projects
+Je ne sais pas encore|I don’t know yet
+Je veux juste voir|I just want a look
+Dans une cellule, où se trouve l’ADN ?|Where is the DNA in a cell?
+Dans le noyau|In the nucleus
+Qu’est-ce qui t’embête le plus ?|What bothers you most?
+Mes notes sont partout|My notes are everywhere
+Donne-les comme elles sont|Hand them over as they are
+Un texte, des photos, un vocal : Nuaji regroupe ce qui va ensemble et en fait une seule carte.|A text, photos, a voice memo: Nuaji groups what belongs together and turns it all into one map.
+Mes textes sont trop longs|My texts are too long
+On voit mieux en carte|A map makes it clear
+Nuaji montre d’abord les grandes parties, et tu ouvres le reste une branche à la fois.|Nuaji shows the main sections first, and you open the rest one branch at a time.
+Je ne retrouve jamais rien|I can never find anything
+Chaque idée a sa place|Every idea has its place
+Nuaji range chaque idée sous un titre. Et si tu cherches un mot, il te montre où il est dans la carte.|Nuaji files each idea under a heading. And if you search for a word, it shows you where it is on the map.
+Je ne sais pas par où commencer|I don’t know where to start
+Commence par une phrase|Start with one sentence
+Écris juste un sujet. Nuaji te propose une première carte, et tu la changes comme tu veux.|Just write a topic. Nuaji suggests a first map, and you change it however you like.
+Tout est prêt|All set
+Donne un texte, un document, une photo ou un vocal|Hand over a text, a document, a photo or a voice memo
+Nuaji en fait une carte bien rangée|Nuaji turns it into a tidy map
+Change de vue et modifie tout comme tu veux|Switch views and edit everything as you like
+Cette carte fait|This map has
+Cases illimitées, sur toutes tes cartes.|Unlimited boxes, on all your maps.
+Donne-moi tes notes|Give me your notes
+Commence par le titre de ta carte|Start with the title of your map
+L’IA ne répond pas : j’ai gardé le plan de ton texte|The AI isn’t answering: I kept your text’s outline
+Au premier lancement, Nuaji demande pour quoi tu en as besoin : études, lycée, travail, pour toi, ou rien de précis|On first launch, Nuaji asks what you need it for: studies, high school, work, yourself, or nothing in particular
+Pour le travail ou pour toi, le démarrage est plus court et ne parle plus de cours|For work or for yourself, the start is shorter and no longer talks about courses
