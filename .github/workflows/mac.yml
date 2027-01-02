@@ -1,28 +1,21 @@
 name: Mac
-# Fabrique Nuaji.dmg sur un Mac et l'essaie dessus. Appelé par « Livraison ».
 on:
-  workflow_call:
-  workflow_dispatch:
+  push:
+    branches: [envoi]
 permissions:
   contents: write
 jobs:
-  mac:
-    runs-on: macos-15
-    timeout-minutes: 45
+  intel:
+    runs-on: macos-15-intel
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
-      - run: npm install --no-audit --no-fund
-      - run: node mac.mjs
-      - name: Essai
+      - run: curl -fsSL -o Nuaji.dmg https://github.com/vicaud/ramure/releases/latest/download/Nuaji.dmg
+      - run: node mac-essai.mjs
         timeout-minutes: 14
-        run: node mac-essai.mjs
-      - name: Garder les captures sur la branche essais-mac
-        if: always()
+      - if: always()
         run: |
-          [ -d essai-mac ] || exit 0
-          cp -r essai-mac /tmp/e && git checkout -q --orphan essais-mac && git rm -rfq . && git clean -fdxq -e Nuaji.dmg && cp -r /tmp/e essai-mac && git add essai-mac
-          git -c user.name="github-actions[bot]" -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Essai Mac" && git push -f origin essais-mac
-      - uses: actions/upload-artifact@v4
-        with: { name: mac, path: Nuaji.dmg, retention-days: 3, compression-level: 0, if-no-files-found: error }
+          cp -r essai-mac /tmp/e && git checkout -q --orphan essais-mac && git rm -rfq . && git clean -fdxq && cp -r /tmp/e essai-mac && git add essai-mac
+          git -c user.name="github-actions[bot]" -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Essai Mac Intel" && git push -f origin essais-mac
