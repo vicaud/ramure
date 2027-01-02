@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['3.7.0','2 janvier 2027',['Les grands documents donnent une carte lisible : le corps du texte va dans la description de chaque case, et la carte reste groupée','Un curseur, à côté du zoom, montre plus ou moins de texte dans la carte : les titres seuls, la première phrase, un extrait ou tout','Les notes s’appellent maintenant descriptions, et leur fenêtre s’agrandit pour les longs textes','Réorganiser comprend ce que tu demandes avec tes mots : ranger le texte, traduire, changer de vue, colorer, expliquer, ajouter ou enlever','Réorganiser propose trois idées adaptées à ta carte avant même que tu écrives','Un bouton recentre la carte, et une case choisie montre son passage dans le texte']],
 ['3.6.0','2 janvier 2027',['Nuaji existe maintenant sur Mac, avec ses raccourcis (⌘), son menu et sa barre','La fenêtre de bienvenue ne peut plus s’ouvrir vide au premier lancement']],
 ['3.5.0','2 janvier 2027',['Au premier lancement, Nuaji demande pour quoi tu en as besoin : études, lycée, travail, pour toi, ou rien de précis','Pour le travail ou pour toi, le démarrage est plus court et ne parle plus de cours']],
 ['3.4.1','2 janvier 2027',['Barre du haut : plus rien ne se chevauche, quelle que soit la taille de la fenêtre','Le champ de recherche s’ouvre sous la barre, sans rien cacher']],

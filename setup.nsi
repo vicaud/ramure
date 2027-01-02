@@ -41,7 +41,7 @@ Section
  CreateShortcut "$SMPROGRAMS\Nuaji.lnk" "$INSTDIR\Ramure.exe"
  CreateShortcut "$DESKTOP\Nuaji.lnk" "$INSTDIR\Ramure.exe"
  WriteRegStr HKCU "${K}" DisplayName Nuaji
- WriteRegStr HKCU "${K}" DisplayVersion 3.6.0
+ WriteRegStr HKCU "${K}" DisplayVersion 3.7.0
  WriteRegStr HKCU "${K}" DisplayIcon "$INSTDIR\Ramure.exe"
  WriteRegStr HKCU "${K}" UninstallString '"$INSTDIR\Desinstaller.exe"'
 SectionEnd

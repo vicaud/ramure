@@ -109,6 +109,6 @@ function structure(html,texte){
   return l.length>1||l[0]?.k==='tb'?planter(l):null}
 
 // un long cours arrive replié sur ses grandes parties, pour que la carte reste lisible
-function replier(p){let k=0;const w=(n,d)=>{k++;n.children.forEach(c=>w(c,d+1))};w(p,0);if(k<=40)return;const f=n=>{if(n.children.length)n.collapsed=true;n.children.forEach(f)};p.children.forEach(f)}
+function replier(p){let k=0;const w=(n,d)=>{if(!n.co)k++;n.children.forEach(c=>w(c,d+1))};w(p,0);if(k<=40)return;const f=n=>{if(n.children.length)n.collapsed=true;n.children.forEach(f)};p.children.forEach(f)}
 // le premier titre d'un collage devient celui d'une carte encore vide
 function titrer(r,p){if(r.text.trim()||r.children.length||r.note)return;const h=p.children.filter(c=>!c.co),t=h[0];if(!t||p.children[0]!==t)return;if(h.length>1&&t.children.some(c=>!c.co||c.text.length>120||c.co!=='p'))return;r.text=t.text;if(t.f)r.f=t.f;if(t.tb)r.tb=[...r.tb||[],...t.tb];p.children=[...t.children,...p.children.slice(1)]}

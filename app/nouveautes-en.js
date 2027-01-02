@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['3.7.0','2 January 2027',['Long documents give a readable map: the body text goes into each box’s description, and the map stays together','A slider, next to the zoom, shows more or less text in the map: titles only, the first sentence, an excerpt or everything','Notes are now called descriptions, and their window grows for long texts','Reorganise understands what you ask in your own words: tidy the text, translate, change the view, colour, explain, add or remove','Reorganise suggests three ideas that suit your map before you even type','A button recentres the map, and a selected box shows its passage in the text']],
 ['3.6.0','2 January 2027',['Nuaji now runs on Mac, with its own shortcuts (⌘), menu and title bar','The welcome window can no longer open empty on first launch']],
 ['3.5.0','2 January 2027',['On first launch, Nuaji asks what you need it for: studies, high school, work, yourself, or nothing in particular','For work or for yourself, the start is shorter and no longer talks about courses']],
 ['3.4.1','2 January 2027',['Top bar: nothing overlaps any more, whatever the window size','The search box opens below the bar, without covering anything']],
