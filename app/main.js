@@ -12,8 +12,11 @@ const B=global.RAMURE,maj=B?require('./maj.js')(B,(u,o)=>net.fetch(u,o),()=>{if(
 const rep=f=>async(_e,...a)=>{try{return{ok:true,v:await f(...a)}}catch(e){return{ok:false,error:T(e.message||e)}}};
 ipcMain.handle('maj',rep(async o=>{if(!maj)return{version:require('./package.json').version,etat:'a-jour'};if(o==='chercher')await maj.chercher();else if(o==='installer')maj.installer();else if(o==='pret')B.confirme();return maj.info()}));
 let iaCtl=null;ipcMain.on('ia-stop',()=>iaCtl?.abort());
-ipcMain.handle('ia-flux',async(e,n,op,b)=>{const a=iaCtl=new AbortController();try{const c=code();if(!c)throw Error('il faut un compte Mapi');await compte.flux(c,op,b,s=>{if(!e.sender.isDestroyed())e.sender.send('ia-bout',n,s)},a.signal);return{ok:true}}catch(x){return{ok:false,error:T(x.message||x)}}finally{if(iaCtl===a)iaCtl=null}});
-ipcMain.handle('ia',rep((op,b)=>{const c=code();if(!c)throw Error('il faut un compte Mapi');return compte.ia(c,op,b)}));
+ipcMain.handle('ia-flux',async(e,n,op,b)=>{const a=iaCtl=new AbortController();try{const c=code();if(!c)throw Error('il faut un compte Nuaji');await compte.flux(c,op,b,s=>{if(!e.sender.isDestroyed())e.sender.send('ia-bout',n,s)},a.signal);return{ok:true}}catch(x){return{ok:false,error:T(x.message||x)}}finally{if(iaCtl===a)iaCtl=null}});
+ipcMain.handle('ia',rep((op,b)=>{const c=code();if(!c)throw Error('il faut un compte Nuaji');return compte.ia(c,op,b)}));
+// après une mise à jour dans l'app, les raccourcis Windows prennent le nouveau nom
+function raccourcis(dirs,cible){for(const d of dirs)for(const a of['Ramure','Mapi'])try{const v=path.join(d,a+'.lnk'),n=path.join(d,'Nuaji.lnk');if(!fs.existsSync(v)||fs.existsSync(n)||!/[\\/]Ramure\.exe$/i.test(cible(v)))continue;fs.renameSync(v,n)}catch{}}
+if(process.platform==='win32')app.whenReady().then(()=>raccourcis([app.getPath('desktop'),path.join(app.getPath('appData'),'Microsoft','Windows','Start Menu','Programs')],f=>shell.readShortcutLink(f).target));
 const dir=()=>{const d=path.join(app.getPath('documents'),'Ramure');fs.mkdirSync(d,{recursive:true});return d};
 const file=i=>path.join(dir(),i+'.ramure');
 const on=(ch,fn)=>ipcMain.on(ch,(e,...a)=>{try{e.returnValue={ok:true,v:fn(...a)}}catch(x){e.returnValue={ok:false,error:T(x.message||x)}}});
@@ -111,7 +114,7 @@ ipcMain.handle('pdf',async(_e,{svg,html,suite,name,to})=>{try{
 app.whenReady().then(()=>{
   if(maj){setTimeout(maj.chercher,6000);setInterval(maj.chercher,216e5)}
   loadCfg();run();sonde();setInterval(()=>{if(!cfg.compte||win?.isFocused()||Date.now()-last>120000)run()},25000);
-  win=new BrowserWindow({width:1280,height:820,minWidth:640,minHeight:440,show:false,title:'Mapi',...(process.platform==='linux'?{icon:path.join(__dirname,'icon.png')}:{}),
+  win=new BrowserWindow({width:1280,height:820,minWidth:640,minHeight:440,show:false,title:'Nuaji',...(process.platform==='linux'?{icon:path.join(__dirname,'icon.png')}:{}),
     backgroundColor:nativeTheme.shouldUseDarkColors?'#18191b':'#fbfbfa',autoHideMenuBar:true,
     titleBarStyle:'hidden',titleBarOverlay:{color:'#00000000',symbolColor:'#6d6f73',height:44},
     webPreferences:{preload:path.join(__dirname,'preload.js'),contextIsolation:true,sandbox:true,spellcheck:false}});

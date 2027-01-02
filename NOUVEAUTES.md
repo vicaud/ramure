@@ -1,9 +1,12 @@
 # What's new / Nouveautés
 
+## 3.4.0 (2 January 2027)
+- Mapi becomes Nuaji: the cloud, your maps and your account stay the same. (Mapi devient Nuaji : le nuage, tes cartes et ton compte ne changent pas.)
+
 ## 3.3.0 (2 January 2027)
 - The AI makes your map from a topic, a text, a link, a document, photos, audio or video. (L’IA fait ta carte à partir d’un sujet, d’un texte, d’un lien, d’un document, de photos, d’un audio ou d’une vidéo.)
 - The map draws itself before your eyes, box by box, with the cloud laying it out. (La carte se dessine sous tes yeux, case par case, et le nuage la pose.)
-- Before it starts, you choose the shape of your map, or let Mapi choose. (Avant de commencer, tu choisis la forme de ta carte, ou tu laisses Mapi choisir.)
+- Before it starts, you choose the shape of your map, or let Nuaji choose. (Avant de commencer, tu choisis la forme de ta carte, ou tu laisses Nuaji choisir.)
 - Reorganise, the star button: tidy, shorten, expand, correct, or whatever you ask in your own words. (Réorganiser, le bouton étoile : ranger, raccourcir, détailler, corriger, ou ce que tu demandes avec tes mots.)
 - Two new views: timeline and tree. (Deux nouvelles vues : la frise et l’arbre.)
 - You can also import EPUB books, Excel, RTF, old Word files, scanned PDFs and subtitles. (Tu peux aussi importer des livres EPUB, des Excel, des RTF, de vieux Word, des PDF scannés et des sous-titres.)

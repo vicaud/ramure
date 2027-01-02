@@ -1,5 +1,5 @@
 'use strict';
-/* Mapi sur téléphone : le rôle que main.js tient sur PC, avec les moyens de Safari.
+/* Nuaji sur téléphone : le rôle que main.js tient sur PC, avec les moyens de Safari.
    Les cartes vivent dans IndexedDB, chiffrées seulement quand elles partent vers le compte. */
 (()=>{
 /* ---------- petit système de fichiers ----------
@@ -66,7 +66,7 @@ const api={VERSION:'/*VERSION*/',
   save(id,json,b){if(!okId(id))throw Error('id');const cur=sync.read(D,id);let copie=false;if(cur&&!cur.bad&&b&&cur.u!==b){sync.put(D,sync.fork(cur));copie=true}garde(id,cur);sync.noTomb(D,id);sync.write(D,id+'.ramure',json);plan(1200);return copie},
   trash(id){if(!okId(id))throw Error('id');sync.setTomb(D,id,Date.now());jeter(`${D}/${id}.ramure`);plan(300)},
   versions(id){const n=x=>1+(x.children||[]).reduce((a,c)=>a+n(c),0);return vlist(id).map(t=>{try{return{t,n:api.version(id,t).roots.reduce((a,r)=>a+n(r),0)}}catch{return null}}).filter(Boolean)},version:(id,t)=>JSON.parse(F.get(`versions/${id}/${t}`)),
-  sync:async()=>info(),ia:async(op,b)=>{if(!code())throw Error('il faut un compte Mapi');return compte.ia(code(),op,b)},async iaFlux(op,b,dit){if(!code())throw Error('il faut un compte Mapi');const a=api.coupe=new AbortController();await compte.flux(code(),op,b,dit,a.signal)},iaStop(){api.coupe?.abort()},
+  sync:async()=>info(),ia:async(op,b)=>{if(!code())throw Error('il faut un compte Nuaji');return compte.ia(code(),op,b)},async iaFlux(op,b,dit){if(!code())throw Error('il faut un compte Nuaji');const a=api.coupe=new AbortController();await compte.flux(code(),op,b,dit,a.signal)},iaStop(){api.coupe?.abort()},
   async compte(op,arg){let created=false;if(op==='create'){const c=compte.newCode();await compte.create(c);await sortir();cfg.compte=c;saveCfg();created=true;await lancer()}
     else if(op==='login'){const c=compte.norm(arg);if(!c)throw Error('ce code n’est pas complet ou contient une erreur');await compte.check(c);await sortir();cfg.compte=c;saveCfg();await lancer()}
     else if(op==='now')await lancer();else if(op==='logout'){await lancer();await sortir()}else if(op==='delete'){if(code())await compte.remove(code());await sortir()}return{...info(),created}},
@@ -78,7 +78,7 @@ const voulue=()=>{let l;try{l=localStorage.r_langue}catch{}return l||(/^fr/i.tes
 /* ---------- démarrage ---------- */
 async function demarrer(){try{if(voulue()!==document.documentElement.lang&&!/[?&]reste/.test(location.search))return location.replace(voulue()==='en'?'en.html?reste':'index.html?reste')}catch{}
   // une seule fenêtre à la fois, sinon l'une écraserait les cartes de l'autre
-  if(navigator.locks){const libre=await new Promise(ok=>navigator.locks.request('ramure',{ifAvailable:true},l=>{ok(!!l);if(l)return new Promise(()=>{})}));if(!libre){document.getElementById('attente').textContent=document.documentElement.lang==='en'?'Mapi is already open in another tab. Close it, then reload this page.':'Mapi est déjà ouvert dans un autre onglet. Ferme-le, puis recharge cette page.';return}}
+  if(navigator.locks){const libre=await new Promise(ok=>navigator.locks.request('ramure',{ifAvailable:true},l=>{ok(!!l);if(l)return new Promise(()=>{})}));if(!libre){document.getElementById('attente').textContent=document.documentElement.lang==='en'?'Nuaji is already open in another tab. Close it, then reload this page.':'Nuaji est déjà ouvert dans un autre onglet. Ferme-le, puis recharge cette page.';return}}
   try{base=await ouvrir();await charger();navigator.storage?.persist?.()}catch(e){console.warn(e);base=null}
   try{cfg={...cfg,...JSON.parse(F.get('reglages.json')||'{}')}}catch{}
   window.api=api;const s=document.createElement('script');s.textContent=document.getElementById('code').textContent;document.body.append(s);document.getElementById('attente').remove();if(window.TEL?.pret)natif?.pret();

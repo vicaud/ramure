@@ -1,6 +1,6 @@
 <p align="right"><a href="README.md">English</a> · <b>Français</b></p>
 
-<p align="center"><img src="images/banniere.png" alt="Mapi : une carte mentale remplie de texte, avec des branches de couleur"></p>
+<p align="center"><img src="images/banniere.png" alt="Nuaji : une carte mentale remplie de texte, avec des branches de couleur"></p>
 
 <h3 align="center">Ton cours devient une carte. Puis elle t’interroge.</h3>
 
@@ -11,9 +11,9 @@
 <a href="#questions">Questions</a>
 </p>
 
-Un cours est un réseau d’idées. Un cahier l’aplatit en lignes. **Mapi lui rend sa forme** : les grandes parties d’un côté, le détail au bout des branches, et tout le chapitre visible d’un seul regard.
+Un cours est un réseau d’idées. Un cahier l’aplatit en lignes. **Nuaji lui rend sa forme** : les grandes parties d’un côté, le détail au bout des branches, et tout le chapitre visible d’un seul regard.
 
-Et surtout, Mapi ne s’arrête pas à la prise de notes. Il lit ton cours, te pose les questions qui comptent, et ne valide pas une réponse floue.
+Et surtout, Nuaji ne s’arrête pas à la prise de notes. Il lit ton cours, te pose les questions qui comptent, et ne valide pas une réponse floue.
 
 C’est gratuit jusqu’à 100 cases, sans publicité, et il n’y a rien d’autre à installer.
 
@@ -21,23 +21,23 @@ C’est gratuit jusqu’à 100 cases, sans publicité, et il n’y a rien d’au
 
 | Ton appareil | À télécharger | Ensuite |
 |---|---|---|
-| **Windows** 10 ou 11 | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Mapi-Installation.exe)** | Ouvre le fichier. Si un écran bleu apparaît : « Informations complémentaires », puis « Exécuter quand même ». |
-| **iPhone, iPad** | **[Ouvrir dans Safari](https://ramure.habitsvic.workers.dev/app/)** | Touche Partager, puis « Sur l’écran d’accueil ». Ouvre Mapi depuis ton écran d’accueil. |
-| **Android** 8 ou plus | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Mapi.apk)** | Ouvre le fichier sur ton téléphone et accepte l’installation. |
-| **Linux** (Ubuntu, Debian, Mint) | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Mapi.deb)** | Ouvre le fichier et choisis Installer. |
-| **Linux** (les autres) | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Mapi.AppImage)** | Clic droit, Propriétés, autorise l’exécution, puis ouvre le fichier. |
+| **Windows** 10 ou 11 | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Nuaji-Installation.exe)** | Ouvre le fichier. Si un écran bleu apparaît : « Informations complémentaires », puis « Exécuter quand même ». |
+| **iPhone, iPad** | **[Ouvrir dans Safari](https://ramure.habitsvic.workers.dev/app/)** | Touche Partager, puis « Sur l’écran d’accueil ». Ouvre Nuaji depuis ton écran d’accueil. |
+| **Android** 8 ou plus | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Nuaji.apk)** | Ouvre le fichier sur ton téléphone et accepte l’installation. |
+| **Linux** (Ubuntu, Debian, Mint) | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Nuaji.deb)** | Ouvre le fichier et choisis Installer. |
+| **Linux** (les autres) | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Nuaji.AppImage)** | Clic droit, Propriétés, autorise l’exécution, puis ouvre le fichier. |
 
 Gratuit, et sans compte obligatoire. Pour retrouver les mêmes cartes partout, crée un compte dans les Paramètres et tape son code sur tes autres appareils.
 
 ## En 13 secondes
 
-<a href="images/mapi.mp4"><img width="300" src="images/mapi.webp" alt="Démonstration : un cours devient une carte, la carte pose une question, les cases cachées se retournent"></a>
+<a href="images/nuaji.mp4"><img width="300" src="images/nuaji.webp" alt="Démonstration : un cours devient une carte, la carte pose une question, les cases cachées se retournent"></a>
 
-<sub>[Ouvrir la vidéo en haute qualité](images/mapi.mp4)</sub>
+<sub>[Ouvrir la vidéo en haute qualité](images/nuaji.mp4)</sub>
 
 ## Pars de ce que tu as
 
-Un sujet, un texte, un lien, un PDF, un Word, une photo de tes notes, l’audio d’une réunion, la vidéo d’un cours. Mapi trouve l’ordre le plus logique et dessine la carte sous tes yeux. Tu choisis la forme : carte mentale, arbre, frise, colonnes.
+Un sujet, un texte, un lien, un PDF, un Word, une photo de tes notes, l’audio d’une réunion, la vidéo d’un cours. Nuaji trouve l’ordre le plus logique et dessine la carte sous tes yeux. Tu choisis la forme : carte mentale, arbre, frise, colonnes.
 
 <img width="300" src="images/creer-ia.webp" alt="Un sujet tapé, puis la carte se dessine case par case">
 
@@ -71,13 +71,13 @@ La même matière sous deux formes : la carte pour voir les liens, le document p
 
 ## Réviser
 
-Relire donne l’impression de savoir. Mapi vérifie.
+Relire donne l’impression de savoir. Nuaji vérifie.
 
 1. Colle ton cours, une seule fois par chapitre.
-2. Choisis une partie. Mapi prépare 3, 5 ou 8 questions de compréhension sur l’essentiel, toutes tirées de ton cours.
+2. Choisis une partie. Nuaji prépare 3, 5 ou 8 questions de compréhension sur l’essentiel, toutes tirées de ton cours.
 3. Réponds avec tes mots. Si c’est incomplet, tu reçois un indice, pas la réponse.
 
-<img src="images/contradicteur.gif" alt="Mapi pose une question, signale une réponse incomplète, donne un indice, puis valide">
+<img src="images/contradicteur.gif" alt="Nuaji pose une question, signale une réponse incomplète, donne un indice, puis valide">
 
 <img src="images/reviser.png" alt="Les quatre étapes : une question, un indice, la réponse comprise, le bilan">
 
@@ -122,7 +122,7 @@ Jusqu’à 100 cases, oui. Ensuite, un essai de 7 jours retire la limite, sans c
 Sur ton appareil. Sur un ordinateur, elles sont dans `Documents/Ramure`. Avec un compte, elles sont aussi chiffrées avant d’être envoyées : le serveur ne peut pas les lire.
 
 **Et pendant une révision ?**
-Le passage étudié et ta réponse sont envoyés en clair à l’IA, le temps de la question. Le serveur de Mapi ne les enregistre pas.
+Le passage étudié et ta réponse sont envoyés en clair à l’IA, le temps de la question. Le serveur de Nuaji ne les enregistre pas.
 
 **Et si je perds mon code ?**
 Il ne peut pas être retrouvé. Il reste affiché dans les Paramètres d’un appareil déjà connecté.
@@ -139,7 +139,7 @@ Il n’y a pas encore d’application pour Mac.
 app/       l’application (Electron, JavaScript sans framework)
 serveur/   comptes chiffrés et questions (Cloudflare Workers, D1, Workers AI)
 maj/       la dernière mise à jour, lue par l’application
-exemples/  les cartes montrées ici, à importer dans Mapi
+exemples/  les cartes montrées ici, à importer dans Nuaji
 tests/     synchronisation, comptes, révision
 ```
 

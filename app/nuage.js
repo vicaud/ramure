@@ -1,5 +1,5 @@
 'use strict';
-/* ---------- Mapi, le nuage ----------
+/* ---------- Nuaji, le nuage ----------
    il apparaît quand on attend, quand c'est vide, quand ça rate et quand c'est gagné. Jamais pendant que l'on réfléchit.
    poses : carte, lit, cherche, bravo, dort, pluie */
 {const d=document.createElement('div');d.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="nu1" gradientUnits="userSpaceOnUse" cx="790" cy="440" r="310"><stop offset=".3" stop-color="#fff"/><stop offset=".68" stop-color="#eaf7ff"/><stop offset="1" stop-color="#a9ddfc"/></radialGradient><linearGradient id="nu2" x1="0" y1="0" x2="0" y2="1"><stop offset=".38" stop-color="#9ad8fb" stop-opacity="0"/><stop offset=".74" stop-color="#8ad1fa" stop-opacity=".38"/><stop offset="1" stop-color="#6cc1f6" stop-opacity=".95"/></linearGradient><linearGradient id="nu3" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stop-color="#fff"/><stop offset="1" stop-color="#a5dbfc"/></linearGradient><linearGradient id="nu4" x1="1" y1="0" x2="0" y2="1"><stop offset=".15" stop-color="#f4fbff"/><stop offset="1" stop-color="#a9ddfc"/></linearGradient><radialGradient id="nu5"><stop offset="0" stop-color="#62bbf4" stop-opacity=".6"/><stop offset="1" stop-color="#62bbf4" stop-opacity="0"/></radialGradient></defs></svg>`;document.body.append(d.firstChild)}

@@ -1,6 +1,6 @@
 <p align="right"><b>English</b> · <a href="LISEZMOI.md">Français</a></p>
 
-<p align="center"><img src="images/banniere-en.png" alt="Mapi: a mind map full of text, with coloured branches"></p>
+<p align="center"><img src="images/banniere-en.png" alt="Nuaji: a mind map full of text, with coloured branches"></p>
 
 <h3 align="center">Your course becomes a map. Then it quizzes you.</h3>
 
@@ -11,35 +11,35 @@
 <a href="#faq">FAQ</a>
 </p>
 
-A course is a web of ideas. A notebook flattens it into lines. **Mapi gives it back its shape**: the main parts up front, the detail at the end of the branches, and the whole chapter in a single view.
+A course is a web of ideas. A notebook flattens it into lines. **Nuaji gives it back its shape**: the main parts up front, the detail at the end of the branches, and the whole chapter in a single view.
 
-It doesn't stop at taking notes, either. Mapi reads your course, asks you the questions that matter, and won't accept a vague answer.
+It doesn't stop at taking notes, either. Nuaji reads your course, asks you the questions that matter, and won't accept a vague answer.
 
 It's free for up to 100 boxes, has no ads, and needs nothing else installed.
 
-Mapi speaks English and French, and follows your device's language.
+Nuaji speaks English and French, and follows your device's language.
 
 ## Download
 
 | Your device | Download | Then |
 |---|---|---|
-| **Windows** 10 or 11 | **[Download](https://github.com/vicaud/ramure/releases/latest/download/Mapi-Installation.exe)** | Open the file. If a blue screen appears: "More info", then "Run anyway". |
-| **iPhone, iPad** | **[Open in Safari](https://ramure.habitsvic.workers.dev/app/)** | Tap Share, then "Add to Home Screen". Open Mapi from your Home Screen. |
-| **Android** 8 or later | **[Download](https://github.com/vicaud/ramure/releases/latest/download/Mapi.apk)** | Open the file on your phone and accept the installation. |
-| **Linux** (Ubuntu, Debian, Mint) | **[Download](https://github.com/vicaud/ramure/releases/latest/download/Mapi.deb)** | Open the file and choose Install. |
-| **Linux** (any other) | **[Download](https://github.com/vicaud/ramure/releases/latest/download/Mapi.AppImage)** | Right-click, Properties, allow it to run, then open the file. |
+| **Windows** 10 or 11 | **[Download](https://github.com/vicaud/ramure/releases/latest/download/Nuaji-Installation.exe)** | Open the file. If a blue screen appears: "More info", then "Run anyway". |
+| **iPhone, iPad** | **[Open in Safari](https://ramure.habitsvic.workers.dev/app/)** | Tap Share, then "Add to Home Screen". Open Nuaji from your Home Screen. |
+| **Android** 8 or later | **[Download](https://github.com/vicaud/ramure/releases/latest/download/Nuaji.apk)** | Open the file on your phone and accept the installation. |
+| **Linux** (Ubuntu, Debian, Mint) | **[Download](https://github.com/vicaud/ramure/releases/latest/download/Nuaji.deb)** | Open the file and choose Install. |
+| **Linux** (any other) | **[Download](https://github.com/vicaud/ramure/releases/latest/download/Nuaji.AppImage)** | Right-click, Properties, allow it to run, then open the file. |
 
 Free, no account needed. To find the same maps on all your devices, create an account in Settings and type its code on the others.
 
 ## In 13 seconds
 
-<a href="images/mapi-en.mp4"><img width="300" src="images/mapi-en.webp" alt="Demo: a course becomes a map, the map asks a question, the hidden boxes flip over"></a>
+<a href="images/nuaji-en.mp4"><img width="300" src="images/nuaji-en.webp" alt="Demo: a course becomes a map, the map asks a question, the hidden boxes flip over"></a>
 
-<sub>[Open the full-quality video](images/mapi-en.mp4)</sub>
+<sub>[Open the full-quality video](images/nuaji-en.mp4)</sub>
 
 ## Start from whatever you have
 
-A topic, a text, a link, a PDF, a Word file, a photo of your notes, the audio of a meeting, the video of a class. Mapi finds the most logical order and draws the map before your eyes. You choose the shape: mind map, tree, timeline, columns.
+A topic, a text, a link, a PDF, a Word file, a photo of your notes, the audio of a meeting, the video of a class. Nuaji finds the most logical order and draws the map before your eyes. You choose the shape: mind map, tree, timeline, columns.
 
 <img width="300" src="images/creer-ia.webp" alt="A topic is typed, then the map draws itself box by box">
 
@@ -51,7 +51,7 @@ Messy map? The ✦ **Reorganise** button tidies, shortens, expands or corrects i
 
 Short titles to find your way. Longer boxes once you get into the subject. Here are three complete maps on one screen: 99 boxes and more than 1,200 words.
 
-<img src="images/mur-en.png" alt="Three complete mind maps: how Mapi works, the ocean and climate, the Industrial Revolution">
+<img src="images/mur-en.png" alt="Three complete mind maps: how Nuaji works, the ocean and climate, the Industrial Revolution">
 
 Up close, every box reads like a real note.
 
@@ -73,13 +73,13 @@ The same material in two forms: the map to see how ideas connect, the document t
 
 ## Study
 
-Rereading makes you feel like you know it. Mapi checks.
+Rereading makes you feel like you know it. Nuaji checks.
 
 1. Paste your course once per chapter.
-2. Pick a part. Mapi prepares 3, 5 or 8 comprehension questions, all drawn from your course.
+2. Pick a part. Nuaji prepares 3, 5 or 8 comprehension questions, all drawn from your course.
 3. Answer in your own words. If something is missing, you get a hint, not the answer.
 
-<img src="images/contradicteur-en.gif" alt="Mapi asks a question, flags an incomplete answer, gives a hint, then accepts the new answer">
+<img src="images/contradicteur-en.gif" alt="Nuaji asks a question, flags an incomplete answer, gives a hint, then accepts the new answer">
 
 <img src="images/reviser-en.png" alt="The four steps: a question, a hint, an accepted answer, the summary">
 
@@ -127,7 +127,7 @@ The app is in English and French. Questions are written in the language of your 
 On your device. On a computer, they are in `Documents/Ramure`. If you create an account, they are also encrypted before being uploaded, so the server can't read them.
 
 **What about during a study session?**
-The passage you're studying and your answer are sent to the AI, which has to be able to read them. Mapi's server doesn't store them.
+The passage you're studying and your answer are sent to the AI, which has to be able to read them. Nuaji's server doesn't store them.
 
 **What if I lose my code?**
 It can't be recovered. It stays visible in Settings on any device that is still signed in.
@@ -144,7 +144,7 @@ There is no Mac app yet.
 app/       the app (Electron, plain JavaScript, no framework)
 serveur/   encrypted accounts and questions (Cloudflare Workers, D1, Workers AI)
 maj/       the latest update, read by the app
-exemples/  the maps shown here, ready to import into Mapi
+exemples/  the maps shown here, ready to import into Nuaji
 tests/     sync, accounts, study sessions
 ```
 

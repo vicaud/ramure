@@ -32,19 +32,19 @@ Image PNG|PNG image
 Copier l’image|Copy image
 Image SVG|SVG image
 Texte simple|Plain text
-Fichier Mapi|Mapi file
+Fichier Nuaji|Nuaji file
 Création du PDF…|Creating the PDF…
 Export impossible :|Couldn’t export:
 Export impossible|Couldn’t export
 Vertical compact|Compact vertical
 Vers la droite|Left to right
-Mettre à jour Mapi|Update Mapi
+Mettre à jour Nuaji|Update Nuaji
 Recherche…|Checking…
 La version|Version
 est prête.|is ready.
 demande un nouvel installateur.|needs a new installer.
 Impossible de vérifier pour l’instant.|Couldn’t check right now.
-Mapi est à jour.|Mapi is up to date.
+Nuaji est à jour.|Nuaji is up to date.
 Redémarrer et mettre à jour|Restart and update
 Télécharger l’installateur|Download the installer
 Plus tard|Later
@@ -204,7 +204,7 @@ Carte trop grande pour une image PNG|This map is too large for a PNG image
 Mode clair|Light mode
 Mode sombre|Dark mode
 Lecture des cartes impossible :|Couldn’t read your maps:
-Bienvenue dans Mapi|Welcome to Mapi
+Bienvenue dans Nuaji|Welcome to Nuaji
 Créer|Create
 Entrée : dessous|Enter: below
 Tab : à côté|Tab: beside
@@ -353,15 +353,15 @@ Ce texte est trop court pour poser de bonnes questions|This text is too short to
 Ce texte est trop long : garde un seul chapitre|This text is too long: keep a single chapter
 Relis bien la question.|Read the question again carefully.
 27 décembre 2026|27 December 2026
-Réviser : Mapi t’interroge sur ton cours et corrige tes réponses|Study: Mapi quizzes you on your course and marks your answers
+Réviser : Nuaji t’interroge sur ton cours et corrige tes réponses|Study: Nuaji quizzes you on your course and marks your answers
 Les questions viennent uniquement du cours que tu as ajouté|Every question comes from the course you added
 Des pastilles montrent sur la carte ce qui est compris et ce qui est à revoir|Dots on the map show what you’ve understood and what needs review
 Mises à jour automatiques|Automatic updates
 Cartes mentales verticales, compactes ou horizontales|Vertical, compact or horizontal mind maps
 Vue Document reliée à la carte, avec tableaux, liens et historique|Document view linked to the map, with tables, links and history
-Compte Mapi : les mêmes cartes sur tous tes PC|Mapi account: the same maps on all your PCs
+Compte Nuaji : les mêmes cartes sur tous tes PC|Nuaji account: the same maps on all your PCs
 Exports PDF, image, Word et Markdown|PDF, image, Word and Markdown export
-Mapi existe en anglais et prend la langue de Windows|Mapi is available in English and follows your Windows language
+Nuaji existe en anglais et prend la langue de Windows|Nuaji is available in English and follows your Windows language
 Les questions s’écrivent dans la langue de ton cours|Questions are written in the language of your course
 Les deux|Both
 Niveaux|Levels
@@ -466,7 +466,7 @@ Ce fichier ne contient pas de texte|This file contains no text
 Lecture de|Reading
 cartes importées|maps imported
 Ouverture du document…|Opening the document…
-Google télécharge le document : Mapi l’ouvre dès qu’il arrive|Google is downloading the document: Mapi will open it as soon as it arrives
+Google télécharge le document : Nuaji l’ouvre dès qu’il arrive|Google is downloading the document: Nuaji will open it as soon as it arrives
 Rien n’est arrivé. Ouvre le fichier téléchargé avec Importer|Nothing arrived. Open the downloaded file with Import
 Colle le lien d’un Google Docs, d’un Google Slides ou d’un fichier de ton Drive.|Paste the link to a Google Doc, Google Slides or a file in your Drive.
 Lien du document|Document link
@@ -479,7 +479,7 @@ par lien|by link
 dossier|folder
 Importer un document|Import a document
 Importe tes PDF, Word, PowerPoint et OpenDocument : titres, listes, tableaux et cases à cocher sont gardés|Import your PDF, Word, PowerPoint and OpenDocument files: headings, lists, tables and checkboxes are kept
-Google Docs, Slides et Drive : colle le lien, Mapi s’occupe du reste|Google Docs, Slides and Drive: paste the link, Mapi does the rest
+Google Docs, Slides et Drive : colle le lien, Nuaji s’occupe du reste|Google Docs, Slides and Drive: paste the link, Nuaji does the rest
 Tu peux aussi déposer un fichier directement dans la fenêtre|You can also drop a file straight onto the window
 Rien ne quitte ton PC : les fichiers sont lus par l’app elle-même|Nothing leaves your PC: files are read by the app itself
 Dépose ton document ici|Drop your document here
@@ -493,15 +493,15 @@ Les deux : glisse la séparation entre la carte et le document, jusqu’à ce qu
 Ctrl + molette sur le document change sa taille, et la limite suit. Ctrl + 0 revient à la normale|Ctrl + wheel on the document changes its size, and the limit follows. Ctrl + 0 resets it
 Pas de connexion|No connection
 Synchronisation de tes cartes…|Syncing your maps…
-Tout est enregistré sur ce PC et partira à la prochaine ouverture.|Everything is saved on this PC and will sync next time you open Mapi.
-Mapi se ferme juste après.|Mapi will close right after.
+Tout est enregistré sur ce PC et partira à la prochaine ouverture.|Everything is saved on this PC and will sync next time you open Nuaji.
+Nuaji se ferme juste après.|Nuaji will close right after.
 Fermer sans attendre|Close without waiting
-Quand tu fermes Mapi, tout s’enregistre et se synchronise avant que la fenêtre se ferme|When you close Mapi, everything is saved and synced before the window closes
+Quand tu fermes Nuaji, tout s’enregistre et se synchronise avant que la fenêtre se ferme|When you close Nuaji, everything is saved and synced before the window closes
 Sans connexion, tes cartes restent sur le PC et partent à la prochaine ouverture|Offline, your maps stay on the PC and sync next time you open it
 Les deux : la souris change de forme entre la carte et le document, sans poignée|Both: the mouse pointer changes between the map and the document, with no handle
 Curseurs|Pointers
-De nouveaux curseurs, dessinés pour Mapi : ils changent selon ce que tu fais|New pointers, drawn for Mapi: they change with what you’re doing
-Paramètres : garder ceux de Mapi ou ceux de Windows|Settings: keep Mapi’s pointers or use the Windows ones
+De nouveaux curseurs, dessinés pour Nuaji : ils changent selon ce que tu fais|New pointers, drawn for Nuaji: they change with what you’re doing
+Paramètres : garder ceux de Nuaji ou ceux de Windows|Settings: keep Nuaji’s pointers or use the Windows ones
 Document : une case grise ou noire dans la carte n’est plus surlignée|Document: a grey or black box on the map is no longer highlighted
 Souligné|Underlined
 Police et style|Font and style
@@ -530,14 +530,14 @@ Seulement les grandes parties|Main parts only
 Jusqu’au niveau|Down to level
 Création de l’image…|Creating the image…
 Enregistrement impossible : l’espace de Safari est plein ou bloqué|Couldn’t save: Safari’s storage is full or blocked
-Mapi sur ton iPhone|Mapi on your iPhone
-Deux gestes suffisent. Ensuite, Mapi s’ouvre comme une vraie app, même sans connexion.|Two taps are enough. Mapi then opens like a real app, even offline.
+Nuaji sur ton iPhone|Nuaji on your iPhone
+Deux gestes suffisent. Ensuite, Nuaji s’ouvre comme une vraie app, même sans connexion.|Two taps are enough. Nuaji then opens like a real app, even offline.
 Touche le bouton Partager de Safari. Il est parfois rangé derrière les trois points.|Tap Safari’s Share button. It is sometimes tucked behind the three dots.
 Choisis « Sur l’écran d’accueil », puis Ajouter.|Choose “Add to Home Screen”, then Add.
-Ouvre Mapi depuis ton écran d’accueil et tape ton code là-bas.|Open Mapi from your Home Screen and type your code there.
+Ouvre Nuaji depuis ton écran d’accueil et tape ton code là-bas.|Open Nuaji from your Home Screen and type your code there.
 Continuer dans le navigateur|Continue in the browser
 Retrouve tes cartes|Find your maps
-Sur ton PC : Mapi, Paramètres, Compte. Tape le même code ici, tes cartes arrivent toutes seules.|On your PC: Mapi, Settings, Account. Type the same code here and your maps arrive on their own.
+Sur ton PC : Nuaji, Paramètres, Compte. Tape le même code ici, tes cartes arrivent toutes seules.|On your PC: Nuaji, Settings, Account. Type the same code here and your maps arrive on their own.
 Connexion…|Connecting…
 Commencer sans compte|Start without an account
 Tes cartes sont là|Your maps are here
@@ -545,7 +545,7 @@ Les mises à jour s’installent toutes seules.|Updates install on their own.
 Touche une case|Tap a box
 Puis une grosse touche|Then a big key
 Garde le doigt sur une case, puis glisse|Hold a box, then drag
-Mapi arrive sur iPhone, avec les mêmes cartes et le même compte|Mapi comes to iPhone, with the same maps and the same account
+Nuaji arrive sur iPhone, avec les mêmes cartes et le même compte|Nuaji comes to iPhone, with the same maps and the same account
 Police et style d’une case : Serif, Sans, Arrondie, Machine ou Manuscrite, en gras, italique ou souligné|Font and style for a box: Serif, Sans, Rounded, Typewriter or Handwritten, in bold, italic or underlined
 Dans le document, la police se choisit dans le menu des trois points|In the document, choose the font from the three-dot menu
 Police|Font
@@ -558,7 +558,7 @@ Enregistrer toutes mes cartes|Save all my maps
 Reprendre une sauvegarde|Restore a backup
 Un seul fichier, à garder où tu veux : il passe d’un appareil à l’autre sans compte ni internet.|A single file to keep wherever you like: it moves between devices with no account and no internet.
 Tes cartes sont déjà toutes là|All your maps are already here
-Mapi existe maintenant sur Android et Linux, en plus de Windows et de l’iPhone|Mapi now runs on Android and Linux, as well as Windows and iPhone
+Nuaji existe maintenant sur Android et Linux, en plus de Windows et de l’iPhone|Nuaji now runs on Android and Linux, as well as Windows and iPhone
 Tout marche sans compte ni internet : les cartes restent sur l’appareil|Everything works with no account and no internet: maps stay on the device
 Paramètres : enregistrer toutes ses cartes dans un seul fichier et les reprendre ailleurs|Settings: save all your maps to a single file and restore them anywhere
 29 décembre 2026|29 December 2026
@@ -566,17 +566,17 @@ cases|boxes
 case|box
 Ton cours devient une carte.|Your course becomes a map.
 Puis elle t’interroge.|Then it quizzes you.
-Ajoute un chapitre. Mapi en fait une carte, te pose les questions qui comptent et te montre ce qui reste flou.|Add a chapter. Mapi turns it into a map, asks the questions that matter and shows you what’s still unclear.
+Ajoute un chapitre. Nuaji en fait une carte, te pose les questions qui comptent et te montre ce qui reste flou.|Add a chapter. Nuaji turns it into a map, asks the questions that matter and shows you what’s still unclear.
 Partir d’une carte vide|Start with an empty map
 questions à revoir|questions to review
 1 question à revoir|1 question to review
 Prêt pour la première question ?|Ready for your first question?
-Pour te corriger, le passage étudié et ta réponse partent à une IA. Mapi ne les garde pas.|To check your answers, the passage you’re studying and your reply go to an AI. Mapi doesn’t keep them.
-Mapi crée aussi ton code personnel, sans adresse mail ni mot de passe. Il chiffre tes cartes et les retrouve sur tes autres appareils.|Mapi also creates your personal code: no email, no password. It encrypts your maps and finds them on your other devices.
+Pour te corriger, le passage étudié et ta réponse partent à une IA. Nuaji ne les garde pas.|To check your answers, the passage you’re studying and your reply go to an AI. Nuaji doesn’t keep them.
+Nuaji crée aussi ton code personnel, sans adresse mail ni mot de passe. Il chiffre tes cartes et les retrouve sur tes autres appareils.|Nuaji also creates your personal code: no email, no password. It encrypts your maps and finds them on your other devices.
 C’est parti|Let’s go
 Je prépare tout…|Getting everything ready…
 Ton code est rangé dans les Paramètres|Your code is in Settings
-Premier lancement : ajoute ton cours, Mapi en fait une carte et te pose la première question|First launch: add your course, Mapi turns it into a map and asks the first question
+Premier lancement : ajoute ton cours, Nuaji en fait une carte et te pose la première question|First launch: add your course, Nuaji turns it into a map and asks the first question
 Un chapitre d’exemple, avec ses questions déjà prêtes, pour essayer tout de suite|An example chapter with its questions ready, to try it straight away
 Le code se crée d’un seul geste au moment de réviser|Your code is created in one tap when you start studying
 Un petit nombre sur Réviser montre les questions dont c’est le moment|A small number on Study shows which questions are due
@@ -596,13 +596,13 @@ Vibrations|Vibrations
 Qu’est-ce qui te bloque le plus ?|What gets in your way most?
 J’oublie tout après avoir relu|I forget everything after rereading
 C’est normal|That’s normal
-Relire rend le texte familier, et on croit le savoir. Chercher la réponse de mémoire fait bien mieux retenir. C’est ce que Mapi te fait faire.|Rereading makes the text familiar, so you think you know it. Finding the answer from memory makes it stick far better. That’s what Mapi has you do.
+Relire rend le texte familier, et on croit le savoir. Chercher la réponse de mémoire fait bien mieux retenir. C’est ce que Nuaji te fait faire.|Rereading makes the text familiar, so you think you know it. Finding the answer from memory makes it stick far better. That’s what Nuaji has you do.
 Mes cours sont trop longs|My courses are too long
 On ne retient pas une pile de pages|Nobody remembers a pile of pages
-On retient une structure, puis les détails s’y accrochent. Mapi te montre d’abord les grandes parties, et tu ouvres le reste une branche à la fois.|You remember a structure, and the details hang on to it. Mapi shows you the main sections first, and you open the rest one branch at a time.
+On retient une structure, puis les détails s’y accrochent. Nuaji te montre d’abord les grandes parties, et tu ouvres le reste une branche à la fois.|You remember a structure, and the details hang on to it. Nuaji shows you the main sections first, and you open the rest one branch at a time.
 Je ne sais pas si j’ai compris|I can’t tell if I’ve understood
 Seul, c’est difficile à voir|It’s hard to see on your own
-On se rend compte qu’une idée est floue au moment de l’expliquer. Mapi te demande de le faire en deux phrases, puis te dit ce qui manque.|You notice an idea is fuzzy when you try to explain it. Mapi asks you to do that in two sentences, then tells you what’s missing.
+On se rend compte qu’une idée est floue au moment de l’expliquer. Nuaji te demande de le faire en deux phrases, puis te dit ce qui manque.|You notice an idea is fuzzy when you try to explain it. Nuaji asks you to do that in two sentences, then tells you what’s missing.
 Je repousse toujours|I keep putting it off
 Le plus dur, c’est de commencer|Starting is the hardest part
 Alors on commence petit : une partie, trois questions, quelques minutes. Tu peux t’arrêter quand tu veux, tout est gardé.|So we start small: one section, three questions, a few minutes. You can stop whenever you like, everything is kept.
@@ -644,7 +644,7 @@ Elles restent à toi. Continue sans limite pendant 7 jours.|They stay yours. Car
 Aujourd’hui|Today
 Cases illimitées, sur tous tes cours.|Unlimited boxes, for all your courses.
 Dans 5 jours|In 5 days
-Mapi te prévient que l’essai se termine bientôt.|Mapi lets you know the trial is ending soon.
+Nuaji te prévient que l’essai se termine bientôt.|Nuaji lets you know the trial is ending soon.
 Dans 7 jours|In 7 days
 Tu choisis : t’abonner, ou revenir à|You choose: subscribe, or go back to
 cases. Rien n’est débité tout seul.|boxes. Nothing is charged automatically.
@@ -698,12 +698,12 @@ Au démarrage, tu peux refuser d’ajouter ton cours et l’écrire directement 
 Ce fichier est trop lourd. Garde seulement le son, ou coupe-le en deux.|This file is too big. Keep only the sound, or cut it in two.
 Je n’arrive pas à lire le son de ce fichier. Essaie en MP3, M4A ou MP4.|I can’t read the sound in this file. Try MP3, M4A or MP4.
 Cet enregistrement dure|This recording lasts
-minutes. Mapi en écoute|minutes. Mapi listens to
+minutes. Nuaji en écoute|minutes. Nuaji listens to
 au maximum : coupe-le en deux.|at most: cut it in two.
 Je n’entends aucune voix dans ce fichier.|I can’t hear any voice in this file.
 Je n’entends presque aucune parole dans ce fichier.|I can hardly hear any speech in this file.
 Cette image ne s’ouvre pas. Essaie en JPG ou en PNG.|This image won’t open. Try JPG or PNG.
-Ce site ne laisse pas Mapi lire ses vidéos. Enregistre la vidéo ou son audio, puis ajoute le fichier ici.|This site doesn’t let Mapi read its videos. Save the video or its audio, then add the file here.
+Ce site ne laisse pas Nuaji lire ses vidéos. Enregistre la vidéo ou son audio, puis ajoute le fichier ici.|This site doesn’t let Nuaji read its videos. Save the video or its audio, then add the file here.
 Cette page ne montre presque pas de texte. Copie ce qu’elle dit, puis colle-le ici.|This page shows almost no text. Copy what it says, then paste it here.
 fichiers|files
 Ce type de fichier ne contient pas de texte que je sais lire.|This type of file has no text I can read.
@@ -788,7 +788,7 @@ Arbre|Tree
 Ma carte|My map
 Ton code est rangé dans les Paramètres.|Your code is stored in Settings.
 Comment afficher ta carte ?|How should your map look?
-Mapi choisit|Mapi chooses
+Nuaji choisit|Nuaji chooses
 La forme qui va le mieux à ton contenu|The shape that best suits your content
 Carte mentale|Mind map
 Les idées partent du centre|Ideas start from the centre
@@ -803,10 +803,11 @@ Je n’ai rien sous la main|I have nothing at hand
 Je préfère l’écrire dans l’app|I’d rather write it in the app
 L’IA fait ta carte à partir d’un sujet, d’un texte, d’un lien, d’un document, de photos, d’un audio ou d’une vidéo|The AI makes your map from a topic, a text, a link, a document, photos, audio or video
 La carte se dessine sous tes yeux, case par case, et le nuage la pose|The map draws itself before your eyes, box by box, with the cloud laying it out
-Avant de commencer, tu choisis la forme de ta carte, ou tu laisses Mapi choisir|Before it starts, you choose the shape of your map, or let Mapi choose
+Avant de commencer, tu choisis la forme de ta carte, ou tu laisses Nuaji choisir|Before it starts, you choose the shape of your map, or let Nuaji choose
 Réorganiser, le bouton étoile : ranger, raccourcir, détailler, corriger, ou ce que tu demandes avec tes mots|Reorganise, the star button: tidy, shorten, expand, correct, or whatever you ask in your own words
 Deux nouvelles vues : la frise et l’arbre|Two new views: timeline and tree
 Tu peux aussi importer des livres EPUB, des Excel, des RTF, de vieux Word, des PDF scannés et des sous-titres|You can also import EPUB books, Excel, RTF, old Word files, scanned PDFs and subtitles
 Un départ plus simple : un seul bouton, et des réponses dessinées|A simpler start: a single button, and illustrated answers
 Les boutons ont du relief et s’enfoncent quand on les touche|Buttons have depth and sink in when you press them
 2 janvier 2027|2 January 2027
+Mapi devient Nuaji : le nuage, tes cartes et ton compte ne changent pas|Mapi becomes Nuaji: the cloud, your maps and your account stay the same

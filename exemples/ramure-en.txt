@@ -1,4 +1,4 @@
-Mapi
+Nuaji
 	I. Write
 		A. Start
 			Type a title, press Enter, and you’re already on the next box. No menu to open, no template to choose. Your hands never leave the keyboard.
@@ -14,17 +14,17 @@ Mapi
 			Zoom out and the entire course fits on one screen. You see how the parts connect, which a pile of pages can’t show you.
 			Fold everything to the main headings, then open one branch at a time. It’s a good way to go over a chapter before class.
 		B. The layout
-			Vertical, compact or horizontal: one click changes the shape, and Mapi lines everything up again. You never move boxes just to make them tidy.
+			Vertical, compact or horizontal: one click changes the shape, and Nuaji lines everything up again. You never move boxes just to make them tidy.
 			Each branch keeps its colour down to the last detail, so your eye always knows which part it’s in.
 		C. The document
 			The same map also reads as a page, with headings, numbers and a table of contents. Edit either one, and the other follows.
 			When you need to hand something in, export it to Word or PDF.
 	III. Study
 		A. The question
-			Paste your course once, and Mapi asks what matters: why something happens, how two ideas connect, what makes them different.
-			Every question rests on a sentence from your own course. If Mapi can’t find that sentence, it throws the question away.
+			Paste your course once, and Nuaji asks what matters: why something happens, how two ideas connect, what makes them different.
+			Every question rests on a sentence from your own course. If Nuaji can’t find that sentence, it throws the question away.
 		B. The answer
-			You answer in your own words, spelling mistakes included. Mapi looks for the idea, not for the exact phrase from the book.
+			You answer in your own words, spelling mistakes included. Nuaji looks for the idea, not for the exact phrase from the book.
 			A vague answer isn’t accepted. You get a hint and try again, because finding the idea yourself is what makes it stick.
 		C. The follow-up
 			A green dot means you’ve got it. An amber one means the idea will come back first next time.
@@ -37,5 +37,5 @@ Mapi
 			A personal code opens the same maps on another computer. There’s no email and no password to remember.
 			Maps are encrypted before they leave your PC, so the server stores them without being able to read them.
 		C. The price
-			Mapi is free, with no ads. The code is public, and anyone can read it.
+			Nuaji is free, with no ads. The code is public, and anyone can read it.
 			Questions use a free daily allowance shared by everyone. When it runs out, it comes back overnight.

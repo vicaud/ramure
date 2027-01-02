@@ -1,7 +1,7 @@
 Unicode true
 !include MUI2.nsh
-Name "Mapi"
-OutFile "Mapi-Installation.exe"
+Name "Nuaji"
+OutFile "Nuaji-Installation.exe"
 InstallDir "$LOCALAPPDATA\Programs\Ramure"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
@@ -15,8 +15,8 @@ BrandingText " "
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE English
 !insertmacro MUI_LANGUAGE French
-LangString FERMER ${LANG_ENGLISH} "Close Mapi before continuing."
-LangString FERMER ${LANG_FRENCH} "Ferme Mapi avant de continuer."
+LangString FERMER ${LANG_ENGLISH} "Close Nuaji before continuing."
+LangString FERMER ${LANG_FRENCH} "Ferme Nuaji avant de continuer."
 !define K "Software\Microsoft\Windows\CurrentVersion\Uninstall\Ramure"
 Function .onInit
  retry:
@@ -35,11 +35,13 @@ Section
  File /r "out/Ramure-win32-x64/*"
  WriteUninstaller "$INSTDIR\Desinstaller.exe"
  Delete "$SMPROGRAMS\Ramure.lnk"
+ Delete "$SMPROGRAMS\Mapi.lnk"
  Delete "$DESKTOP\Ramure.lnk"
- CreateShortcut "$SMPROGRAMS\Mapi.lnk" "$INSTDIR\Ramure.exe"
- CreateShortcut "$DESKTOP\Mapi.lnk" "$INSTDIR\Ramure.exe"
- WriteRegStr HKCU "${K}" DisplayName Mapi
- WriteRegStr HKCU "${K}" DisplayVersion 3.3.0
+ Delete "$DESKTOP\Mapi.lnk"
+ CreateShortcut "$SMPROGRAMS\Nuaji.lnk" "$INSTDIR\Ramure.exe"
+ CreateShortcut "$DESKTOP\Nuaji.lnk" "$INSTDIR\Ramure.exe"
+ WriteRegStr HKCU "${K}" DisplayName Nuaji
+ WriteRegStr HKCU "${K}" DisplayVersion 3.4.0
  WriteRegStr HKCU "${K}" DisplayIcon "$INSTDIR\Ramure.exe"
  WriteRegStr HKCU "${K}" UninstallString '"$INSTDIR\Desinstaller.exe"'
 SectionEnd
@@ -48,5 +50,7 @@ Section Uninstall
  RMDir /r "$INSTDIR"
  Delete "$SMPROGRAMS\Mapi.lnk"
  Delete "$DESKTOP\Mapi.lnk"
+ Delete "$SMPROGRAMS\Nuaji.lnk"
+ Delete "$DESKTOP\Nuaji.lnk"
  DeleteRegKey HKCU "${K}"
 SectionEnd

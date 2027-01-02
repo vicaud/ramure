@@ -1,4 +1,4 @@
-# L'icône de Mapi, partout : python3 icone.py
+# L'icône de Nuaji, partout : python3 icone.py
 from playwright.sync_api import sync_playwright
 from PIL import Image
 import io

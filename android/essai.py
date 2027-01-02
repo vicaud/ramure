@@ -17,7 +17,7 @@ def touche(t):
             a,b,c,d=map(int,re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',m[-1]).groups());A('shell','input','tap',str((a+c)//2),str((b+d)//2));time.sleep(2);J.append('touché '+t);return True
         time.sleep(2)
     J.append('ABSENT '+t);return False
-A('install','-r','Mapi.apk');A('logcat','-c');A('shell','svc','wifi','disable');A('shell','svc','data','disable');time.sleep(3)
+A('install','-r','Nuaji.apk');A('logcat','-c');A('shell','svc','wifi','disable');A('shell','svc','data','disable');time.sleep(3)
 A('shell','am','start','-W','-n','app.ramure/.Ecran');time.sleep(12)
 if 'responding' in vu():touche('Wait');time.sleep(3)
 cap('ouverture')

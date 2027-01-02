@@ -5,7 +5,7 @@ module.exports={
 'Documents':'Documents',
 'ce raccourci Google ne peut pas être lu':'this Google shortcut can’t be read',
 'ce lien n’est pas un lien Google Drive':'this isn’t a Google Drive link',
-'il faut un compte Mapi':'you need a Mapi account',
+'il faut un compte Nuaji':'you need a Nuaji account',
 'ce code n’est pas complet ou contient une erreur':'this code is incomplete or contains a mistake',
 'ce dossier est déjà celui de ce PC':'this is already this PC’s own folder',
 'service introuvable':'service not found',

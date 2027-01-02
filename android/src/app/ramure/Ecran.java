@@ -170,7 +170,7 @@ public class Ecran extends Activity {
     }
     @JavascriptInterface public int hauteur() { return clavier; }
     @JavascriptInterface public void copier(final String t) {
-      runOnUiThread(new Runnable() { @Override public void run() { ((ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Mapi", t)); } });
+      runOnUiThread(new Runnable() { @Override public void run() { ((ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Nuaji", t)); } });
     }
     @JavascriptInterface public boolean partager(String b64, String nom, String mime) {
       try {
