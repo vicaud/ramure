@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['3.6.0','2 January 2027',['Nuaji now runs on Mac, with its own shortcuts (⌘), menu and title bar','The welcome window can no longer open empty on first launch']],
 ['3.5.0','2 January 2027',['On first launch, Nuaji asks what you need it for: studies, high school, work, yourself, or nothing in particular','For work or for yourself, the start is shorter and no longer talks about courses']],
 ['3.4.1','2 January 2027',['Top bar: nothing overlaps any more, whatever the window size','The search box opens below the bar, without covering anything']],
 ['3.4.0','2 January 2027',['Mapi becomes Nuaji: the cloud, your maps and your account stay the same']],

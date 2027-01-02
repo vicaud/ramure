@@ -1,16 +1,16 @@
 {
- "version": "3.5.0",
+ "version": "3.6.0",
  "date": "2 janvier 2027",
  "notes": [
-  "Au premier lancement, Nuaji demande pour quoi tu en as besoin : études, lycée, travail, pour toi, ou rien de précis",
-  "Pour le travail ou pour toi, le démarrage est plus court et ne parle plus de cours"
+  "Nuaji existe maintenant sur Mac, avec ses raccourcis (⌘), son menu et sa barre",
+  "La fenêtre de bienvenue ne peut plus s’ouvrir vide au premier lancement"
  ],
  "notes_en": [
-  "On first launch, Nuaji asks what you need it for: studies, high school, work, yourself, or nothing in particular",
-  "For work or for yourself, the start is shorter and no longer talks about courses"
+  "Nuaji now runs on Mac, with its own shortcuts (⌘), menu and title bar",
+  "The welcome window can no longer open empty on first launch"
  ],
  "electron": 45,
- "fichier": "ramure-3.5.0.json.gz",
- "taille": 1282678,
- "sha256": "27be94cb31c5c9317ddd54849018792d0560c486c1d52d5cc095da43f5cbdde2"
+ "fichier": "ramure-3.6.0.json.gz",
+ "taille": 1284556,
+ "sha256": "0e5a18e7c93fcfe68a283846d295f1f18cd6ea3defe11d7d6b09d14867712353"
 }

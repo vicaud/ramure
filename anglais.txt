@@ -493,7 +493,7 @@ Les deux : glisse la séparation entre la carte et le document, jusqu’à ce qu
 Ctrl + molette sur le document change sa taille, et la limite suit. Ctrl + 0 revient à la normale|Ctrl + wheel on the document changes its size, and the limit follows. Ctrl + 0 resets it
 Pas de connexion|No connection
 Synchronisation de tes cartes…|Syncing your maps…
-Tout est enregistré sur ce PC et partira à la prochaine ouverture.|Everything is saved on this PC and will sync next time you open Nuaji.
+Tout est enregistré sur cet ordinateur et partira à la prochaine ouverture.|Everything is saved on this computer and will sync next time you open Nuaji.
 Nuaji se ferme juste après.|Nuaji will close right after.
 Fermer sans attendre|Close without waiting
 Quand tu fermes Nuaji, tout s’enregistre et se synchronise avant que la fenêtre se ferme|When you close Nuaji, everything is saved and synced before the window closes
@@ -832,3 +832,6 @@ Commence par le titre de ta carte|Start with the title of your map
 L’IA ne répond pas : j’ai gardé le plan de ton texte|The AI isn’t answering: I kept your text’s outline
 Au premier lancement, Nuaji demande pour quoi tu en as besoin : études, lycée, travail, pour toi, ou rien de précis|On first launch, Nuaji asks what you need it for: studies, high school, work, yourself, or nothing in particular
 Pour le travail ou pour toi, le démarrage est plus court et ne parle plus de cours|For work or for yourself, the start is shorter and no longer talks about courses
+Nuaji existe maintenant sur Mac, avec ses raccourcis (⌘), son menu et sa barre|Nuaji now runs on Mac, with its own shortcuts (⌘), menu and title bar
+⌘|⌘
+La fenêtre de bienvenue ne peut plus s’ouvrir vide au premier lancement|The welcome window can no longer open empty on first launch

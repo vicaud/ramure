@@ -1,4 +1,4 @@
-const {app,BrowserWindow,ipcMain,shell,nativeTheme,dialog,clipboard,ClipboardItem,net,safeStorage}=require('electron');
+const {app,BrowserWindow,Menu,ipcMain,shell,nativeTheme,dialog,clipboard,ClipboardItem,net,safeStorage}=require('electron');
 const fs=require('fs'),path=require('path'),os=require('os');
 if(!app.requestSingleInstanceLock())app.quit();
 const sync=require('./sync.js'),{okId}=sync;
@@ -17,7 +17,8 @@ ipcMain.handle('ia',rep((op,b)=>{const c=code();if(!c)throw Error('il faut un co
 // après une mise à jour dans l'app, les raccourcis Windows prennent le nouveau nom
 function raccourcis(dirs,cible){for(const d of dirs)for(const a of['Ramure','Mapi'])try{const v=path.join(d,a+'.lnk'),n=path.join(d,'Nuaji.lnk');if(!fs.existsSync(v)||fs.existsSync(n)||!/[\\/]Ramure\.exe$/i.test(cible(v)))continue;fs.renameSync(v,n)}catch{}}
 if(process.platform==='win32')app.whenReady().then(()=>raccourcis([app.getPath('desktop'),path.join(app.getPath('appData'),'Microsoft','Windows','Start Menu','Programs')],f=>shell.readShortcutLink(f).target));
-const dir=()=>{const d=path.join(app.getPath('documents'),'Ramure');fs.mkdirSync(d,{recursive:true});return d};
+// sur Mac, le dossier Documents demande une autorisation : les cartes vont dans celui de l'app
+const MAC=process.platform==='darwin',dir=()=>{const d=MAC?path.join(app.getPath('userData'),'Cartes'):path.join(app.getPath('documents'),'Ramure');fs.mkdirSync(d,{recursive:true});return d};
 const file=i=>path.join(dir(),i+'.ramure');
 const on=(ch,fn)=>ipcMain.on(ch,(e,...a)=>{try{e.returnValue={ok:true,v:fn(...a)}}catch(x){e.returnValue={ok:false,error:T(x.message||x)}}});
 on('list',()=>fs.readdirSync(dir()).filter(f=>f.endsWith('.ramure')&&okId(f.slice(0,-7))).map(f=>{try{return JSON.parse(fs.readFileSync(path.join(dir(),f),'utf8'))}catch{return null}}).filter(Boolean));
@@ -74,7 +75,9 @@ on('theme',(dark,src)=>{nativeTheme.themeSource=src;if(win&&process.platform!=='
 ipcMain.handle('copy',async(_e,b)=>{try{await clipboard.write([new ClipboardItem({'image/png':new Blob([b],{type:'image/png'})})]);return{ok:true}}catch(e){return{ok:false,error:T(e.message||e)}}});
 // dossiers synchronisés présents sur ce PC
 const first=l=>l.find(p=>{try{return p&&fs.statSync(p).isDirectory()}catch{return false}});
-function clouds(){const h=os.homedir(),o=[{id:'drive',name:'Google Drive',dir:first([...'GHI'].flatMap(l=>[l+':\\Mon Drive',l+':\\My Drive']).concat(['Mon Drive','My Drive','Google Drive'].map(n=>path.join(h,n))))}];
+function clouds(){const h=os.homedir();if(MAC){const n=path.join(h,'Library','CloudStorage');let l=[];try{l=fs.readdirSync(n)}catch{}const un=r=>l.filter(x=>r.test(x)).map(x=>path.join(n,x)),o=[{id:'drive',name:'Google Drive',dir:first(un(/^GoogleDrive/).flatMap(d=>['Mon Drive','My Drive'].map(x=>path.join(d,x))))}];
+    for(const[id,name,d]of[['onedrive','OneDrive',un(/^OneDrive/)],['dropbox','Dropbox',[...un(/^Dropbox/),path.join(h,'Dropbox')]],['icloud','iCloud Drive',[path.join(h,'Library','Mobile Documents','com~apple~CloudDocs')]]]){const x=first(d);if(x)o.push({id,name,dir:x})}return o}
+  const o=[{id:'drive',name:'Google Drive',dir:first([...'GHI'].flatMap(l=>[l+':\\Mon Drive',l+':\\My Drive']).concat(['Mon Drive','My Drive','Google Drive'].map(n=>path.join(h,n))))}];
   for(const[id,name,d]of[['onedrive','OneDrive',process.env.OneDrive||path.join(h,'OneDrive')],['dropbox','Dropbox',path.join(h,'Dropbox')],['icloud','iCloud Drive',path.join(h,'iCloudDrive')]])if(first([d]))o.push({id,name,dir:d});return o}
 on('places',()=>clouds().map(({id,name,dir})=>({id,name,ready:!!dir})));
 
@@ -116,9 +119,12 @@ app.whenReady().then(()=>{
   loadCfg();run();sonde();setInterval(()=>{if(!cfg.compte||win?.isFocused()||Date.now()-last>120000)run()},25000);
   win=new BrowserWindow({width:1280,height:820,minWidth:640,minHeight:440,show:false,title:'Nuaji',...(process.platform==='linux'?{icon:path.join(__dirname,'icon.png')}:{}),
     backgroundColor:nativeTheme.shouldUseDarkColors?'#18191b':'#fbfbfa',autoHideMenuBar:true,
-    titleBarStyle:'hidden',titleBarOverlay:{color:'#00000000',symbolColor:'#6d6f73',height:44},
+    titleBarStyle:'hidden',...(MAC?{trafficLightPosition:{x:16,y:15}}:{titleBarOverlay:{color:'#00000000',symbolColor:'#6d6f73',height:44}}),
     webPreferences:{preload:path.join(__dirname,'preload.js'),contextIsolation:true,sandbox:true,spellcheck:false}});
-  win.removeMenu();
+  // sans ce menu, copier, coller et quitter ne répondent pas au clavier sur Mac ; les raccourcis de l'app passent avant
+  if(MAC){const f=langue()==='fr',m=(fr,en)=>f?fr:en;Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'Nuaji',submenu:[{role:'hide',label:m('Masquer Nuaji','Hide Nuaji')},{role:'hideOthers',label:m('Masquer les autres','Hide Others')},{role:'unhide',label:m('Tout afficher','Show All')},{type:'separator'},{role:'quit',label:m('Quitter Nuaji','Quit Nuaji')}]},
+    {label:m('Édition','Edit'),submenu:[{role:'undo',label:m('Annuler','Undo')},{role:'redo',label:m('Rétablir','Redo')},{type:'separator'},{role:'cut',label:m('Couper','Cut')},{role:'copy',label:m('Copier','Copy')},{role:'paste',label:m('Coller','Paste')},{role:'selectAll',label:m('Tout sélectionner','Select All')}]},
+    {label:m('Fenêtre','Window'),role:'window',submenu:[{role:'minimize',label:m('Réduire','Minimize'),accelerator:'Alt+Cmd+M'},{role:'zoom',label:m('Agrandir','Zoom')},{role:'togglefullscreen',label:m('Plein écran','Full Screen')},{role:'close',label:m('Fermer','Close')}]}]))}else win.removeMenu();
   win.webContents.setWindowOpenHandler(()=>({action:'deny'}));
   win.webContents.on('will-navigate',e=>e.preventDefault());
   win.once('ready-to-show',()=>win.show());

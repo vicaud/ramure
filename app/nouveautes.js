@@ -1,5 +1,6 @@
 // grand changement . nouvelle fonction . correction
 const NOUV=[
+['3.6.0','2 janvier 2027',['Nuaji existe maintenant sur Mac, avec ses raccourcis (⌘), son menu et sa barre','La fenêtre de bienvenue ne peut plus s’ouvrir vide au premier lancement']],
 ['3.5.0','2 janvier 2027',['Au premier lancement, Nuaji demande pour quoi tu en as besoin : études, lycée, travail, pour toi, ou rien de précis','Pour le travail ou pour toi, le démarrage est plus court et ne parle plus de cours']],
 ['3.4.1','2 janvier 2027',['Barre du haut : plus rien ne se chevauche, quelle que soit la taille de la fenêtre','Le champ de recherche s’ouvre sous la barre, sans rien cacher']],
 ['3.4.0','2 janvier 2027',['Mapi devient Nuaji : le nuage, tes cartes et ton compte ne changent pas']],

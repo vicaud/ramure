@@ -30,6 +30,7 @@ Nuaji speaks English and French, and follows your device's language.
 | Your device | Download | Then |
 |---|---|---|
 | **Windows** 10 or 11 | **[Download](https://github.com/vicaud/ramure/releases/latest/download/Nuaji-Installation.exe)** | Open the file. If a blue screen appears: "More info", then "Run anyway". |
+| **Mac** (macOS 13 or later) | **[Download](https://github.com/vicaud/ramure/releases/latest/download/Nuaji.dmg)** | Open the file and drag Nuaji into Applications. The first time, your Mac blocks it: close the message, then go to System Settings, Privacy & Security, scroll down and click "Open Anyway". |
 | **iPhone, iPad** | **[Open in Safari](https://ramure.habitsvic.workers.dev/app/)** | Tap Share, then "Add to Home Screen". Open Nuaji from your Home Screen. |
 | **Android** 8 or later | **[Download](https://github.com/vicaud/ramure/releases/latest/download/Nuaji.apk)** | Open the file on your phone and accept the installation. |
 | **Linux** (Ubuntu, Debian, Mint) | **[Download](https://github.com/vicaud/ramure/releases/latest/download/Nuaji.deb)** | Open the file and choose Install. |

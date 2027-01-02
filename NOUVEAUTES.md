@@ -1,5 +1,9 @@
 # What's new / Nouveautés
 
+## 3.6.0 (2 January 2027)
+- Nuaji now runs on Mac, with its own shortcuts (⌘), menu and title bar. (Nuaji existe maintenant sur Mac, avec ses raccourcis (⌘), son menu et sa barre.)
+- The welcome window can no longer open empty on first launch. (La fenêtre de bienvenue ne peut plus s’ouvrir vide au premier lancement.)
+
 ## 3.5.0 (2 January 2027)
 - On first launch, Nuaji asks what you need it for: studies, high school, work, yourself, or nothing in particular. (Au premier lancement, Nuaji demande pour quoi tu en as besoin : études, lycée, travail, pour toi, ou rien de précis.)
 - For work or for yourself, the start is shorter and no longer talks about courses. (Pour le travail ou pour toi, le démarrage est plus court et ne parle plus de cours.)

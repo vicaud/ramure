@@ -1,0 +1,25 @@
+// Essai sur un vrai Mac : ouvre Nuaji.dmg, installe, lance, tape au clavier, quitte, relance. Les captures vont dans essai-mac/.
+import fs from 'fs';import {execFileSync as x,spawn} from 'child_process';
+const J=[],note=(...a)=>{console.log(...a);J.push(a.join(' '))},pause=s=>new Promise(r=>setTimeout(r,s*1000)),D='essai-mac',A='/Applications/Nuaji.app',U=process.env.HOME+'/Library/Application Support/Ramure';fs.mkdirSync(D,{recursive:true});
+const t=(c,...a)=>{try{return x(c,a,{encoding:'utf8',stdio:'pipe',timeout:40000}).trim()}catch(e){return'ERREUR '+(e.stderr||e.message).toString().trim().slice(0,300)}};let faux=0;const ok=(n,v)=>{note(v?'ok  ':'RATÉ',n);if(!v)faux++};
+let n=0;const cap=m=>t('screencapture','-x',`${D}/${n++}-${m}.png`);
+t('hdiutil','attach','Nuaji.dmg','-nobrowse');ok('le dmg contient l’app et le raccourci Applications',fs.existsSync('/Volumes/Nuaji/Nuaji.app')&&fs.existsSync('/Volumes/Nuaji/Applications'));fs.rmSync(A,{recursive:true,force:true});t('ditto','/Volumes/Nuaji/Nuaji.app',A);t('hdiutil','detach','/Volumes/Nuaji');
+note('macOS',t('sw_vers','-productVersion'),t('uname','-m'));ok('signature intacte',!/ERREUR/.test(t('codesign','--verify','--deep','--strict',A)));note('Gatekeeper :',t('spctl','-a','-vv',A));
+async function lance(arch,attente=60){const p=arch?spawn('arch',['-'+arch,A+'/Contents/MacOS/Nuaji','--remote-debugging-port=9333'],{stdio:'ignore'}):spawn(A+'/Contents/MacOS/Nuaji',['--remote-debugging-port=9333'],{stdio:'ignore'});let u;for(let i=0;i<attente&&!u;i++){await pause(1);try{u=(await(await fetch('http://127.0.0.1:9333/json')).json()).find(c=>c.type==='page')?.webSocketDebuggerUrl}catch{}}if(!u)throw Error('pas de fenêtre');
+  const w=new WebSocket(u);await new Promise(r=>w.onopen=r);let k=0;const a=new Map();w.onmessage=e=>{const m=JSON.parse(e.data);a.get(m.id)?.(m.result)};const cdp=(method,params={})=>new Promise((r,x)=>{a.set(++k,r);setTimeout(()=>x(Error('sans réponse : '+method+' '+(params.expression||''))),30000);w.send(JSON.stringify({id:k,method,params}))}),js=async e=>{const r=await cdp('Runtime.evaluate',{expression:e,returnByValue:true,awaitPromise:true});return r.exceptionDetails?'ERREUR '+r.exceptionDetails.exception?.description:r.result.value};await pause(4);return{p,cdp,js,fin:()=>new Promise(r=>p.exitCode!==null?r(true):(p.on('exit',()=>r(true)),setTimeout(()=>r(false),35000)))}}
+const touche=(s,m='')=>t('osascript','-e',`tell application "System Events" to keystroke "${s}"${m?` using {${m}}`:''}`);
+try{let f=await lance();cap('ouverture');ok('mode Mac',await f.js('mac&&document.body.classList.contains("mac")'));ok('première question',await f.js(`document.querySelector('#help')?.hidden===false`));
+  await f.js(`document.querySelector('[data-b=cours]')?.click()`);await pause(1);cap('question');ok('« Tu en as besoin pour quoi ? »',/besoin pour quoi|need it for/.test(await f.js(`$('help').textContent`)));
+  await f.js(`$('help').hidden=true;pref('demarre','1');newDoc()`);await pause(1);t('open','-a',A);await pause(1);
+  note('clavier :',touche('Sur un Mac')||'envoyé');await pause(1);note('texte :',await f.js(`JSON.stringify([editing,$('ed').value,docs.length])`));cap('ecrit');
+  touche('a','command down');touche('c','command down');await pause(.5);note('copié avec ⌘C :',t('pbpaste'));await f.js('commit()');await pause(.5);
+  const av=await f.js(`$('side').classList.contains('open')`);touche('m','command down');await pause(1);ok('⌘M ouvre Mes cartes, sans réduire la fenêtre',av!==await f.js(`$('side').classList.contains('open')`));cap('mes-cartes');touche('m','command down');
+  await f.js(`if(!$('side').classList.contains('open')){}else side(false);addChild();$('ed').value='Une case';$('ed').dispatchEvent(new Event('input'));commit()`);await pause(1);const nb=await f.js('count(doc.roots[0])');touche('z','command down');await pause(1);note('⌘Z :',nb,'→',await f.js('count(doc.roots[0])'));await f.js('redo.length&&swap(redo,undo)');
+  const c=await f.cdp('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`${D}/page.png`,Buffer.from(c.data,'base64'));
+  note('compte :',await f.js(`store.sync().then(s=>JSON.stringify({local:s.local,etat:s.state,lieux:s.places}))`));
+  t('osascript','-e','tell application "Nuaji" to quit');ok('⌘Q ferme l’app après avoir enregistré',await f.fin());const l=fs.readdirSync(U+'/Cartes').filter(q=>/\.ramure$/.test(q));ok('cartes gardées : '+l.length,l.some(q=>/Une case|Mac/.test(fs.readFileSync(U+'/Cartes/'+q,'utf8'))));
+  await pause(2);f=await lance();ok('deuxième ouverture, cartes retrouvées',await f.js('docs.length')>=l.length);ok('pas de bienvenue la deuxième fois',await f.js(`$('help').hidden`));await pause(1);cap('relance');t('osascript','-e','tell application "Nuaji" to quit');await f.fin();
+  if(t('uname','-m')==='arm64'){await pause(2);f=await lance('x86_64',240);ok('version Intel',await f.js('mac&&docs.length')>=l.length);cap('intel');f.p.kill('SIGKILL')}
+}catch(e){ok(String(e.stack),false);cap('erreur')}
+fs.writeFileSync(D+'/journal.txt',J.join('\n')+'\n');process.exitCode=faux?1:0;
+process.exit(faux?1:0);

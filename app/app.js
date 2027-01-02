@@ -34,7 +34,7 @@ const touch=()=>{doc.updated=Date.now();clearTimeout(saveT);saveT=setTimeout(sav
 function toutEnregistrer(){closePop();commit();if(saveT)saveNow()}window.toutEnregistrer=toutEnregistrer;
 addEventListener('beforeunload',toutEnregistrer);
 // à la fermeture, la fenêtre reste le temps que les cartes partent vers le compte
-let fermeT;store.onFerme?.(p=>{if(p==='sync')occupe(new Promise(()=>{}));const f=$('fin');for(const e of document.body.children)if(e!==f)e.inert=true;f.dataset.p=p;f.querySelector('b').textContent=p==='hors'?'Pas de connexion':'Synchronisation de tes cartes…';f.querySelector('span').textContent=p==='hors'?'Tout est enregistré sur ce PC et partira à la prochaine ouverture.':'Nuaji se ferme juste après.';clearTimeout(fermeT);if(p==='hors')f.classList.add('show');else fermeT=setTimeout(()=>f.classList.add('show'),180);setTimeout(()=>f.classList.add('long'),3500)});
+let fermeT;store.onFerme?.(p=>{if(p==='sync')occupe(new Promise(()=>{}));const f=$('fin');for(const e of document.body.children)if(e!==f)e.inert=true;f.dataset.p=p;f.querySelector('b').textContent=p==='hors'?'Pas de connexion':'Synchronisation de tes cartes…';f.querySelector('span').textContent=p==='hors'?'Tout est enregistré sur cet ordinateur et partira à la prochaine ouverture.':'Nuaji se ferme juste après.';clearTimeout(fermeT);if(p==='hors')f.classList.add('show');else fermeT=setTimeout(()=>f.classList.add('show'),180);setTimeout(()=>f.classList.add('long'),3500)});
 $('fin').querySelector('button').onclick=()=>store.quitter();
 // une autre machine a modifié le dossier partagé
 function reload(){if(editing||window.enChantier){setTimeout(reload,800);return}if(saveT)saveNow();let l;try{l=store.list().filter(valid)}catch{return}l.forEach(d=>d._b=d.updated);
@@ -207,7 +207,7 @@ ed.oninput=()=>{const n=get(editing.id);n.text=ed.value;render(true);reveal()};
 ed.onblur=()=>commit();
 ed.onmousedown=e=>{if(editing&&performance.now()-editing.t<600)e.preventDefault()};
 ed.onkeydown=e=>{e.stopPropagation();if(e.isComposing)return;
-  if(e.key==='Enter'&&!e.shiftKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();commit();cv.focus();return}
+  if(e.key==='Enter'&&!e.shiftKey&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();commit();cv.focus();return}
   if(e.key==='Enter'&&e.shiftKey&&ligneVue<3){pref('ligne',++ligneVue);aideLigne()}
   const a=e.key==='Enter'&&e.shiftKey?null:actOf(e);
   if(a?.id==='undo'&&editing.isNew&&!ed.value){e.preventDefault();commit();cv.focus();return}
@@ -282,6 +282,7 @@ const ACT=[['child','Ajouter une branche','Enter',()=>addChild()],['sib','Ajoute
 let keys={};try{keys=JSON.parse(pref('keys')||'{}')||{}}catch{}
 const keyOf=a=>typeof keys[a.id]==='string'?keys[a.id]:a.def;
 const FR={Enter:'Entrée',Space:'Espace',Shift:'Maj',Delete:'Suppr',Backspace:'Retour arrière',Insert:'Inser',PageUp:'Page préc.',PageDown:'Page suiv.',Home:'Début',End:'Fin'};
+if(mac){Object.assign(FR,{Ctrl:'⌘',Alt:'⌥',Shift:'⇧',Backspace:'⌫',Delete:'⌦'});for(const[k,v]of[['redo','Ctrl+Shift+Z'],['task','Ctrl+Shift+T'],['del','Backspace']])ACT.find(a=>a.id===k).def=v}
 const nice=k=>k?k.replace(/\+\+$/,'+plus').split('+').map(p=>p==='plus'?'+':FR[p]||p).join(' + '):'Aucun';
 const kb=id=>nice(keyOf(ACT.find(a=>a.id===id)));
 function combo(e){let k=e.key;if(['Control','Shift','Alt','Meta','AltGraph','Dead','Process'].includes(k)||e.getModifierState?.('AltGraph'))return null;let sh=e.shiftKey;const c=e.ctrlKey||e.metaKey;
@@ -290,7 +291,7 @@ function combo(e){let k=e.key;if(['Control','Shift','Alt','Meta','AltGraph','Dea
 const actOf=e=>{const c=combo(e);return c&&ACT.find(a=>keyOf(a)===c)};
 function tips(){for(const b of bar.children){const a=ACT.find(a=>a.id===b.dataset.t);if(a){b.title=`${a.label} (${nice(keyOf(a))})`;b.setAttribute('aria-label',b.title)}}
   for(const[i,t,k]of[['bMaps','Mes cartes','maps'],['bFind','Rechercher','find'],['bNew','Nouvelle carte','new'],['bRev','Réviser','rev'],['bMode','Disposition','mode'],['bSet','Paramètres','settings'],['bCol','Coloration intelligente','colo'],['zv','Tout voir','fit']]){$(i).title=`${t} (${kb(k)})`;$(i).setAttribute('aria-label',$(i).title)}}
-const GEST=[['Niveaux, à côté du zoom','plier la carte à une profondeur donnée'],['Numéros, à côté du zoom','afficher, garder ou masquer I. A. 1.'],['Aperçu en bas à gauche','cliquer pour se déplacer'],['Survol d’une case','les + ajoutent autour'],['Glisser un + vers un autre +','déplacer la case à cet endroit'],['Clic sur la case choisie','modifier le texte'],['Taper directement','remplacer le texte'],['Maj + Entrée','nouvelle ligne pendant la saisie'],['Glisser dans le vide','sélectionner plusieurs cases'],['Ctrl + clic','ajouter à la sélection'],['Clic droit ou molette maintenus','se déplacer dans la carte'],['Glisser une case','la déplacer, dans le vide : la détacher'],['Double-clic dans le vide','nouvelle idée centrale'],['Flèches, Alt + flèches','naviguer, changer l’ordre'],['Ctrl + C, X, V','copier, couper, coller'],['Ctrl + molette','zoom']];
+const GEST=[['Niveaux, à côté du zoom','plier la carte à une profondeur donnée'],['Numéros, à côté du zoom','afficher, garder ou masquer I. A. 1.'],['Aperçu en bas à gauche','cliquer pour se déplacer'],['Survol d’une case','les + ajoutent autour'],['Glisser un + vers un autre +','déplacer la case à cet endroit'],['Clic sur la case choisie','modifier le texte'],['Taper directement','remplacer le texte'],['Maj + Entrée','nouvelle ligne pendant la saisie'],['Glisser dans le vide','sélectionner plusieurs cases'],['Ctrl + clic','ajouter à la sélection'],['Clic droit ou molette maintenus','se déplacer dans la carte'],['Glisser une case','la déplacer, dans le vide : la détacher'],['Double-clic dans le vide','nouvelle idée centrale'],['Flèches, Alt + flèches','naviguer, changer l’ordre'],['Ctrl + C, X, V','copier, couper, coller'],['Ctrl + molette','zoom']].map(([a,b])=>[pom(a),b]);
 // touches dessinées comme sur un clavier : on suit le raccourci choisi, même s'il a été changé
 function touches(c){const t=T(),fond=dark?'#303236':'#e6e6e3',bord=dark?'#1d1f21':'#cfcfcb',h=22;let x=0,o='';for(const k of c.replace(/\+\+$/,'+plus').split('+')){if(!k)continue;
     if(k==='Enter'){const p=(dy,f)=>`<path d="M${x+4} ${dy}h20a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-13a4 4 0 0 1-4-4v-7h-3a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4z" fill="${f}"/>`;o+=p(1.6,bord)+p(0,fond)+`<path d="M${x+21.5} 6.500v5.500a1.500 1.500 0 0 1-1.500 1.500h-8m2.800-2.900-2.900 2.900 2.900 2.900" fill="none" stroke="${t.mute}" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/>`;x+=32;continue}
@@ -299,11 +300,11 @@ function touches(c){const t=T(),fond=dark?'#303236':'#e6e6e3',bord=dark?'#1d1f21
   return{w:x-4,h:h+2,svg:o}}
 let rec=null;
 function help(){rec=null;$('help').hidden=false;drawHelp()}
-function drawHelp(msg){const c=$('help').firstElementChild,y=c.scrollTop;c.innerHTML=`<h2>Raccourcis</h2><p>${msg?esc(msg):'Clique sur une touche pour la changer.'}</p><div class="keys">${ACT.map(a=>`<span>${a.label}</span><button data-a="${a.id}" class="key${rec===a.id?' on':''}">${rec===a.id?'Appuie…':esc(nice(keyOf(a)))}</button>`).join('')}</div><button class="reset">Rétablir les raccourcis d’origine</button><h3>Dans le document</h3><div class="gest">${[['Entrée','nouvelle partie du même niveau'],['Tab, Maj + Tab','descendre ou remonter d’un niveau'],['Ctrl + Entrée','ajouter un paragraphe sous le titre'],['Alt + ↑ ↓','déplacer une partie'],['Ctrl + B, I, U','gras, italique, souligné'],['Ctrl + Maj + X, H','barré, surligné'],['Ctrl + K','lien'],['Ctrl + Alt + 1 à 4, 0','partie, sous-partie, point, détail, paragraphe']].map(h=>`<b>${h[0]}</b><span>${h[1]}</span>`).join('')}</div><h3>Souris et gestes</h3><div class="gest">${GEST.map(h=>`<b>${h[0]}</b><span>${h[1]}</span>`).join('')}</div>`;c.scrollTop=y;
+function drawHelp(msg){const c=$('help').firstElementChild,y=c.scrollTop;c.innerHTML=`<h2>Raccourcis</h2><p>${msg?esc(msg):'Clique sur une touche pour la changer.'}</p><div class="keys">${ACT.map(a=>`<span>${a.label}</span><button data-a="${a.id}" class="key${rec===a.id?' on':''}">${rec===a.id?'Appuie…':esc(nice(keyOf(a)))}</button>`).join('')}</div><button class="reset">Rétablir les raccourcis d’origine</button><h3>Dans le document</h3><div class="gest">${[['Entrée','nouvelle partie du même niveau'],['Tab, Maj + Tab','descendre ou remonter d’un niveau'],['Ctrl + Entrée','ajouter un paragraphe sous le titre'],['Alt + ↑ ↓','déplacer une partie'],['Ctrl + B, I, U','gras, italique, souligné'],['Ctrl + Maj + X, H','barré, surligné'],['Ctrl + K','lien'],['Ctrl + Alt + 1 à 4, 0','partie, sous-partie, point, détail, paragraphe']].map(h=>`<b>${pom(h[0])}</b><span>${h[1]}</span>`).join('')}</div><h3>Souris et gestes</h3><div class="gest">${GEST.map(h=>`<b>${h[0]}</b><span>${h[1]}</span>`).join('')}</div>`;c.scrollTop=y;
   c.querySelectorAll('.key').forEach(b=>b.onclick=()=>{rec=rec===b.dataset.a?null:b.dataset.a;drawHelp();document.activeElement?.blur()});c.querySelector('.reset').onclick=()=>{keys={};rec=null;pref('keys','{}');tips();drawHelp('Raccourcis d’origine rétablis.')}}
 function record(e){e.preventDefault();e.stopPropagation();if(e.key==='Escape'){rec=null;return drawHelp()}const c=combo(e);if(!c)return;const k=c.replace(/^(Ctrl\+|Alt\+|Shift\+)*/,'');
   if(/^Arrow/.test(k)||['Ctrl+C','Ctrl+X','Ctrl+V','Shift+Enter'].includes(c))return drawHelp(nice(c)+' est réservé à l’appli. Essaie une autre touche.');
-  if(k.length===1&&!/^(Ctrl|Alt)/.test(c))return drawHelp('Cette touche sert à écrire. Ajoute Ctrl ou Alt.');
+  if(k.length===1&&!/^(Ctrl|Alt)/.test(c))return drawHelp(pom('Cette touche sert à écrire. Ajoute Ctrl ou Alt.'));
   const a=ACT.find(x=>x.id===rec),o=ACT.find(x=>x!==a&&keyOf(x)===c),old=keyOf(a);keys[a.id]=c;if(o)keys[o.id]=old;rec=null;pref('keys',JSON.stringify(keys));tips();drawHelp(o?`« ${o.label} » passe sur ${nice(old)}.`:`« ${a.label} » : ${nice(c)}.`)}
 $('help').onclick=e=>{if(e.target===$('help')){rec=null;$('help').hidden=true;cv.focus()}};
 /* ---------- paramètres ---------- */
@@ -355,7 +356,7 @@ cv.onpointerdown=e=>{if(verrou()){cam=null;cv.setPointerCapture(e.pointerId);D={
     if(d.slot&&get(d.n)){e.preventDefault();cv.setPointerCapture(e.pointerId);const n=get(d.n);D={...base,plus:slots(n)[d.slot],id:n.id};return}}
   if(e.button>2)return;cv.setPointerCapture(e.pointerId);
   const n=e.button===0&&get(id);
-  if(n&&(e.ctrlKey||e.shiftKey)){if(!many()){multi.clear();if(sel)multi.add(sel)}if(multi.has(id)&&multi.size>1){multi.delete(id);sel=[...multi].at(-1)}else{multi.add(id);sel=id}return render()}
+  if(n&&(e.ctrlKey||e.metaKey||e.shiftKey)){if(!many()){multi.clear();if(sel)multi.add(sel)}if(multi.has(id)&&multi.size>1){multi.delete(id);sel=[...multi].at(-1)}else{multi.add(id);sel=id}return render()}
   D={...base,id:n?id:null,was:ed0?null:sel,pan:e.button!==0};if(n){if(many()&&multi.has(id)){D.many=true;sel=id;render()}else select(id,false)}};
 cv.onpointermove=e=>{const w=world(e);if(!D){const h=e.pointerType==='touch'?null:hover(w);if(h!==hov){hov=h;renderPlus()}return}
   const dx=e.clientX-D.sx,dy=e.clientY-D.sy;if(!D.go){if(Math.hypot(dx,dy)<5)return;D.go=true;D.w0={x:(D.sx-view.x)/view.z,y:(D.sy-view.y)/view.z};const n=get(D.id);
@@ -388,8 +389,8 @@ cv.onpointerleave=()=>{if(!D&&hov){hov=null;renderPlus()}};
 cv.ondblclick=e=>{if(verrou())return;const t=document.elementFromPoint(e.clientX,e.clientY);if(!t||t===ed)return;const id=t.closest('[data-id]')?.dataset.id;if(editing&&(!id||id===editing.id))return;if(t.closest('[data-task],[data-note],[data-fold],[data-slot]'))return;if(id)edit(id,{end:true});else{const w=world(e);addRoot(w.x,w.y)}};
 addEventListener('wheel',e=>{if(e.target.closest('aside,#help,#set,#pop'))return;
   // le document défile tout seul ; au-dessus de ses barres ou de l'en-tête, c'est lui qui défile aussi
-  const dv=e.target.closest('#dv');if(dv||vue==='doc'){if(e.ctrlKey)return e.preventDefault();closePop();if(e.target.closest('#toc,#dpage'))return;e.preventDefault();$('dpage').scrollBy(0,e.deltaY);return}
-  if(e.target.closest('.float'))return;e.preventDefault();closePop();if(e.ctrlKey)zoomAt(view.z*Math.exp(-e.deltaY*(Math.abs(e.deltaY)<40?.01:.0018)),e.clientX,e.clientY);else{cam=null;view.x-=e.shiftKey?e.deltaY:e.deltaX;view.y-=e.shiftKey?0:e.deltaY;applyView()}},{passive:false});
+  const dv=e.target.closest('#dv');if(dv||vue==='doc'){if(e.ctrlKey||e.metaKey)return e.preventDefault();closePop();if(e.target.closest('#toc,#dpage'))return;e.preventDefault();$('dpage').scrollBy(0,e.deltaY);return}
+  if(e.target.closest('.float'))return;e.preventDefault();closePop();if(e.ctrlKey||e.metaKey)zoomAt(view.z*Math.exp(-e.deltaY*(Math.abs(e.deltaY)<40?.01:.0018)),e.clientX,e.clientY);else{cam=null;view.x-=e.shiftKey?e.deltaY:e.deltaX;view.y-=e.shiftKey?0:e.deltaY;applyView()}},{passive:false});
 addEventListener('pointerdown',e=>{if(!pop.hidden&&!e.target.closest('#pop,#bMore,#bMode,#cv,#dbub,#dbot'))closePop();if(!e.target.closest('#side,#bMaps'))side(false)});
 addEventListener('click',e=>{if(e.detail&&$('set').hidden&&$('help').hidden&&document.activeElement?.tagName==='BUTTON'&&!document.activeElement.closest('#rv'))cv.focus()});
 addEventListener('contextmenu',e=>e.preventDefault());
@@ -444,7 +445,7 @@ function search(o){$('q').hidden=!o;if(o){$('q').focus();$('q').select()}else vu
 $('bFind').onclick=()=>search($('q').hidden);
 function find(next){const q=norm($('q').value.trim());if(!q)return;if(vue==='doc'){const l=dl.filter(o=>norm(o.n.text+' '+(o.n.note||'')).includes(q)),i=l.findIndex(o=>o.n.id===find.at);if(!l.length)return toast('Introuvable dans cette carte :'+' '+$('q').value.trim());const o=l[next?(i+1)%l.length:0];find.at=o.n.id;const b=blk(o.n.id);b.scrollIntoView({block:'center'});b.classList.add('vu');setTimeout(()=>b.classList.remove('vu'),1400);return}
   const l=[...map.values()].filter(n=>norm(n.text+' '+(n.note||'')).includes(q));if(!l.length){toast('Introuvable dans cette carte :'+' '+$('q').value.trim());return}const i=l.findIndex(n=>n.id===sel),n=l[next?(i+1)%l.length:Math.max(0,i)];for(let p=n._p;p;p=p._p)p.collapsed=false;select(n.id)}
-$('q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();find(true)}else if(e.key==='Escape')search(false);if(!e.ctrlKey)e.stopPropagation()};
+$('q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();find(true)}else if(e.key==='Escape')search(false);if(!e.ctrlKey&&!e.metaKey)e.stopPropagation()};
 
 /* ---------- cartes ---------- */
 function side(o=!$('side').classList.contains('open')){$('side').classList.toggle('open',o);$('side').inert=!o;$('bMaps').classList.toggle('on',o);if(o)renderMaps()}
@@ -503,6 +504,6 @@ try{docs=store.list().filter(valid);docs.forEach(d=>d._b=d.updated)}catch(e){toa
 initDoc();initMini();theme();tips();
 if(!docs.length){ // exemple, enregistré seulement s'il est modifié
 const b=(t,s,c,k)=>N(t,k,{side:s,c:PAL[c]});docs=[mk([N('Bienvenue dans Nuaji',[b('Créer','R',0,[N(tel?'Touche une case':'Entrée : dessous'),N(tel?'Puis une grosse touche':'Tab : à côté')]),b('Organiser','R',1,[N(tel?'Garde le doigt sur une case, puis glisse':'Glisser un + vers un autre')]),b('Enrichir','L',2,[N('Tâches',[],{task:'done'}),N('Notes',[],{note:'Une note se lit et se modifie ici.'})]),b('Partager','L',3,[N('PDF, images'),N('Google Drive')])],{x:0,y:0})])];docs[0]._w=1}
-const vieux=docs.length&&!docs[0]._w,neuf_=!vieux&&!web&&!pref('accueil');open(docs.find(d=>d.id===pref('last'))||docs[0]);if(!web){store.onMaj(()=>majInfo());majInfo('pret').then(()=>{if(M&&vieux&&pref('vu')!==M.version)toast(`Nuaji ${M.version} est installé. Les nouveautés sont dans les Paramètres.`);if(M)pref('vu',M.version)})}setTimeout(rappelEssai,1500);if(neuf_&&!tel){pref('accueil','1');store.sync().then(s=>{if(!s?.compte)bienvenue()},()=>bienvenue())}if(store.onChange){store.onChange(reload);store.onState(async()=>{if($('set').hidden||!S?.compte||wait||ask)return;S=await store.sync();drawSet()})}
+const vieux=docs.length&&!docs[0]._w,neuf_=!vieux&&!web&&!pref('accueil');open(docs.find(d=>d.id===pref('last'))||docs[0]);if(!web){store.onMaj(()=>majInfo());majInfo('pret').then(()=>{if(M&&vieux&&pref('vu')!==M.version)toast(`Nuaji ${M.version} est installé. Les nouveautés sont dans les Paramètres.`);if(M)pref('vu',M.version)})}setTimeout(rappelEssai,1500);if(neuf_&&!tel){pref('accueil','1');Promise.all([store.sync(),document.readyState==='loading'&&new Promise(r=>document.addEventListener('DOMContentLoaded',r))]).then(([s])=>{if(!s?.compte)bienvenue()},()=>bienvenue())}if(store.onChange){store.onChange(reload);store.onState(async()=>{if($('set').hidden||!S?.compte||wait||ask)return;S=await store.sync();drawSet()})}
 rs={w:W(),h:HE()};if(!tel){const o=new ResizeObserver(()=>serrer());for(const e of[document.querySelector('header'),$('vues'),...document.querySelectorAll('header>button')])o.observe(e);document.fonts.ready.then(serrer)}addEventListener('resize',()=>{if(tel)return;serrer();partage(true);cam=null;view.x+=(W()-rs.w)/2;view.y+=(HE()-rs.h)/2;rs={w:W(),h:HE()};closePop();applyView()});
 })();

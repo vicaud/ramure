@@ -1,4 +1,7 @@
 'use strict';
+// sur Mac, les touches s'écrivent ⌘ ⌥ ⇧ ; à l'intérieur, elles gardent le même nom partout
+const mac=!!window.api&&/^Mac/.test(navigator.platform),pom=s=>mac?String(s).replace(/(Ctrl|Alt|Maj)( ?\+ ?)/g,(m,k,p)=>({Ctrl:'⌘',Alt:'⌥',Maj:'⇧'})[k]+(p===' + '?' ':'')).replace(/Ctrl/g,'⌘').replace(/\bAlt\b/g,'⌥'):s;
+if(mac){document.body.classList.add('mac');for(const e of document.querySelectorAll('[title]'))e.title=pom(e.title)}
 /* Curseurs de Ramure, dessinés pour l'app : 32 x 32, [dessin, point actif x, y].
    Chacun devient une variable CSS --c-nom ; style.css dit où il sert. */
 const CURS=(()=>{

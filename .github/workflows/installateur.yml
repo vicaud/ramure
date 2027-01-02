@@ -5,13 +5,16 @@ on:
   push:
     tags: ['v*']
     branches: [main]
-    paths: ['app/package.json', 'TELECHARGER.md', 'livraison/**', 'linux.mjs', '.github/workflows/installateur.yml']
+    paths: ['app/package.json', 'TELECHARGER.md', 'livraison/**', 'linux.mjs', 'mac.mjs', '.github/workflows/installateur.yml']
   workflow_dispatch:
 permissions:
   contents: write
 concurrency: livraison
 jobs:
+  mac:
+    uses: ./.github/workflows/mac.yml
   livraison:
+    needs: mac
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,15 +29,17 @@ jobs:
           mkdir -p dl && curl -fsSL -o dl/runtime-x86_64 https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64
           mv dl/runtime-x86_64 /tmp/ && rm -rf dl && mkdir dl && mv /tmp/runtime-x86_64 dl/
           npm run linux
+      - uses: actions/download-artifact@v4
+        with: { name: mac }
       - name: Publier
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           V=v$(node -p "require('./app/package.json').version")
           cp livraison/Nuaji.apk .
-          sha256sum Nuaji-Installation.exe Nuaji.AppImage Nuaji.deb Nuaji.apk | tee empreintes.txt
+          sha256sum Nuaji.dmg Nuaji-Installation.exe Nuaji.AppImage Nuaji.deb Nuaji.apk | tee empreintes.txt
           # chaque version commence par « comment la télécharger », puis dit ce qui change
           { cat TELECHARGER.md; echo; echo "# Nouveautés / What's new"; echo; awk '/^## /{n++} n==1' NOUVEAUTES.md; } > notes.md
-          gh release create "$V" Nuaji-Installation.exe Nuaji.AppImage Nuaji.deb Nuaji.apk empreintes.txt --target "$GITHUB_SHA" --title "Nuaji ${V#v}" --notes-file notes.md || { gh release upload "$V" Nuaji-Installation.exe Nuaji.AppImage Nuaji.deb Nuaji.apk empreintes.txt --clobber && gh release edit "$V" --notes-file notes.md --latest; }
+          gh release create "$V" Nuaji.dmg Nuaji-Installation.exe Nuaji.AppImage Nuaji.deb Nuaji.apk empreintes.txt --target "$GITHUB_SHA" --title "Nuaji ${V#v}" --notes-file notes.md || { gh release upload "$V" Nuaji.dmg Nuaji-Installation.exe Nuaji.AppImage Nuaji.deb Nuaji.apk empreintes.txt --clobber && gh release edit "$V" --notes-file notes.md --latest; }
       - name: Garder les liens des anciennes versions valables
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |

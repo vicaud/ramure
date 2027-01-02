@@ -28,6 +28,7 @@ C’est gratuit jusqu’à 100 cases, sans publicité, et il n’y a rien d’au
 | Ton appareil | À télécharger | Ensuite |
 |---|---|---|
 | **Windows** 10 ou 11 | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Nuaji-Installation.exe)** | Ouvre le fichier. Si un écran bleu apparaît : « Informations complémentaires », puis « Exécuter quand même ». |
+| **Mac** (macOS 13 ou plus) | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Nuaji.dmg)** | Ouvre le fichier et glisse Nuaji dans Applications. La première fois, le Mac le bloque : ferme le message, puis va dans Réglages Système, Confidentialité et sécurité, tout en bas : « Ouvrir quand même ». |
 | **iPhone, iPad** | **[Ouvrir dans Safari](https://ramure.habitsvic.workers.dev/app/)** | Touche Partager, puis « Sur l’écran d’accueil ». Ouvre Nuaji depuis ton écran d’accueil. |
 | **Android** 8 ou plus | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Nuaji.apk)** | Ouvre le fichier sur ton téléphone et accepte l’installation. |
 | **Linux** (Ubuntu, Debian, Mint) | **[Télécharger](https://github.com/vicaud/ramure/releases/latest/download/Nuaji.deb)** | Ouvre le fichier et choisis Installer. |

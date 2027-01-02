@@ -13,7 +13,7 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .still #nodes g.n,.still #edges path{transition:opacity .2s}.dim{opacity:.13}
 .fold,.add{opacity:0;transition:opacity .12s;cursor:var(--c-doigt)}.n:hover .fold,.n.sel .fold,.n.sel .add,.n:hover .add,.fold.shut{opacity:1}
 header{position:fixed;inset:0 0 auto;height:44px;padding:0 146px 0 8px;display:flex;align-items:center;gap:2px;-webkit-app-region:drag;z-index:5;pointer-events:auto;background:linear-gradient(var(--bg) 55%,transparent)}
-.web header{padding-right:8px}header button,header input{-webkit-app-region:no-drag}
+.web header{padding-right:8px}.mac header{padding:0 8px 0 84px}header button,header input{-webkit-app-region:no-drag}
 #title{margin-left:8px;max-width:26vw;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.grow{flex:1}
 input{font:inherit;color:var(--ink);background:var(--hover);border:0;border-radius:8px;height:30px;padding:0 10px;width:200px}
 #side{position:fixed;top:44px;bottom:12px;left:8px;width:236px;background:var(--panel);border-radius:14px;box-shadow:var(--sh);transform:translateX(-260px);visibility:hidden;transition:transform .22s var(--net),visibility .22s;z-index:6;display:flex;flex-direction:column;padding:8px}
