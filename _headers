@@ -1,0 +1,11 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+/f/*
+  Cache-Control: public, max-age=2592000
+/s/*
+  Cache-Control: public, max-age=86400
+/vid/*
+  Cache-Control: public, max-age=86400
+/essai-*
+  X-Robots-Tag: noindex
