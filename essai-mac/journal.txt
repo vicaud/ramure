@@ -1,0 +1,17 @@
+ok   le dmg contient l’app et le raccourci Applications
+macOS 15.8.3 x86_64
+ok   signature intacte
+Gatekeeper : ERREUR /Applications/Nuaji.app: rejected
+ok   mode Mac
+ok   première question
+ok   « Tu en as besoin pour quoi ? »
+clavier : envoyé
+texte : [{"t":5429.299999999988,"id":"myem3kfemsj9yz","old":"[[{\"id\":\"myem3kfemsj9yz\",\"text\":\"\",\"children\":[],\"x\":0,\"y\":0}],null]","was":""},"Sur un Mac",2]
+copié avec ⌘C : Sur un Mac
+ok   ⌘M ouvre Mes cartes, sans réduire la fenêtre
+⌘Z : 1 → 0
+compte : {"local":"/Users/runner/Library/Application Support/Ramure/Cartes","etat":"","lieux":[{"id":"drive","name":"Google Drive","ready":false}]}
+ok   ⌘Q ferme l’app après avoir enregistré
+ok   cartes gardées : 1
+ok   deuxième ouverture, cartes retrouvées
+ok   pas de bienvenue la deuxième fois
